@@ -115,8 +115,8 @@ h3 { font-size: 1.2rem; line-height: 1.25; }
 .foot-copy { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .16); }
 
 /* ---------- Home hero: the brand cover composition ---------- */
-.hero { position: relative; overflow: hidden; background: var(--blue); min-height: clamp(700px, 100svh, 960px); display: flex; flex-direction: column; justify-content: flex-end; }
-.hero-copy { position: relative; z-index: 3; width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; padding: 40px 0 clamp(40px, 5.5vw, 72px); }
+.hero { position: relative; overflow: hidden; background: var(--blue); min-height: clamp(700px, 100svh, 960px); display: flex; flex-direction: column; justify-content: center; padding: var(--header) 0 5svh; }
+.hero-copy { position: relative; z-index: 3; width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; padding: 0; }
 .hero-name { font-weight: 600; margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
 .hero-name::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: var(--spark); }
 .hero h1 { font-size: var(--fs-display); line-height: .94; letter-spacing: -.035em; margin-bottom: 24px; }
@@ -270,7 +270,7 @@ h3 { font-size: 1.2rem; line-height: 1.25; }
   .feature-name { grid-column: 1; }
   .feature-arrow { grid-column: 2; grid-row: 2; }
 
-  .hero { min-height: 0; justify-content: flex-start; }
+  .hero { min-height: 0; justify-content: flex-start; padding: 0; }
   .hero-copy { order: 1; padding-top: calc(var(--header) + 36px); padding-bottom: 32px; }
   .hero-figure { position: relative; order: 3; right: auto; height: auto; width: min(86%, 420px); margin: 150px auto 0; }
   .hero-star { width: 120%; top: 22%; }
