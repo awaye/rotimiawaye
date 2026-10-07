@@ -18,6 +18,11 @@
     if (e.key === 'Escape') setMenu(false);
   });
 
+  var header = document.querySelector('.site-header');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
