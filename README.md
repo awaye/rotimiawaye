@@ -25,3 +25,11 @@ Colours and type follow the April 2026 brand guideline: Hubot Sans (Expanded for
 ## Forms
 
 The enquiry form posts to Netlify Forms (`data-netlify`). Set the notification email under Netlify: Forms, enquiry, Settings and notifications.
+
+## Logos and icons
+
+- **Icons** are from Lucide (ISC licence) in `assets/icons/`. Use `{{icon:name}}` in a page source to inline one.
+- **Logos** are used with `{{logo:slug}}` (tile with mark) or `{{logo:slug:word}}` (plain wordmark, for press). The organisations are listed in `LOGOS` in `src/build.py`.
+- Until a real logo exists, an organisation shows as an initials tile. To upgrade it, save the client's logo as `assets/logos/<slug>.svg` (or `.png`, `.webp`, `.jpg`) and run `python3 src/build.py`. Real logos are shown in greyscale, so any colour version works.
+- `assets/logos/simple/` holds open-licence marks for Perplexity, Google and NotebookLM (Simple Icons, CC0).
+- Only use logos of organisations that have agreed to be shown (clients, partners, press).
