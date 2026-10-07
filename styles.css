@@ -320,14 +320,18 @@ h3 { font-size: 1.2rem; line-height: 1.25; }
 .split-body > .tiles { margin-top: 20px; }
 
 .mark { display: flex; align-items: center; gap: 12px; min-height: 40px; color: var(--ink); }
-.logo-img { height: 34px; width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: .9; }
+.logo-img { height: calc(34px * var(--s, 1)); width: auto; max-width: 100%; object-fit: contain; filter: grayscale(1) contrast(1.25); opacity: .9; transition: filter .2s ease, opacity .2s ease; }
+.mark:hover .logo-img, .tile:hover .logo-img, .press-list li:hover .logo-img { filter: none; opacity: 1; }
 .logo-svg { height: 28px; width: auto; fill: currentColor; flex: none; }
 .logo-mono { width: 40px; height: 40px; border-radius: 12px; background: var(--mist); display: grid; place-items: center; font-stretch: 125%; font-weight: 600; font-size: .85rem; flex: none; }
 .logo-name { font-stretch: 125%; font-weight: 600; font-size: .95rem; line-height: 1.15; letter-spacing: -.02em; }
 .logo-word { font-stretch: 125%; font-weight: 600; font-size: 1.05rem; letter-spacing: -.03em; }
 .marks { display: flex; flex-wrap: wrap; gap: 20px 40px; margin: 16px 0 24px; }
 
+.press-list { align-items: center; gap: 14px 40px; }
 .press-list .logo-word { color: var(--ink-soft); font-size: .95rem; }
+.press-list .logo-img { height: calc(26px * var(--s, 1)); }
+.press-list li { display: flex; align-items: center; }
 
 @media (max-width: 700px) {
   .rows-icons > li { grid-template-columns: 48px minmax(0, 1fr); row-gap: 6px; }

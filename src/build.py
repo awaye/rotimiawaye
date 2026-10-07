@@ -67,6 +67,8 @@ LOGOS = {
     "mirror-ng": "The Mirror NG",
     "conscience-ng": "The Conscience NG",
 }
+# Optical size adjustments for logos that look small next to others at the same height.
+LOGO_SCALE = {"guardian-ng": 1.3}
 INITIALS = {"kini-ai": "KA", "oxford-said": "OX", "lagos-state": "LS", "ai-in-nigeria": "AN",
             "ai-fellowship": "AF", "one-million-teachers": "1M", "smart-africa": "SA", "eco-freak": "EF",
             "ade-bantu": "AB", "main-mat": "MM", "landmark-africa": "LA", "dubas-pharmacy": "DP",
@@ -99,7 +101,9 @@ def logo_html(slug, style=""):
     name = html.escape(LOGOS[slug])
     for ext in ("svg", "png", "webp", "jpg"):
         if (ROOT / "assets" / "logos" / f"{slug}.{ext}").exists():
-            return (f'<img class="logo-img" src="/assets/logos/{slug}.{ext}" alt="{name}" '
+            scale = LOGO_SCALE.get(slug)
+            style_attr = f' style="--s:{scale}"' if scale else ""
+            return (f'<img class="logo-img" src="/assets/logos/{slug}.{ext}" alt="{name}"{style_attr} '
                     f'height="36" loading="lazy">')
     simple = ROOT / "assets" / "logos" / "simple" / f"{slug}.svg"
     if simple.exists():
