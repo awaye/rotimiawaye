@@ -18,12 +18,13 @@
     if (e.key === 'Escape') setMenu(false);
   });
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-  // Fade sections in as they scroll into view (content stays visible without JS).
+  // Fade list items in as they scroll into view. Content stays visible without JS.
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.card, .sessions li, .pubs li, .method li, .stats li, .rec-grid > div');
+    var targets = document.querySelectorAll('.rows > li, .feature-list > li, .plain > li, .values > li, .clients > li');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
