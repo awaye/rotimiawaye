@@ -1,0 +1,19 @@
+title: Faith + Leadership
+description: "Rotimi Awaye on faith, leadership, technology and human responsibility. Articles, talks and teaching."
+category: faith-leadership
+head:
+  num: "03"
+  title: Faith + Leadership
+  lead: "Faith, leadership, technology and human responsibility, and where they meet."
+articles:
+  title: "Articles, talks and teaching"
+  soon_label: Coming soon.
+  soon_text: "Writing, talks and teaching at the intersection of faith, leadership, technology and human responsibility will be published here."
+leadership:
+  title: Leadership background
+  items:
+    - { icon: users, title: S.W.A.T Leadership Academy, text: "National Program Coordinator, 2011 to present. Designed national leadership and skills programmes, directed international programmes reaching 5,000+ youth across 10 countries, and mobilised 1,000+ volunteers." }
+    - { icon: compass, title: "International Church of Christ, Nigeria", text: "Evangelist and Regional Leader for Campus and Young Professionals, 2011 to 2025. Supervised a team of 40 unit leaders and coached 500+ young professionals on career development and goal-setting." }
+closing:
+  heading: "Let's talk."
+  text: "Speaking or teaching on faith, leadership and technology."

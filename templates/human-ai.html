@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.thinking.title }}</h2>
+        <div class="split-body">
+          <blockquote class="pull">
+            <p>{{ page.thinking.quote }}</p>
+          </blockquote>
+          <p>{{ page.thinking.text }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.questions.title }}</h2>
+        {{ m.rows(page.questions["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <h2 class="split-title">{{ page.illusions.title }}</h2>
+          <p class="split-note">{{ page.illusions.note }}</p>
+        </div>
+        {{ m.rows(page.illusions["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.publications.title }}</h2>
+        <div class="split-body">
+          {{ m.rows(page.publications["items"], true) }}
+          {{ m.latest(cat_posts, page.publications.soon_label, page.publications.soon_text) }}
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

@@ -1,0 +1,17 @@
+title: "Let's Talk"
+description: "Get in touch with Rotimi Awaye about speaking, advisory, research, policy, education or partnerships."
+head:
+  num: "06"
+  title: "Let's Talk"
+  lead: "Tell me why you're reaching out and I'll get back to you."
+side:
+  title: Enquiries
+  note: Prefer email?
+form:
+  reason_label: What is this about?
+  reasons: [Speaking, Advisory, Research, Policy, Education, Partnership, Other]
+  name_label: Your name
+  email_label: Email
+  org_label: Organisation
+  message_label: Message
+  button: Send

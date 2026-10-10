@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    <section class="page-head post-head">
+      <div class="wrap">
+        <p class="page-num">{% if post.category_label %}{{ post.category_label }} &middot; {% endif %}{{ post.date | datefmt }}</p>
+        <h1>{{ post.title }}</h1>
+        {% if post.summary %}<p class="lead">{{ post.summary }}</p>{% endif %}
+      </div>
+      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
+    </section>
+
+    <article class="section">
+      <div class="wrap article">
+        {% if cover %}
+        <figure class="article-cover">
+          <img src="{{ cover.src }}" srcset="{{ cover.srcset }}" sizes="(max-width: 860px) 100vw, 720px" width="{{ cover.width }}" height="{{ cover.height }}" alt="{{ post.cover_alt }}">
+        </figure>
+        {% endif %}
+        <div class="article-body">
+          {{ post.body }}
+        </div>
+        <p class="article-back"><a class="arrow-link" href="/blog/">All writing</a></p>
+      </div>
+    </article>
+
+    {{ m.closing(blog_closing) }}
+{% endblock %}

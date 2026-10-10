@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.focus.title }}</h2>
+        {{ m.rows(page.focus["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.framework.title }}</h2>
+        <div class="split-body">
+          <p class="statement">{{ page.framework.statement }}</p>
+          <p>{{ page.framework.text }}</p>
+          {{ m.soon(page.framework.soon_label, page.framework.soon_text) }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.research.title }}</h2>
+        <div class="split-body">
+          {{ m.rows(page.research["items"], true) }}
+          <p class="mini-label">{{ page.research.study_label }}</p>
+          {{ m.tiles(page.research.study, true) }}
+          {{ m.latest(cat_posts, page.research.soon_label, page.research.soon_text) }}
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

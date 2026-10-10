@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    {% set f = page.form %}
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <h2 class="split-title">{{ page.side.title }}</h2>
+          <p class="split-note">{{ page.side.note }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        </div>
+
+        <form class="form" name="enquiry" method="POST" action="/{{ cta_path }}/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="enquiry">
+          <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+          <fieldset class="field">
+            <legend>{{ f.reason_label }}</legend>
+            <div class="choices">
+              {% for r in f.reasons %}
+              <label><input type="radio" name="reason" value="{{ r }}"{% if loop.first %} required{% endif %}><span>{{ r }}</span></label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="name">{{ f.name_label }}</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">{{ f.email_label }}</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="org">{{ f.org_label }} <span class="optional">(optional)</span></label>
+            <input id="org" name="organisation" type="text" autocomplete="organization">
+          </div>
+
+          <div class="field">
+            <label for="message">{{ f.message_label }}</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <button class="btn btn-spark" type="submit">{{ f.button }}</button>
+        </form>
+      </div>
+    </section>
+{% endblock %}

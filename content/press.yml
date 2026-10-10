@@ -1,0 +1,10 @@
+# Press coverage. Shown as a strip on the home page and as tiles on the About page.
+# Add "link" to make an item clickable.
+label: Featured in
+items:
+  - { logo: guardian-ng, text: "Coverage of Kini AI's Project 1 Million.", link: "" }
+  - { logo: the-nation, text: "Educationists' calls for the integration of AI in schools.", link: "" }
+  - { logo: techcabal, text: "AI, society, faith and the growing adoption of AI.", link: "" }
+  - { logo: globe-newsprint, text: "Responsible AI use and the future of learning.", link: "" }
+  - { logo: mirror-ng, text: "Following the OAU Education Conference.", link: "" }
+  - { logo: conscience-ng, text: "AI in education and the imperatives of AI adoption.", link: "" }

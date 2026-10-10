@@ -1,0 +1,29 @@
+title: "Rotimi Awaye | Before We Press Play"
+description: "Rotimi Awaye is an AI and intelligence educator working on human agency, AI governance and responsible adoption. Before we press play, what could go wrong?"
+hero:
+  name: Rotimi Awaye
+  headline_top: Before We
+  headline_bottom: Press Play
+  subline: What could go wrong?
+  button: "Let's Talk"
+  image: /assets/photos/cutout-1100.webp
+  image_alt: "Rotimi Awaye, smiling, in a blue checked shirt"
+intro:
+  title: Who is Rotimi?
+  statement: "I'm an AI and intelligence educator and curriculum designer. My work sits where AI meets human judgement: how people think and learn alongside it, how institutions govern it, and how leaders and communities carry responsibility for it."
+  text: "I've trained more than a thousand educators, students and professionals, and I co-founded [Kini AI](https://www.kini-ai.com) to make AI literacy a standard across African institutions and enterprises."
+  link_label: About Rotimi
+facts:
+  - { icon: clock, value: "15+", label: "years in education and leadership" }
+  - { icon: users, value: "1,000+", label: "educators, students and professionals trained on AI" }
+  - { icon: award, value: "Top 1,000", label: "of about 50,000 applicants, Perplexity AI Business Fellow" }
+featured:
+  title: Selected work and thinking
+  items:
+    - { icon: brain, tag: Human + AI, name: The Illusions of AI, text: "Research-grounded essays on what AI does to learning and to human connection.", link: /human-ai/ }
+    - { icon: scale, tag: Governance, name: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: /governance/ }
+    - { icon: layers, tag: Work, name: Project 1 Million, text: "A national initiative to bring safe, ethical AI education to educators, students, SMEs, women and people with special needs in Nigeria by 2030.", link: /work/ }
+    - { icon: compass, tag: Faith + Leadership, name: "Faith, leadership and responsibility", text: "Where faith, leadership, technology and human responsibility meet. Articles, talks and teaching.", link: /faith-leadership/ }
+closing:
+  heading: "Let's talk."
+  text: Speaking, advisory, research, policy, education or partnership.

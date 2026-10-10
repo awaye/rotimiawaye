@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    {% set photo = image(page.bio.photo, (640, 960)) %}
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.bio.title }}</h2>
+        <div class="split-body">
+          <figure class="about-photo">
+            <img src="{{ photo.src }}" srcset="{{ photo.srcset }}" sizes="(max-width: 860px) 90vw, 440px" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ page.bio.photo_alt }}" loading="lazy">
+          </figure>
+          <p class="statement">{{ page.bio.statement }}</p>
+          {% for para in page.bio.paragraphs %}
+          <p>{{ para | mdi }}</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.background.title }}</h2>
+        <ol class="rows rows-dated">
+          {% for it in page.background["items"] %}
+          <li><span class="when">{{ it.when }}</span><div><h3>{{ it.title }}</h3><p>{{ it.text }}</p></div></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.philosophy.title }}</h2>
+        <div class="split-body">
+          <blockquote class="pull">
+            <p>{{ page.philosophy.quote }}</p>
+          </blockquote>
+          <ul class="values">
+            {% for v in page.philosophy["values"] %}
+            <li><strong>{{ v.name }}</strong><span>{{ v.text }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.recognition.title }}</h2>
+        {{ m.tiles(page.recognition["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.affiliations.title }}</h2>
+        {{ m.tiles(page.affiliations["items"]) }}
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.press.title }}</h2>
+        {{ m.tiles(press["items"], true, true) }}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

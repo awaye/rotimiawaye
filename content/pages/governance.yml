@@ -1,0 +1,34 @@
+title: Governance
+description: "AI governance, AI safety, policy and responsible adoption, including the Before We Press Play framework."
+category: governance
+head:
+  num: "02"
+  title: Governance
+  lead: "AI governance, safety and policy, and how institutions adopt AI responsibly."
+focus:
+  title: Focus areas
+  items:
+    - { icon: scale, title: AI governance, text: "Who decides how AI is used in schools, organisations and public life, and on what terms." }
+    - { icon: shield-check, title: AI safety, text: "Anticipating harm before deployment, including safety in education settings." }
+    - { icon: file-text, title: Policy, text: "AI and digital policy, with a focus on Africa." }
+    - { icon: route, title: Responsible adoption, text: "Institutional readiness, stakeholder engagement and a practical path from pilot to practice." }
+framework:
+  title: Before We Press Play
+  statement: What could go wrong?
+  text: "The framework asks that question before a tool is switched on, not after."
+  soon_label: Coming soon.
+  soon_text: The full Before We Press Play framework will be published here.
+research:
+  title: "Research, frameworks and policy work"
+  items:
+    - { icon: presentation, title: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: "" }
+    - { icon: landmark, title: AI policy and safety in education, text: "Programming on AI policy and safety in education at the AI for Africa's Education Summit, Lagos 2026.", link: "" }
+  study_label: Study and training
+  study:
+    - { logo: oxford-said, title: AI and Digital Transformation in Government, text: "University of Oxford, developed in partnership with UNESCO. September 2026." }
+    - { logo: smart-africa, title: Policy Implications of AI in Africa, text: "Smart Africa Digital Academy. September 2026." }
+  soon_label: More coming.
+  soon_text: "Frameworks, research and policy work will be added here."
+closing:
+  heading: "Let's talk."
+  text: "Policy, advisory or research on AI governance and responsible adoption."

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap">
+        <div class="project">
+          <p class="feature-tag">{{ page.project.tag }}</p>
+          <h2>{{ page.project.title }}</h2>
+          <p class="statement">{{ page.project.statement }}</p>
+          <p>{{ page.project.text }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.advisory.icon) }}{{ page.advisory.title }}</h2>
+        <div class="split-body">
+          <p>{{ page.advisory.text }}</p>
+          {{ m.tiles(page.advisory.clients) }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.research.icon) }}{{ page.research.title }}</h2>
+        <div class="split-body">
+          <p>{{ page.research.text }} <a class="arrow-link" href="{{ page.research.link }}">{{ page.research.link_label }}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.training.icon) }}{{ page.training.title }}</h2>
+        <div class="split-body">
+          <p>{{ page.training.text }}</p>
+          <ul class="rows rows-compact">
+            {% for s in page.training.sessions %}
+            <li><h3>{{ s }}</h3></li>
+            {% endfor %}
+          </ul>
+          <p class="mini-label">{{ page.training.masterclass_label }}</p>
+          <ul class="marks">
+            {% for slug in page.training.masterclass_logos %}
+            <li class="mark">{{ logo_with_name(slug) }}</li>
+            {% endfor %}
+          </ul>
+          <p class="muted">{{ page.training.note }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.speaking.icon) }}{{ page.speaking.title }}</h2>
+        <div class="split-body">
+          {{ m.rows(page.speaking["items"], true) }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.projects.icon) }}{{ page.projects.title }}</h2>
+        {{ m.rows(page.projects["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.partnerships.icon) }}{{ page.partnerships.title }}</h2>
+        {{ m.tiles(page.partnerships.tiles, true) }}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

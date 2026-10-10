@@ -1,0 +1,33 @@
+title: Human + AI
+description: "Rotimi Awaye on the relationship between humans and AI: human agency, critical thinking, education, and The Illusions of AI series."
+category: human-ai
+head:
+  num: "01"
+  title: Human + AI
+  lead: "How people think, learn and connect alongside AI, and what is at stake for human judgement, learning and relationships."
+thinking:
+  title: The thinking
+  quote: "Intelligence is more than the collection of facts or the mastery of modern tools. It is a conscious practice expressed through how we make decisions, how we relate to others, and how we choose to navigate our daily responsibilities."
+  text: "My work on human-centred intelligence looks at the relationship between artificial intelligence, human judgement, critical thinking, creativity, learning and meaningful human connection."
+questions:
+  title: Three questions
+  items:
+    - { icon: user, title: Human agency, text: "Decisions, responsibility and judgement in an AI-enabled world." }
+    - { icon: brain, title: Critical thinking, text: "How AI-assisted work changes the way we reason, question and verify." }
+    - { icon: graduation-cap, title: Education, text: "AI literacy for teachers, students and institutions, from classroom practice to new methods of assessment." }
+illusions:
+  title: The Illusions of AI
+  note: A series on what AI changes in how we learn and connect.
+  items:
+    - { icon: book-open, title: The Illusion of Learning, text: "Research-grounded analysis of AI and learning, drawing on MIT work and contemporary research into AI-assisted cognition.", link: "" }
+    - { icon: messages-square, title: The Illusion of Connection, text: "The second instalment, on the social impact of AI and the risk of people replacing real human connection with AI.", link: "" }
+publications:
+  title: "Research, essays and publications"
+  items:
+    - { icon: audio-lines, title: The AI That Finally Came Full Circle for Learning, text: "A perspective on Google's NotebookLM Video Overview feature, and what multimodal learning (visual, auditory, reading and writing, kinesthetic) means for education.", link: "" }
+    - { icon: newspaper, title: Kini AI Update, text: "A newsletter on AI adoption, tool reviews and learning for educators, EdTech practitioners and policymakers. More than 150 issues published.", link: "" }
+  soon_label: More coming.
+  soon_text: Essays and publications will be added here as they are published.
+closing:
+  heading: "Let's talk."
+  text: "Speaking, writing, research or education on human and AI."

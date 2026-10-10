@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap">
+        <p><a class="arrow-link" href="/">{{ page.back_label }}</a></p>
+      </div>
+    </section>
+{% endblock %}

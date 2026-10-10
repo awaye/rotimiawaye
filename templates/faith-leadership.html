@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.articles.title }}</h2>
+        <div class="split-body">
+          {{ m.latest(cat_posts, page.articles.soon_label, page.articles.soon_text) }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.leadership.title }}</h2>
+        {{ m.rows(page.leadership["items"], true) }}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

@@ -1,0 +1,51 @@
+title: About
+description: "About Rotimi Awaye: biography, background, philosophy, recognition, affiliations and press."
+head:
+  num: "05"
+  title: About
+  lead: "Think clearly. Live consciously."
+bio:
+  title: Biography
+  photo: /assets/photos/about-960.webp
+  photo_alt: "Rotimi Awaye smiling, seated in a blue checked shirt"
+  statement: "Rotimi Awaye is an AI and intelligence educator, curriculum designer and programme leader with 15+ years of practice across education, leadership, community development and skills development."
+  paragraphs:
+    - "He is co-founder and Lead Intelligence Educator at [Kini AI](https://www.kini-ai.com), where he works across artificial, human and business intelligence and leads initiatives to make AI literacy accessible across African institutions and enterprises. He pioneered the AI for Africa's Education Summit and champions Project 1 Million."
+    - "He is a Google Certified Educator and a Perplexity AI Business Fellow, and has trained more than a thousand professionals, students, educators and leaders on practical AI adoption, prompt engineering, research and responsible AI use."
+background:
+  title: Background
+  items:
+    - { when: 2025 to now, title: "AI Business Fellow, Perplexity AI", text: "Enterprise AI adoption, remote." }
+    - { when: 2023 to now, title: "Co-Founder and Lead Intelligence Educator, Kini AI", text: "AI education, curriculum design, partnerships and programmes." }
+    - { when: 2011 to now, title: "National Program Coordinator, S.W.A.T Leadership Academy", text: "National leadership and skills programmes for youth." }
+    - { when: 2011 to 2025, title: "Regional Leader, International Church of Christ, Nigeria", text: "Campus and young professionals." }
+    - { when: "2014", title: "B.Sc. Business Education, University of Lagos", text: "Registered Teacher, Teachers Registration Council of Nigeria." }
+philosophy:
+  title: Philosophy
+  quote: "To help people think clearly, live consciously, and engage the modern world with wisdom, responsibility, and depth."
+  values:
+    - { name: Clarity, text: "Making ideas simple and understandable." }
+    - { name: Consciousness, text: "Living with awareness, rather than on autopilot." }
+    - { name: Responsibility, text: "Owning decisions, actions and their consequences." }
+    - { name: Depth, text: "Going beyond surface-level thinking and trends." }
+    - { name: Integrity, text: "Keeping belief, words and actions aligned." }
+recognition:
+  title: Recognition
+  items:
+    - { logo: perplexity, title: AI Business Fellow, text: "Global top 1,000 of about 50,000 applicants, 2025." }
+    - { logo: kini-ai, title: "Top AI company, InnovateAI 2026", text: "Named by AI in Nigeria." }
+    - { logo: esan, title: Excellence Service Award, text: "2025." }
+    - { logo: google, title: Google Certified Educator, text: "2025." }
+    - { logo: oxford-said, title: AI and Digital Transformation in Government, text: "With UNESCO, September 2026." }
+affiliations:
+  title: Affiliations
+  items:
+    - { logo: kini-ai, note: Co-founder }
+    - { logo: ai-fellowship, note: "Chapter Director, Nigeria" }
+    - { logo: ai-in-nigeria, note: "Volunteer, 2024 and 2026" }
+    - { logo: perplexity, note: AI Business Fellow }
+press:
+  title: Press
+closing:
+  heading: "Let's talk."
+  text: "Speaking, advisory, research, policy, education or partnership."

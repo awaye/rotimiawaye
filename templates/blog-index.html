@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap">
+        {% if cat_posts %}
+        {{ m.post_list(cat_posts) }}
+        {% else %}
+        {{ m.soon("Coming soon.", page.empty_text) }}
+        {% endif %}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

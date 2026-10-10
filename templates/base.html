@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="theme-color" content="#A0D9EF">
+  <link rel="canonical" href="{{ url }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="{{ share_image | default(site.url ~ site.share_image) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/blog/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/icon/icon_orange.svg">
+  <link rel="preload" href="/assets/fonts/hubot-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v={{ css_v }}">
+</head>
+<body class="{{ body_class }}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="{{ site.name }}, home">
+        <img src="/assets/brand/logo/horizontal_black_orange.svg" alt="{{ site.name }}" width="143" height="30">
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Primary">
+        {% for label, path in nav %}
+        <a href="/{{ path }}/"{% if current == path %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        <a class="btn btn-spark" href="/{{ cta_path }}/"{% if current == cta_path %} aria-current="page"{% endif %}>{{ site.header_button }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="foot-brand" href="/" aria-label="{{ site.name }}, home">
+        <img src="/assets/brand/logo/horizontal_white_orange.svg" alt="{{ site.name }}" width="143" height="30">
+      </a>
+      <nav class="foot-nav" aria-label="Footer">
+        <ul>
+          {% for label, path in nav %}
+          <li><a href="/{{ path }}/">{{ label }}</a></li>
+          {% endfor %}
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/{{ cta_path }}/">{{ site.header_button }}</a></li>
+        </ul>
+      </nav>
+      <p class="foot-mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p class="foot-copy">&copy; <span id="year">2026</span> {{ site.name }}{% if site.footer_note %} &middot; {{ site.footer_note }}{% endif %}</p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v={{ js_v }}"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+title: Thank you
+description: Your message has been sent.
+head:
+  num: Sent
+  title: Thank you.
+  lead: "Your message is on its way. I'll reply by email."
+back_label: Back to the home page

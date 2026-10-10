@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {% set hero = page.hero %}
+    {% set cutout = image(hero.image, (700, 1100)) %}
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-name">{{ hero.name }}</p>
+        <h1>{{ hero.headline_top }}<br>{{ hero.headline_bottom }}</h1>
+        <p class="hero-ask">{{ hero.subline }}</p>
+        <div class="cta-row">
+          <a class="btn btn-spark" href="/{{ cta_path }}/">{{ hero.button }}</a>
+        </div>
+      </div>
+
+      <div class="hero-figure">
+        <img class="hero-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
+        <img class="hero-person" src="{{ cutout.src }}" srcset="{{ cutout.srcset }}" sizes="(max-width: 860px) 80vw, 580px" width="{{ cutout.width }}" height="{{ cutout.height }}" alt="{{ hero.image_alt }}" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.intro.title }}</h2>
+        <div class="split-body">
+          <p class="statement">{{ page.intro.statement }}</p>
+          <p>{{ page.intro.text | mdi }}</p>
+          <p><a class="arrow-link" href="/about/">{{ page.intro.link_label }}</a></p>
+        </div>
+      </div>
+      <div class="wrap">
+        <ul class="facts">
+          {% for f in page.facts %}
+          <li>{{ m.badge(f.icon) }}<strong>{{ f.value }}</strong><span>{{ f.label }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap">
+        <h2 class="section-title">{{ page.featured.title }}</h2>
+        <ul class="feature-list">
+          {% for it in page.featured["items"] %}
+          <li>
+            <a href="{{ it.link }}">
+              <span class="feature-tag">{{ icon(it.icon) }}{{ it.tag }}</span>
+              <span class="feature-name">{{ it.name }}</span>
+              <span class="feature-desc">{{ it.text }}</span>
+              <span class="feature-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    {% if posts %}
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">Latest writing</h2>
+        {{ m.post_list(posts[:3]) }}
+        <p><a class="arrow-link" href="/blog/">All writing</a></p>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="press" aria-labelledby="press-label">
+      <div class="wrap press-row">
+        <p class="press-label" id="press-label">{{ press.label }}</p>
+        <ul class="press-list">
+          {% for p in press["items"] %}
+          <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }}>{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

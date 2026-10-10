@@ -1,0 +1,67 @@
+title: Work
+description: "A portfolio of Rotimi Awaye's advisory, research, training, speaking, projects and partnerships, including Project 1 Million."
+head:
+  num: "04"
+  title: Work
+  lead: "What I actually do, and have done: advisory, research, training, speaking, projects and partnerships."
+project:
+  tag: Selected work
+  title: Project 1 Million
+  statement: "A national AI education initiative for safe, ethical and meaningful AI adoption among educators, students, SMEs, women and people with special needs in Nigeria, with a goal of one million people by 2030 or sooner."
+  text: "Its education-focused starting point is a pilot with Lagos State Government Education District 4, training teachers, students and school administrators on AI for teaching and learning."
+advisory:
+  icon: compass
+  title: Advisory
+  text: "AI adoption strategy for organisations, from needs assessment to a three-phase pilot (introductory workshop, hands-on labs, trainer-of-trainers) and evaluation."
+  clients:
+    - { logo: techcabal, note: Media and tech }
+    - { logo: landmark-africa, note: Real estate }
+    - { logo: dubas-pharmacy, note: Healthcare }
+    - { logo: main-mat, note: E-commerce }
+    - { logo: ade-bantu, note: Entertainment }
+    - { logo: gktm, note: Publishing and training }
+    - { logo: growthhub, note: Professional services }
+    - { logo: eco-freak, note: Advocacy }
+research:
+  icon: microscope
+  title: Research
+  text: "The Illusions of AI series, on AI and learning and on AI and human connection, and a perspective on multimodal learning with NotebookLM."
+  link_label: See the writing
+  link: /human-ai/
+training:
+  icon: users
+  title: Education and training
+  text: "15+ hands-on workshops delivered within six months, training 1,000+ educators, students and professionals, with facilitator guides and reusable curriculum so local trainers can run the programmes."
+  sessions:
+    - "Beginners' Guide to AI"
+    - Master Prompt Engineering in Simple Terms
+    - AI for Academic & Market Research
+    - NotebookLM Masterclass
+    - Perplexity AI Masterclass
+  masterclass_label: Masterclasses on
+  masterclass_logos: [perplexity, notebooklm]
+  note: "Programmes for national youth camps, pre-service teachers, executives, corporate teams and community AI literacy."
+speaking:
+  icon: mic
+  title: Speaking
+  items:
+    - { icon: presentation, title: "AI for Africa's Education Summit, Lagos 2026", text: "Pioneered and organised the summit on teaching and learning responsibly in the AI era, bringing together educators, school administrators, students, EdTech stakeholders and policymakers.", link: "" }
+    - { icon: graduation-cap, title: OAU Education Conference, text: "AI and education engagement, covered by The Mirror NG.", link: "" }
+projects:
+  icon: layers
+  title: Projects
+  items:
+    - { icon: bot, title: Bamise AI Agent, text: "A workflow builder that recommends the top five AI tools and step-by-step workflows for a task. Piloted with 100+ trainees.", link: "" }
+    - { icon: route, title: AI Pathfinder, text: "A learning guide that maps self-assessments to curated resources and starter tools, from beginner to advanced.", link: "" }
+    - { icon: audio-lines, title: Muyiwa AI Voice Agent, text: "A voice-first assistant for on-demand help, also deployed as website support.", link: "" }
+partnerships:
+  icon: handshake
+  title: Partnerships
+  tiles:
+    - { logo: lagos-state, title: Education District 4 pilot, text: "Training teachers, students and administrators on AI adoption in Lagos State schools." }
+    - { logo: perplexity, title: AI Business Fellow, text: "One of 1,000 selected globally from about 50,000 applicants, advising on safe and practical enterprise AI use." }
+    - { logo: ai-in-nigeria, title: Community volunteer, text: "Community AI education initiatives, 2024 and 2026." }
+    - { logo: ai-fellowship, title: "Chapter Director, Nigeria", text: "Leading the Nigeria chapter of The AI Fellowship, a global community." }
+closing:
+  heading: "Let's talk."
+  text: "Advisory, training, speaking or a partnership."

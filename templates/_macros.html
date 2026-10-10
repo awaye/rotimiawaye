@@ -1,0 +1,81 @@
+{# Reusable pieces. Import with: {% import "_macros.html" as m with context %} #}
+
+{% macro badge(name) %}<span class="badge">{{ icon(name) }}</span>{% endmacro %}
+
+{% macro page_head(head) %}
+    <section class="page-head">
+      <div class="wrap">
+        <p class="page-num">{{ head.num }}</p>
+        <h1>{{ head.title }}</h1>
+        <p class="lead">{{ head.lead }}</p>
+      </div>
+      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
+    </section>
+{% endmacro %}
+
+{% macro closing(c) %}
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>{{ c.heading }}</h2>
+        <p class="lead">{{ c.text }}</p>
+        <div class="cta-row"><a class="btn btn-spark" href="/{{ cta_path }}/">{{ site.header_button }}</a></div>
+      </div>
+    </section>
+{% endmacro %}
+
+{% macro soon(label, text) %}<p class="soon"><strong>{{ label }}</strong> {{ text }}</p>{% endmacro %}
+
+{# A ruled list. Items: title, text, optional icon, optional link. #}
+{% macro rows(items, icons=false) %}
+          <ol class="rows{% if icons %} rows-icons{% endif %}">
+            {% for it in items %}
+            <li>
+              {% if icons and it.get('icon') %}{{ badge(it.icon) }}{% endif %}
+              <h3>{% if it.get('link') %}<a href="{{ it.link }}"{{ link_rel(it.link) }}>{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}</h3>
+              <p>{{ it.text }}</p>
+            </li>
+            {% endfor %}
+          </ol>
+{% endmacro %}
+
+{# Logo tiles. Items: logo, and either title+text, or note, or text (press). #}
+{% macro tiles(items, wide=false, word=false) %}
+          <ul class="tiles{% if wide %} tiles-wide{% endif %}">
+            {% for t in items %}
+            <li class="tile{% if t.get('link') %} has-link{% endif %}">
+              {% if t.get('link') %}<a class="tile-link" href="{{ t.link }}"{{ link_rel(t.link) }}>{% endif %}
+              <span class="mark">{{ logo(t.logo, word) }}</span>
+              {% if t.get('title') %}<div><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>
+              {% elif t.get('note') %}<span class="tile-note">{{ t.note }}</span>
+              {% elif t.get('text') %}<p>{{ t.text }}</p>{% endif %}
+              {% if t.get('link') %}</a>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+{% endmacro %}
+
+{# A list of blog posts. #}
+{% macro post_list(items) %}
+          <ul class="feature-list">
+            {% for p in items %}
+            <li>
+              <a href="{{ p.url }}">
+                <span class="feature-tag">{{ p.date | datefmt }}</span>
+                <span class="feature-name">{{ p.title }}</span>
+                <span class="feature-desc">{% if p.category_label %}<strong>{{ p.category_label }}.</strong> {% endif %}{{ p.summary }}</span>
+                <span class="feature-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+{% endmacro %}
+
+{# "Latest writing" for a theme page. Shows posts if there are any, otherwise the placeholder. #}
+{% macro latest(items, soon_label, soon_text) %}
+{% if items %}
+          {{ post_list(items[:6]) }}
+          <p><a class="arrow-link" href="/blog/">All writing</a></p>
+{% else %}
+          {{ soon(soon_label, soon_text) }}
+{% endif %}
+{% endmacro %}
