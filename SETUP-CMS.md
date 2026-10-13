@@ -37,6 +37,8 @@ Only people with write access can save changes, whatever they do at the login sc
 1. Open `https://rotimiawaye.com/admin/` and choose **Login with GitHub**. Allow pop-ups if the browser asks.
 2. Open **Pages, Home**, change a small piece of text and click **Publish, Publish now**.
 3. In Netlify, **Deploys** shows a new build. About a minute later the change is live.
+4. Open `https://rotimiawaye.com/?edit`, choose **Sign in with GitHub**, change the line under the headline and
+   click **Save changes**. This uses the same sign-in as step 1, so no extra setup is needed.
 
 ## Netlify settings to confirm
 

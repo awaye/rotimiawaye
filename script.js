@@ -43,4 +43,17 @@
       io.observe(el);
     });
   }
+
+  // The on-page editor is only fetched for someone who opened a page with ?edit.
+  // Everyone else downloads nothing extra.
+  var wantsEdit = false;
+  try {
+    wantsEdit = /(^|[?&])edit(=|&|$)/.test(location.search) || sessionStorage.getItem('rotimi-edit') === '1';
+  } catch (e) { /* storage blocked: only ?edit works */ wantsEdit = /(^|[?&])edit(=|&|$)/.test(location.search); }
+  if (wantsEdit) {
+    var v = document.querySelector('meta[name="edit-v"]');
+    var s = document.createElement('script');
+    s.src = '/assets/edit/edit.js?v=' + (v ? v.content : '0');
+    document.body.appendChild(s);
+  }
 })();

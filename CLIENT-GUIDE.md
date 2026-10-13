@@ -1,6 +1,32 @@
 # Editing your website
 
+There are two ways to edit. Use whichever feels easier.
+
+## Option 1. Click and type on the page itself
+
+For the **Home** and **About** pages you can edit the page as visitors see it.
+
+1. Open **rotimiawaye.com/?edit** (or **rotimiawaye.com/about/?edit**).
+2. Click **Sign in with GitHub** at the bottom of the screen. The first time, allow pop-ups.
+3. Click any text and type. Click a photo to replace it or change its description.
+   Anything you have changed gets an orange outline.
+4. Click **Save changes**. The live site updates in about a minute.
+
+Good to know:
+- **Discard** throws away everything you have not saved. **Exit** leaves editing mode.
+- Press **Esc** while typing to undo the change you are making. **Enter** finishes a line.
+- Text with links, such as the paragraph under "Who is Rotimi?", shows its raw form while you type, for
+  example `[Kini AI](https://www.kini-ai.com)`. Keep the brackets and the address in brackets and the link
+  stays. When you click away it shows normally again.
+- Text boxes cannot be left empty.
+- Other pages say "This page cannot be edited directly yet". Use option 2 for those. More pages will move
+  across over time.
+- Visitors never see any of this. Only a signed-in editor does.
+
+## Option 2. The full editor
+
 Go to **rotimiawaye.com/admin** and sign in with GitHub. You will see three areas on the left.
+This is the only place to write blog posts, change logos and press, or edit the other pages.
 
 ## What you can change
 

@@ -6,14 +6,14 @@
     {% set photo = image(page.bio.photo, (640, 960)) %}
     <section class="section">
       <div class="wrap split">
-        <h2 class="split-title">{{ page.bio.title }}</h2>
+        <h2 class="split-title"{{ ed('bio.title') }}>{{ page.bio.title }}</h2>
         <div class="split-body">
           <figure class="about-photo">
-            <img src="{{ photo.src }}" srcset="{{ photo.srcset }}" sizes="(max-width: 860px) 90vw, 440px" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ page.bio.photo_alt }}" loading="lazy">
+            <img src="{{ photo.src }}" srcset="{{ photo.srcset }}" sizes="(max-width: 860px) 90vw, 440px" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ page.bio.photo_alt }}" loading="lazy"{{ ed_img('bio.photo', 'bio.photo_alt') }}>
           </figure>
-          <p class="statement">{{ page.bio.statement }}</p>
+          <p class="statement"{{ ed('bio.statement') }}>{{ page.bio.statement }}</p>
           {% for para in page.bio.paragraphs %}
-          <p>{{ para | mdi }}</p>
+          <p{{ ed('bio.paragraphs[' ~ loop.index0 ~ ']', 'md') }}>{{ para | mdi }}</p>
           {% endfor %}
         </div>
       </div>
@@ -21,10 +21,11 @@
 
     <section class="section section-space">
       <div class="wrap split">
-        <h2 class="split-title">{{ page.background.title }}</h2>
+        <h2 class="split-title"{{ ed('background.title') }}>{{ page.background.title }}</h2>
         <ol class="rows rows-dated">
           {% for it in page.background["items"] %}
-          <li><span class="when">{{ it.when }}</span><div><h3>{{ it.title }}</h3><p>{{ it.text }}</p></div></li>
+          {% set i = loop.index0 %}
+          <li><span class="when"{{ ed('background.items[' ~ i ~ '].when') }}>{{ it.when }}</span><div><h3{{ ed('background.items[' ~ i ~ '].title') }}>{{ it.title }}</h3><p{{ ed('background.items[' ~ i ~ '].text') }}>{{ it.text }}</p></div></li>
           {% endfor %}
         </ol>
       </div>
@@ -32,14 +33,15 @@
 
     <section class="section">
       <div class="wrap split">
-        <h2 class="split-title">{{ page.philosophy.title }}</h2>
+        <h2 class="split-title"{{ ed('philosophy.title') }}>{{ page.philosophy.title }}</h2>
         <div class="split-body">
           <blockquote class="pull">
-            <p>{{ page.philosophy.quote }}</p>
+            <p{{ ed('philosophy.quote') }}>{{ page.philosophy.quote }}</p>
           </blockquote>
           <ul class="values">
             {% for v in page.philosophy["values"] %}
-            <li><strong>{{ v.name }}</strong><span>{{ v.text }}</span></li>
+            {% set i = loop.index0 %}
+            <li><strong{{ ed('philosophy.values[' ~ i ~ '].name') }}>{{ v.name }}</strong><span{{ ed('philosophy.values[' ~ i ~ '].text') }}>{{ v.text }}</span></li>
             {% endfor %}
           </ul>
         </div>
@@ -48,22 +50,22 @@
 
     <section class="section section-space">
       <div class="wrap split">
-        <h2 class="split-title">{{ page.recognition.title }}</h2>
-        {{ m.tiles(page.recognition["items"], true) }}
+        <h2 class="split-title"{{ ed('recognition.title') }}>{{ page.recognition.title }}</h2>
+        {{ m.tiles(page.recognition["items"], true, false, 'recognition.items') }}
       </div>
     </section>
 
     <section class="section">
       <div class="wrap split">
-        <h2 class="split-title">{{ page.affiliations.title }}</h2>
-        {{ m.tiles(page.affiliations["items"]) }}
+        <h2 class="split-title"{{ ed('affiliations.title') }}>{{ page.affiliations.title }}</h2>
+        {{ m.tiles(page.affiliations["items"], false, false, 'affiliations.items') }}
       </div>
     </section>
 
     <section class="section section-space">
       <div class="wrap split">
-        <h2 class="split-title">{{ page.press.title }}</h2>
-        {{ m.tiles(press["items"], true, true) }}
+        <h2 class="split-title"{{ ed('press.title') }}>{{ page.press.title }}</h2>
+        {{ m.tiles(press["items"], true, true, 'items', 'content/press.yml') }}
       </div>
     </section>
 

@@ -5,9 +5,9 @@
 {% macro page_head(head) %}
     <section class="page-head">
       <div class="wrap">
-        <p class="page-num">{{ head.num }}</p>
-        <h1>{{ head.title }}</h1>
-        <p class="lead">{{ head.lead }}</p>
+        <p class="page-num"{{ ed('head.num') }}>{{ head.num }}</p>
+        <h1{{ ed('head.title') }}>{{ head.title }}</h1>
+        <p class="lead"{{ ed('head.lead') }}>{{ head.lead }}</p>
       </div>
       <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
     </section>
@@ -16,8 +16,8 @@
 {% macro closing(c) %}
     <section class="cta-band">
       <div class="wrap">
-        <h2>{{ c.heading }}</h2>
-        <p class="lead">{{ c.text }}</p>
+        <h2{{ ed('closing.heading') }}>{{ c.heading }}</h2>
+        <p class="lead"{{ ed('closing.text') }}>{{ c.text }}</p>
         <div class="cta-row"><a class="btn btn-spark" href="/{{ cta_path }}/">{{ site.header_button }}</a></div>
       </div>
     </section>
@@ -25,29 +25,35 @@
 
 {% macro soon(label, text) %}<p class="soon"><strong>{{ label }}</strong> {{ text }}</p>{% endmacro %}
 
-{# A ruled list. Items: title, text, optional icon, optional link. #}
-{% macro rows(items, icons=false) %}
+{# A ruled list. Items: title, text, optional icon, optional link. p = path of the list in the page file (makes it editable on the page). #}
+{% macro rows(items, icons=false, p='') %}
           <ol class="rows{% if icons %} rows-icons{% endif %}">
             {% for it in items %}
+            {% set ta = ed(p ~ '[' ~ loop.index0 ~ '].title') if p else '' %}
+            {% set xa = ed(p ~ '[' ~ loop.index0 ~ '].text') if p else '' %}
             <li>
               {% if icons and it.get('icon') %}{{ badge(it.icon) }}{% endif %}
-              <h3>{% if it.get('link') %}<a href="{{ it.link }}"{{ link_rel(it.link) }}>{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}</h3>
-              <p>{{ it.text }}</p>
+              <h3>{% if it.get('link') %}<a href="{{ it.link }}"{{ link_rel(it.link) }}{{ ta }}>{{ it.title }}</a>{% else %}<span{{ ta }}>{{ it.title }}</span>{% endif %}</h3>
+              <p{{ xa }}>{{ it.text }}</p>
             </li>
             {% endfor %}
           </ol>
 {% endmacro %}
 
-{# Logo tiles. Items: logo, and either title+text, or note, or text (press). #}
-{% macro tiles(items, wide=false, word=false) %}
+{# Logo tiles. Items: logo, and either title+text, or note, or text (press). p / pf = where the list lives, for on-page editing. #}
+{% macro tiles(items, wide=false, word=false, p='', pf=none) %}
           <ul class="tiles{% if wide %} tiles-wide{% endif %}">
             {% for t in items %}
+            {% set i = loop.index0 %}
+            {% set ta = ed(p ~ '[' ~ i ~ '].title', file=pf) if p else '' %}
+            {% set xa = ed(p ~ '[' ~ i ~ '].text', file=pf) if p else '' %}
+            {% set na = ed(p ~ '[' ~ i ~ '].note', file=pf) if p else '' %}
             <li class="tile{% if t.get('link') %} has-link{% endif %}">
               {% if t.get('link') %}<a class="tile-link" href="{{ t.link }}"{{ link_rel(t.link) }}>{% endif %}
               <span class="mark">{{ logo(t.logo, word) }}</span>
-              {% if t.get('title') %}<div><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>
-              {% elif t.get('note') %}<span class="tile-note">{{ t.note }}</span>
-              {% elif t.get('text') %}<p>{{ t.text }}</p>{% endif %}
+              {% if t.get('title') %}<div><h3{{ ta }}>{{ t.title }}</h3><p{{ xa }}>{{ t.text }}</p></div>
+              {% elif t.get('note') %}<span class="tile-note"{{ na }}>{{ t.note }}</span>
+              {% elif t.get('text') %}<p{{ xa }}>{{ t.text }}</p>{% endif %}
               {% if t.get('link') %}</a>{% endif %}
             </li>
             {% endfor %}

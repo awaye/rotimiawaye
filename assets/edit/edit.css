@@ -1,0 +1,73 @@
+/* On-page editor. Loaded only in edit mode. Kept separate from the site's design system. */
+
+#ed-bar {
+  position: fixed; z-index: 1000; left: 50%; bottom: 16px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  max-width: calc(100vw - 24px); padding: 10px 12px 10px 18px;
+  background: #000; color: #fff; border-radius: 999px; box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  font: 500 .9rem/1.3 "Hubot Sans", system-ui, sans-serif;
+}
+#ed-bar[data-count="0"] { opacity: .96; }
+#ed-status { margin-right: 6px; }
+#ed-status a { color: var(--blue, #A0D9EF); }
+#ed-bar button {
+  font: inherit; font-weight: 600; color: #fff; background: transparent; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 7px 16px;
+}
+#ed-bar button:hover:not(:disabled) { border-color: #fff; }
+#ed-bar button:disabled { opacity: .4; cursor: default; }
+#ed-bar button[hidden] { display: none; }
+#ed-bar .ed-primary { background: var(--spark, #FF9248); border-color: var(--spark, #FF9248); color: #000; }
+#ed-bar .ed-primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
+#ed-bar button:focus-visible { outline: 3px solid var(--blue, #A0D9EF); outline-offset: 2px; }
+
+#ed-toast {
+  position: fixed; z-index: 1001; left: 50%; bottom: 84px; transform: translateX(-50%);
+  max-width: min(520px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 12px;
+  background: #fff; color: #000; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); border: 1px solid #000;
+  font: 500 .95rem/1.4 "Hubot Sans", system-ui, sans-serif; text-align: center;
+}
+#ed-toast.ed-error { background: #fff3ec; border-color: #b3400a; color: #7a2a05; }
+#ed-toast[hidden] { display: none; }
+
+#ed-menu {
+  position: fixed; z-index: 1002; display: flex; flex-direction: column; min-width: 170px; padding: 6px;
+  background: #fff; color: #000; border: 1px solid #000; border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+}
+#ed-menu button {
+  font: 500 .95rem/1.2 "Hubot Sans", system-ui, sans-serif; text-align: left; background: none; border: 0;
+  padding: 10px 12px; border-radius: 8px; cursor: pointer; color: #000;
+}
+#ed-menu button:hover, #ed-menu button:focus-visible { background: var(--mist, #CFECF7); outline: none; }
+
+/* Editable things */
+.is-editing .ed-field {
+  outline: 2px dashed transparent; outline-offset: 4px; border-radius: 4px; cursor: text; transition: outline-color .15s;
+}
+.is-editing .ed-field:hover { outline-color: rgba(0, 0, 0, .45); }
+.is-editing .ed-field:focus { outline: 2px solid #000; background: rgba(255, 255, 255, .55); }
+.is-editing .ed-field.ed-dirty { outline: 2px solid var(--spark, #FF9248); }
+.is-editing .ed-field.ed-dirty:focus { outline-color: #000; }
+
+.is-editing .ed-image { cursor: pointer; outline: 2px dashed transparent; outline-offset: 4px; }
+.is-editing .ed-image:hover, .is-editing .ed-image:focus-visible { outline-color: #000; }
+.is-editing .ed-image.ed-dirty { outline: 2px solid var(--spark, #FF9248); }
+
+/* The hero portrait normally ignores the pointer so it never blocks the text; in edit mode it must be clickable. */
+.is-editing .hero-figure { pointer-events: none; }
+.is-editing .hero-figure img.ed-image { pointer-events: auto; }
+.is-editing .hero-star { pointer-events: none; }
+/* The copy block spans the full hero width and sits above the portrait; let clicks fall through to the portrait. */
+.is-editing .hero-copy { pointer-events: none; }
+.is-editing .hero-copy > * { pointer-events: auto; }
+
+/* Reveal fades must not hide things being edited. */
+.is-editing .reveal { opacity: 1 !important; transform: none !important; }
+
+body { padding-bottom: 0; }
+.is-editing .site-footer { padding-bottom: 96px; }
+
+@media (max-width: 560px) {
+  #ed-bar { border-radius: 22px; bottom: 10px; padding: 10px 12px; }
+  #ed-toast { bottom: 110px; }
+}

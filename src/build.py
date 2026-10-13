@@ -48,6 +48,12 @@ CATEGORIES = {
     "faith-leadership": "Faith + Leadership",
 }
 
+# Pages whose text and images can be edited directly on the page (see assets/edit/edit.js).
+# Where the on-page editor saves to (must match src/cms_config.py).
+EDIT_REPO = "Jolextom/rotimiawaye"
+EDIT_BRANCH = "main"
+EDITABLE_PAGES = {"home", "about"}
+
 # page content file -> (template, output path). "" is the home page.
 PAGES = {
     "home": ("home.html", ""),
@@ -231,6 +237,31 @@ def datefmt(value):
     return "%d %s %d" % (d.day, d.strftime("%B"), d.year)
 
 
+
+# ---------- on-page editing ----------
+# Templates call ed('hero.subline') to mark an element as editable on the page. The attribute names the
+# content file and the field inside it, so the editor knows what to change. Pages that are not in
+# EDITABLE_PAGES get no attributes.
+
+@jinja2.pass_context
+def ed(ctx, path, kind="text", file=None):
+    base = ctx.get("edit_file")
+    if not base:
+        return Markup("")
+    return Markup(' data-edit="%s|%s" data-kind="%s"' % (file or base, path, kind))
+
+
+@jinja2.pass_context
+def ed_img(ctx, path, alt=None):
+    base = ctx.get("edit_file")
+    if not base:
+        return Markup("")
+    out = ' data-edit-image="%s|%s"' % (base, path)
+    if alt:
+        out += ' data-edit-alt="%s|%s"' % (base, alt)
+    return Markup(out)
+
+
 # ---------- blog ----------
 
 def load_posts():
@@ -304,7 +335,9 @@ def main():
         icon=icon, logo=logo, logo_with_name=logo_with_name, image=image, link_rel=link_rel,
         site=site, press=press, nav=NAV, categories=CATEGORIES, posts=posts,
         css_v=file_hash(ROOT / "styles.css"), js_v=file_hash(ROOT / "script.js"),
-        cta_path=CTA_PATH,
+        cta_path=CTA_PATH, ed=ed, ed_img=ed_img,
+        edit_v=file_hash(ROOT / "assets" / "edit" / "edit.js") + file_hash(ROOT / "assets" / "edit" / "edit.css"),
+        edit_repo=EDIT_REPO, edit_branch=EDIT_BRANCH,
     )
     env.filters.update(md=md_block, mdi=md_inline, datefmt=datefmt)
 
@@ -326,7 +359,8 @@ def main():
         full_title = page["title"] if key == "home" else "%s | %s" % (page["title"], site["name"])
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,
                description=page.get("description", ""), url=site["url"] + ("/%s/" % out_path if out_path else "/"),
-               body_class="home" if key == "home" else "", cat_posts=cat_posts)
+               body_class="home" if key == "home" else "", cat_posts=cat_posts,
+               edit_file=("content/pages/%s.yml" % key) if key in EDITABLE_PAGES else None)
         built.append(out_path or "/")
 
     # Blog
