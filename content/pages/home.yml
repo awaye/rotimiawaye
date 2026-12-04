@@ -20,7 +20,7 @@ facts:
 featured:
   title: Selected work and thinking
   items:
-    - { icon: brain, tag: Human + AI, name: The Illusions of AI, text: "Research-grounded essays on what AI does to learning and to human connection.", link: /human-ai/ }
+    - { icon: brain, tag: Human + AI, name: The Illusions of AI, text: "Research-grounded essays on what AI does to learning, human connection, reality and safety.", link: /human-ai/ }
     - { icon: scale, tag: Governance, name: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: /governance/ }
     - { icon: layers, tag: Work, name: Project 1 Million, text: "A national initiative to bring safe, ethical AI education to educators, students, SMEs, women and people with special needs in Nigeria by 2030.", link: /work/ }
     - { icon: compass, tag: Faith + Leadership, name: "Faith, leadership and responsibility", text: "Where faith, leadership, technology and human responsibility meet. Articles, talks and teaching.", link: /faith-leadership/ }

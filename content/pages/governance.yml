@@ -21,6 +21,7 @@ framework:
 research:
   title: "Research, frameworks and policy work"
   items:
+    - { icon: shield-check, title: The Illusion of Safety, text: "Dec 2026. An analysis of the OpenAI and Hugging Face incident, and why safeguards fail when they are placed where the risk is not.", link: "https://kini-ai.com/the-illusion-of-safety/" }
     - { icon: presentation, title: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: "" }
     - { icon: landmark, title: AI policy and safety in education, text: "Programming on AI policy and safety in education at the AI for Africa's Education Summit, Lagos 2026.", link: "" }
   study_label: Study and training
