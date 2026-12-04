@@ -25,7 +25,7 @@ advisory:
 research:
   icon: microscope
   title: Research
-  text: "The Illusions of AI series, on AI and learning and on AI and human connection, and a perspective on multimodal learning with NotebookLM."
+  text: "The Illusions of AI series, on AI and learning, human connection, synthetic media and AI safety, and a perspective on multimodal learning with NotebookLM."
   link_label: See the writing
   link: /human-ai/
 training:
