@@ -359,8 +359,10 @@ def main():
         find_nulls(page, "content/pages/%s.yml" % key)
         cat_posts = [p for p in posts if p["category"] == page.get("category")] if page.get("category") else []
         full_title = page["title"] if key == "home" else "%s | %s" % (page["title"], site["name"])
+        page_share = (site["url"] + page["share_image"]) if page.get("share_image") else None
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,
                description=page.get("description", ""), url=site["url"] + ("/%s/" % out_path if out_path else "/"),
+               share_image=page_share,
                body_class="home" if key == "home" else "", cat_posts=cat_posts,
                noindex=(key == "before-we-press-play-download"),
                edit_file=("content/pages/%s.yml" % key) if key in EDITABLE_PAGES else None)
