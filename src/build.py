@@ -50,7 +50,7 @@ CATEGORIES = {
 
 # Pages whose text and images can be edited directly on the page (see assets/edit/edit.js).
 # Where the on-page editor saves to (must match src/cms_config.py).
-EDIT_REPO = "Jolextom/rotimiawaye"
+EDIT_REPO = "awaye/rotimiawaye"
 EDIT_BRANCH = "main"
 EDITABLE_PAGES = {"home", "about", "before-we-press-play"}
 

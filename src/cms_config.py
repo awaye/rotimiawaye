@@ -11,7 +11,7 @@ import pathlib
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = "Jolextom/rotimiawaye"
+REPO = "awaye/rotimiawaye"
 
 ICONS = sorted(p.stem for p in (ROOT / "assets" / "icons").glob("*.svg"))
 CATEGORIES = [("Human + AI", "human-ai"), ("Governance", "governance"), ("Faith + Leadership", "faith-leadership")]
