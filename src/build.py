@@ -52,7 +52,7 @@ CATEGORIES = {
 # Where the on-page editor saves to (must match src/cms_config.py).
 EDIT_REPO = "Jolextom/rotimiawaye"
 EDIT_BRANCH = "main"
-EDITABLE_PAGES = {"home", "about"}
+EDITABLE_PAGES = {"home", "about", "before-we-press-play"}
 
 # page content file -> (template, output path). "" is the home page.
 PAGES = {
@@ -64,6 +64,8 @@ PAGES = {
     "about": ("about.html", "about"),
     "lets-talk": ("lets-talk.html", "lets-talk"),
     "thanks": ("thanks.html", "lets-talk/thanks"),
+    "before-we-press-play": ("before-we-press-play.html", "before-we-press-play"),
+    "before-we-press-play-download": ("before-we-press-play-download.html", "before-we-press-play/download"),
 }
 
 
@@ -360,6 +362,7 @@ def main():
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,
                description=page.get("description", ""), url=site["url"] + ("/%s/" % out_path if out_path else "/"),
                body_class="home" if key == "home" else "", cat_posts=cat_posts,
+               noindex=(key == "before-we-press-play-download"),
                edit_file=("content/pages/%s.yml" % key) if key in EDITABLE_PAGES else None)
         built.append(out_path or "/")
 
@@ -391,7 +394,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/blog/</link>'
         "<description>%s</description>%s</channel></rss>" % (xml_escape(site["name"]), site["url"], xml_escape(blog.get("description", "")), "".join(feed_items)),
         encoding="utf-8")
-    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/%s/" % CTA_PATH, "/blog/"] + [p["url"] for p in posts]
+    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/%s/" % CTA_PATH, "/blog/"] + [p["url"] for p in posts]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
         % "".join("<url><loc>%s%s</loc></url>" % (site["url"], u) for u in urls), encoding="utf-8")

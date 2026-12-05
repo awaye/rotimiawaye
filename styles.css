@@ -383,3 +383,14 @@ body:not(.home) .site-header { background: var(--blue); }
   .split-body .feature-desc { grid-column: 1 / -1; }
   .split-body .feature-arrow { grid-row: 2; grid-column: 2; }
 }
+
+/* ---------- Before We Press Play page & download funnel ---------- */
+.btn-outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+.meta-strip { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 20px 0 0; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.meta-strip a { color: var(--ink); text-decoration-color: var(--spark); text-decoration-thickness: 2px; }
+.cite-box { background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 0 12px 12px 0; padding: 18px 22px; margin: 0 0 18px; max-width: 62ch; font-size: var(--fs-small); color: var(--ink); }
+.check-field { display: flex; align-items: flex-start; gap: 12px; font-weight: 500; font-size: var(--fs-small); color: var(--ink-soft); cursor: pointer; }
+.check-field input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); flex: 0 0 auto; cursor: pointer; }
+.form-note { margin: -16px 0 0; font-size: var(--fs-small); color: var(--ink-soft); max-width: 56ch; }
+.split-body > .form { margin-top: 24px; }

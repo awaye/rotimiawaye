@@ -14,10 +14,14 @@ focus:
     - { icon: route, title: Responsible adoption, text: "Institutional readiness, stakeholder engagement and a practical path from pilot to practice." }
 framework:
   title: Before We Press Play
-  statement: What could go wrong?
-  text: "The framework asks that question before a tool is switched on, not after."
-  soon_label: Coming soon.
-  soon_text: The full Before We Press Play framework will be published here.
+  statement: "Before we press play, what could go wrong, what must remain human, and who is responsible?"
+  text: "Version 1.0 (BWPP-OP1.0:1226) is now published under CC BY 4.0 and archived on Zenodo (DOI 10.5281/zenodo.24854453). An 8-step AI decision framework for organisations and product teams."
+  link_label: "Explore Before We Press Play v1.0"
+  link: "/before-we-press-play/"
+  zenodo_label: "Read on Zenodo (DOI)"
+  zenodo_link: "https://doi.org/10.5281/zenodo.24854453"
+  soon_label: ""
+  soon_text: ""
 research:
   title: "Research, frameworks and policy work"
   items:

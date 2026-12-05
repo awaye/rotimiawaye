@@ -141,7 +141,12 @@ def pages():
     f.append(file("Governance", "content/pages/governance.yml", "governance", seo() + [hidden("category"),
         page_head(),
         obj("Focus areas", "focus", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
-        obj("Before We Press Play", "framework", [s("Heading", "title"), s("Large statement", "statement"), t("Paragraph", "text")] + soon("")),
+        obj("Before We Press Play", "framework", [
+            s("Heading", "title"), s("Large statement", "statement"), t("Paragraph", "text"),
+            s("Primary button label", "link_label", required=False), link("Primary link", "link"),
+            s("Zenodo button label", "zenodo_label", required=False), link("Zenodo link", "zenodo_link"),
+            s("Placeholder label", "soon_label", required=False), t("Placeholder text", "soon_text", required=False),
+        ]),
         obj("Research, frameworks and policy work", "research", [
             s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}"),
             s("Label above the training courses", "study_label"),
@@ -195,6 +200,44 @@ def pages():
         page_head(), s("Link label", "back_label")]))
     f.append(file("Writing page (blog list)", "content/pages/blog.yml", "blog_page", seo() + [
         page_head(), s("Text when there are no posts yet", "empty_text"), closing()]))
+    f.append(file("Before We Press Play (v1.0)", "content/pages/before-we-press-play.yml", "before_we_press_play", seo() + [
+        page_head(),
+        obj("Version and DOI strip", "meta", [
+            s("Version label", "version"), s("DOI label", "doi_label"), s("DOI URL", "doi_url"),
+            s("Licence label", "licence_label"), s("Licence URL", "licence_url"),
+            s("Primary button", "primary_cta"), s("Zenodo button", "zenodo_cta"),
+        ]),
+        obj("Overview", "overview", [
+            s("Heading", "title"), t("Core question statement", "statement"),
+            {"label": "Paragraphs", "name": "paragraphs", "widget": "list", "field": t("Paragraph", "paragraph")},
+            s("Boundary label", "boundary_label"), t("Boundary text", "boundary_text"),
+        ]),
+        obj("The 8 steps", "steps", [s("Heading", "title"), lst("Steps", "items", [icon(), s("Title", "title"), t("Text", "text")], summary="{{fields.title}}")]),
+        obj("What is in v1.0", "pack", [s("Heading", "title"), lst("Documents", "items", [icon(), s("Title", "title"), t("Text", "text")], summary="{{fields.title}}")]),
+        obj("Standards alignment", "standards", [
+            s("Heading", "title"), s("Statement", "statement"), t("Intro", "text"),
+            lst("Groups", "items", [icon(), s("Title", "title"), t("Text", "text")], summary="{{fields.title}}"),
+        ]),
+        obj("Download funnel form", "download", [
+            s("Heading", "title"), t("Side note", "side_note"), t("Form intro", "intro"),
+            s("Name label", "name_label"), s("Email label", "email_label"), s("Organisation label", "org_label"),
+            s("Use-case label", "role_label"), strings("Use-case options", "roles"),
+            t("Updates checkbox label", "updates_label"), t("Privacy note", "privacy_note"), s("Button label", "button"),
+        ]),
+        obj("Citation", "citation", [s("Heading", "title"), t("Recommended citation", "text"), t("Attribution note", "note")]),
+        closing(),
+    ]))
+    f.append(file("Before We Press Play (Download page)", "content/pages/before-we-press-play-download.yml", "before_we_press_play_download", seo() + [
+        page_head(),
+        obj("Bundle", "bundle", [
+            s("Heading", "title"), s("Statement", "statement"), t("Text", "text"),
+            s("ZIP button label", "zip_label"), s("ZIP file path", "zip_url"),
+            s("Zenodo button label", "zenodo_label"), s("Zenodo URL", "zenodo_url"),
+        ]),
+        obj("Individual files", "files", [s("Heading", "title"), lst("Files", "items", ROW(), summary="{{fields.title}}")]),
+        s("Back link label", "back_label"),
+        closing(),
+    ]))
     return f
 
 

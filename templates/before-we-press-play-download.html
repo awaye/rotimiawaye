@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.bundle.title }}</h2>
+        <div class="split-body">
+          <p class="statement">{{ page.bundle.statement }}</p>
+          <p>{{ page.bundle.text }}</p>
+          <div class="cta-row">
+            <a class="btn btn-spark" href="{{ page.bundle.zip_url }}" download>{{ page.bundle.zip_label }}</a>
+            <a class="btn btn-outline" href="{{ page.bundle.zenodo_url }}"{{ link_rel(page.bundle.zenodo_url) }}>{{ page.bundle.zenodo_label }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.files.title }}</h2>
+        <div class="split-body">
+          {{ m.rows(page.files["items"], true) }}
+          <p style="margin-top: 28px;"><a class="arrow-link" href="/before-we-press-play/">{{ page.back_label }}</a></p>
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

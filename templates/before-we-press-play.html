@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    <section class="page-head">
+      <div class="wrap">
+        <p class="page-num"{{ ed('head.num') }}>{{ page.head.num }}</p>
+        <h1{{ ed('head.title') }}>{{ page.head.title }}</h1>
+        <p class="lead"{{ ed('head.lead') }}>{{ page.head.lead }}</p>
+        <p class="meta-strip">
+          <span>{{ page.meta.version }}</span>
+          <span aria-hidden="true">&middot;</span>
+          <a href="{{ page.meta.doi_url }}"{{ link_rel(page.meta.doi_url) }}>{{ page.meta.doi_label }}</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="{{ page.meta.licence_url }}"{{ link_rel(page.meta.licence_url) }}>{{ page.meta.licence_label }}</a>
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-spark" href="#download">{{ page.meta.primary_cta }}</a>
+          <a class="btn btn-outline" href="{{ page.meta.doi_url }}"{{ link_rel(page.meta.doi_url) }}>{{ page.meta.zenodo_cta }}</a>
+        </div>
+      </div>
+      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('overview.title') }}>{{ page.overview.title }}</h2>
+        <div class="split-body">
+          <p class="statement"{{ ed('overview.statement') }}>{{ page.overview.statement }}</p>
+          {% for para in page.overview.paragraphs %}
+          <p{{ ed('overview.paragraphs[' ~ loop.index0 ~ ']') }}>{{ para }}</p>
+          {% endfor %}
+          {{ m.soon(page.overview.boundary_label, page.overview.boundary_text) }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('steps.title') }}>{{ page.steps.title }}</h2>
+        {{ m.rows(page.steps["items"], true, 'steps.items') }}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('pack.title') }}>{{ page.pack.title }}</h2>
+        {{ m.rows(page.pack["items"], true, 'pack.items') }}
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('standards.title') }}>{{ page.standards.title }}</h2>
+        <div class="split-body">
+          <p class="statement"{{ ed('standards.statement') }}>{{ page.standards.statement }}</p>
+          <p{{ ed('standards.text') }}>{{ page.standards.text }}</p>
+          {{ m.rows(page.standards["items"], true, 'standards.items') }}
+        </div>
+      </div>
+    </section>
+
+    {% set d = page.download %}
+    <section class="section" id="download">
+      <div class="wrap split">
+        <div>
+          <h2 class="split-title"{{ ed('download.title') }}>{{ d.title }}</h2>
+          <p class="split-note">{{ d.side_note }} <a href="{{ page.meta.doi_url }}"{{ link_rel(page.meta.doi_url) }}>Open Zenodo</a></p>
+        </div>
+
+        <div class="split-body">
+          <p{{ ed('download.intro') }}>{{ d.intro }}</p>
+          <form class="form" name="bwpp-download" method="POST" action="/before-we-press-play/download/" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="bwpp-download">
+            <input type="hidden" name="framework-version" value="BWPP-OP1.0:1226">
+            <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+            <fieldset class="field">
+              <legend>{{ d.role_label }}</legend>
+              <div class="choices">
+                {% for r in d.roles %}
+                <label><input type="radio" name="use_case" value="{{ r }}"{% if loop.first %} required{% endif %}><span>{{ r }}</span></label>
+                {% endfor %}
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="bwpp-name">{{ d.name_label }}</label>
+                <input id="bwpp-name" name="name" type="text" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="bwpp-email">{{ d.email_label }}</label>
+                <input id="bwpp-email" name="email" type="email" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bwpp-org">{{ d.org_label }} <span class="optional">(optional)</span></label>
+              <input id="bwpp-org" name="organisation" type="text" autocomplete="organization">
+            </div>
+
+            <label class="check-field">
+              <input type="checkbox" name="updates_opt_in" value="yes">
+              <span>{{ d.updates_label }}</span>
+            </label>
+
+            <button class="btn btn-spark" type="submit">{{ d.button }}</button>
+            <p class="form-note">{{ d.privacy_note }}</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('citation.title') }}>{{ page.citation.title }}</h2>
+        <div class="split-body">
+          <p class="cite-box"{{ ed('citation.text') }}>{{ page.citation.text }}</p>
+          <p{{ ed('citation.note') }}>{{ page.citation.note }}</p>
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

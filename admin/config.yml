@@ -501,15 +501,32 @@ collections:
         name: text
         widget: text
         required: true
+      - label: Primary button label
+        name: link_label
+        widget: string
+        required: false
+      - label: Primary link
+        name: link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
+      - label: Zenodo button label
+        name: zenodo_label
+        widget: string
+        required: false
+      - label: Zenodo link
+        name: zenodo_link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
       - label: Placeholder label
         name: soon_label
         widget: string
-        required: true
-        hint: 'Shown in bold, for example: Coming soon.'
+        required: false
       - label: Placeholder text
         name: soon_text
         widget: text
-        required: true
+        required: false
     - label: Research, frameworks and policy work
       name: research
       widget: object
@@ -1331,6 +1348,386 @@ collections:
         required: true
     - label: Text when there are no posts yet
       name: empty_text
+      widget: string
+      required: true
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: Before We Press Play (v1.0)
+    name: before_we_press_play
+    file: content/pages/before-we-press-play.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: Version and DOI strip
+      name: meta
+      widget: object
+      collapsed: false
+      fields:
+      - label: Version label
+        name: version
+        widget: string
+        required: true
+      - label: DOI label
+        name: doi_label
+        widget: string
+        required: true
+      - label: DOI URL
+        name: doi_url
+        widget: string
+        required: true
+      - label: Licence label
+        name: licence_label
+        widget: string
+        required: true
+      - label: Licence URL
+        name: licence_url
+        widget: string
+        required: true
+      - label: Primary button
+        name: primary_cta
+        widget: string
+        required: true
+      - label: Zenodo button
+        name: zenodo_cta
+        widget: string
+        required: true
+    - label: Overview
+      name: overview
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Core question statement
+        name: statement
+        widget: text
+        required: true
+      - label: Paragraphs
+        name: paragraphs
+        widget: list
+        field:
+          label: Paragraph
+          name: paragraph
+          widget: text
+          required: true
+      - label: Boundary label
+        name: boundary_label
+        widget: string
+        required: true
+      - label: Boundary text
+        name: boundary_text
+        widget: text
+        required: true
+    - label: The 8 steps
+      name: steps
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Steps
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        summary: '{{fields.title}}'
+    - label: What is in v1.0
+      name: pack
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Documents
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        summary: '{{fields.title}}'
+    - label: Standards alignment
+      name: standards
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Statement
+        name: statement
+        widget: string
+        required: true
+      - label: Intro
+        name: text
+        widget: text
+        required: true
+      - label: Groups
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        summary: '{{fields.title}}'
+    - label: Download funnel form
+      name: download
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Side note
+        name: side_note
+        widget: text
+        required: true
+      - label: Form intro
+        name: intro
+        widget: text
+        required: true
+      - label: Name label
+        name: name_label
+        widget: string
+        required: true
+      - label: Email label
+        name: email_label
+        widget: string
+        required: true
+      - label: Organisation label
+        name: org_label
+        widget: string
+        required: true
+      - label: Use-case label
+        name: role_label
+        widget: string
+        required: true
+      - label: Use-case options
+        name: roles
+        widget: list
+        field:
+          label: Item
+          name: item
+          widget: string
+          required: true
+      - label: Updates checkbox label
+        name: updates_label
+        widget: text
+        required: true
+      - label: Privacy note
+        name: privacy_note
+        widget: text
+        required: true
+      - label: Button label
+        name: button
+        widget: string
+        required: true
+    - label: Citation
+      name: citation
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Recommended citation
+        name: text
+        widget: text
+        required: true
+      - label: Attribution note
+        name: note
+        widget: text
+        required: true
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: Before We Press Play (Download page)
+    name: before_we_press_play_download
+    file: content/pages/before-we-press-play-download.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: Bundle
+      name: bundle
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Statement
+        name: statement
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+      - label: ZIP button label
+        name: zip_label
+        widget: string
+        required: true
+      - label: ZIP file path
+        name: zip_url
+        widget: string
+        required: true
+      - label: Zenodo button label
+        name: zenodo_label
+        widget: string
+        required: true
+      - label: Zenodo URL
+        name: zenodo_url
+        widget: string
+        required: true
+    - label: Individual files
+      name: files
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Files
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        - label: Link
+          name: link
+          widget: string
+          required: false
+          hint: Optional. A web address, or a page such as /work/.
+        summary: '{{fields.title}}'
+    - label: Back link label
+      name: back_label
       widget: string
       required: true
     - label: Closing banner (black, at the bottom)

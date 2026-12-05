@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ description }}">
+  {% if noindex | default(false) %}<meta name="robots" content="noindex">{% endif %}
   <meta name="theme-color" content="#A0D9EF">
   <link rel="canonical" href="{{ url }}">
   <meta property="og:title" content="{{ page_title }}">

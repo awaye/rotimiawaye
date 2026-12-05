@@ -1,0 +1,26 @@
+title: "Download Before We Press Play (v1.0)"
+description: "Download the editable Word (.docx) templates and PDF bundle for Before We Press Play v1.0 (BWPP-OP1.0:1226)."
+head:
+  num: "Toolkit ready · BWPP-OP1.0:1226"
+  title: "Your editable toolkit is ready."
+  lead: "Download the full v1.0 ZIP bundle or pick individual editable Word (.docx) and PDF files below."
+bundle:
+  title: "Complete v1.0 toolkit"
+  statement: "Everything in one download."
+  text: "Includes all four editable Word (.docx) files and all four clean Zenodo-archived PDFs (CC BY 4.0). Your filled-in Decision Records remain your own confidential property."
+  zip_label: "Download full v1.0 ZIP bundle (.docx + .pdf)"
+  zip_url: "/assets/downloads/bwpp-v1.0/Before-We-Press-Play-v1.0-Editable-Toolkit.zip"
+  zenodo_label: "View permanent Zenodo DOI record"
+  zenodo_url: "https://doi.org/10.5281/zenodo.24854453"
+files:
+  title: "Individual files"
+  items:
+    - { icon: file-text, title: "Full Decision Record Template (.docx)", text: "5-page blank fillable Word template for Limited and High Risk initiatives.", link: "/assets/downloads/bwpp-v1.0/BWPP-v1.0-Full-Decision-Record-Template.docx" }
+    - { icon: layers, title: "One-Page Brief Template (.docx)", text: "1-page blank fillable Word template for Minimal-risk uses or executive summaries.", link: "/assets/downloads/bwpp-v1.0/BWPP-v1.0-One-Page-Brief-Template.docx" }
+    - { icon: award, title: "Worked Example: KlaraGrid HandbokSearch (.docx)", text: "Completed 1-page Minimal-risk example you can study or adapt.", link: "/assets/downloads/bwpp-v1.0/BWPP-v1.0-Worked-Example-One-Page-Brief.docx" }
+    - { icon: book-open, title: "Framework Manual (.pdf)", text: "19-page v1.0 Manual with clickable contents, Glossary and Annexes A to D (DOI 10.5281/zenodo.24854453).", link: "/assets/downloads/bwpp-v1.0/BWPP-v1.0-Framework-Manual.pdf" }
+    - { icon: book-open, title: "Framework Manual (.docx)", text: "Editable Word version of the 19-page Manual for internal adaptation under CC BY 4.0.", link: "/assets/downloads/bwpp-v1.0/BWPP-v1.0-Framework-Manual.docx" }
+back_label: "Back to Before We Press Play"
+closing:
+  heading: "Want to walk through a real use case?"
+  text: "Book a practical governance review or team session on applying Before We Press Play."

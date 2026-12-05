@@ -16,7 +16,16 @@
         <div class="split-body">
           <p class="statement">{{ page.framework.statement }}</p>
           <p>{{ page.framework.text }}</p>
+          {% if page.framework.get('link') %}
+          <div class="cta-row">
+            <a class="btn btn-spark" href="{{ page.framework.link }}">{{ page.framework.link_label }}</a>
+            {% if page.framework.get('zenodo_link') %}
+            <a class="btn btn-outline" href="{{ page.framework.zenodo_link }}"{{ link_rel(page.framework.zenodo_link) }}>{{ page.framework.zenodo_label }}</a>
+            {% endif %}
+          </div>
+          {% else %}
           {{ m.soon(page.framework.soon_label, page.framework.soon_text) }}
+          {% endif %}
         </div>
       </div>
     </section>

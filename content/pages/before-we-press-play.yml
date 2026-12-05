@@ -1,0 +1,73 @@
+title: Before We Press Play (v1.0)
+description: "An open 8-step AI adoption and governance decision framework (BWPP-OP1.0:1226) by Rotimi Awaye. Free under CC BY 4.0, archived on Zenodo with DOI 10.5281/zenodo.24854453."
+head:
+  num: "Framework v1.0 · BWPP-OP1.0:1226"
+  title: Before We Press Play
+  lead: "An open 8-step decision framework for adopting and building AI without losing human agency."
+meta:
+  version: "Version 1.0 (December 2026)"
+  doi_label: "DOI: 10.5281/zenodo.24854453"
+  doi_url: "https://doi.org/10.5281/zenodo.24854453"
+  licence_label: "CC BY 4.0"
+  licence_url: "https://creativecommons.org/licenses/by/4.0/"
+  primary_cta: "Get the editable Word toolkit"
+  zenodo_cta: "Read open PDFs on Zenodo"
+overview:
+  title: Core question
+  statement: "Before we press play, what could go wrong, what must remain human, and who is responsible?"
+  paragraphs:
+    - "Most organisations do not fail at AI governance because they dislike rules. They fail because the rules arrive too late, buried inside 200-page statutes and disconnected spreadsheets after a tool is already live."
+    - "Before We Press Play sits in front of the laws and standards. It gives operational teams, founders, product leads and public bodies a single working sequence that takes 15 to 20 minutes for a low-risk internal tool and scales cleanly to High-Risk systems when the stakes rise."
+    - "One framework covers two tracks: adopting AI inside your own organisation (Track O), shipping an AI product to external users or clients (Track P), or doing both at once (Track OP)."
+  boundary_label: "Boundary and licence."
+  boundary_text: "Decision method only, not legal advice, conformity assessment or certification. Licensed under CC BY 4.0. Your completed Decision Records remain your own confidential property."
+steps:
+  title: The 8 steps
+  items:
+    - { icon: shield-check, title: "1. Triage", text: "Check for live shadow AI, confirm your legal and data roles, clear the 10 prohibited practices, and set your risk tier." }
+    - { icon: compass, title: "2. Purpose", text: "Define the measurable gain, the funded operating runway, and the people affected before committing budget." }
+    - { icon: users, title: "3. Preserve", text: "Name the human skills, final authority and firm red lines that must survive automation." }
+    - { icon: scale, title: "4. Reimagine", text: "Run the UNESCO necessity check against a non-AI baseline, log risks and impacts, and flag DPIA, EU FRIA or climate duties." }
+    - { icon: layers, title: "5. Integrate", text: "Lock down AI authority boundaries, vendor and data rules, transparency, and pre-launch tests across four universal dimensions." }
+    - { icon: route, title: "6. Controls", text: "Assign one accountable owner per decision in a RACI matrix, configure the seven-button Remote Control, and wire a four-step kill switch." }
+    - { icon: file-text, title: "7. Play", text: "Verify the live setup matches the record, complete an independent review, confirm statutory filings, and sign off on launch scope." }
+    - { icon: clock, title: "8. Observe", text: "Monitor live benefits, drift, human reliance and external incidents, and re-triage whenever scope or law shifts." }
+pack:
+  title: What is in v1.0
+  items:
+    - { icon: book-open, title: "Framework Manual (19 pages)", text: "Concise 8-step operational rules, Track O and Track P tables, plain-English Glossary, and Annexes A to D." }
+    - { icon: file-text, title: "Full Decision Record (5 pages)", text: "Clean, blank fillable template for Limited and High Risk initiatives across organisations, portfolios or products." }
+    - { icon: layers, title: "One-Page Brief (1 page)", text: "Standalone single-page record for simple Minimal-risk tools (15 to 20 minutes) or an executive summary of a Full Decision Record." }
+    - { icon: award, title: "Worked Example (1 page)", text: "Completed Minimal-risk brief for a fictional Swedish firm (KlaraGrid HandbokSearch) showing de-escalation by design, RACI ownership and a concrete kill switch." }
+standards:
+  title: Built to work across borders
+  statement: "390 requirements mapped across 11 laws and standards."
+  text: "Teams working across Europe, Africa and international markets build reusable governance evidence once, without treating emerging markets as an afterthought."
+  items:
+    - { icon: scale, title: "EU AI law", text: "EU AI Act (Regulation (EU) 2024/1689) and Digital Omnibus on AI (Regulation (EU) 2026/1744), including Annex III and Annex I timelines." }
+    - { icon: shield-check, title: "ISO/IEC standards", text: "ISO/IEC 42001:2023 (+ Amd 1:2024 Climate Action), ISO/IEC 23894:2023 (risk management), and ISO/IEC 42005:2025 (impact assessment)." }
+    - { icon: globe, title: "Global benchmarks", text: "NIST AI RMF 1.0 and Generative AI Profile (AI 600-1), OECD AI Principles and Incident Reporting Framework, UNESCO Recommendation on the Ethics of AI, and African Union Continental AI Strategy." }
+    - { icon: file-text, title: "Comparative data protection", text: "EU GDPR, UK GDPR (including Data (Use and Access) Act 2025 Arts 22A to 22D), Nigeria NDPA 2023 and GAID 2025, and Kenya DPA 2019 and 2021 Regulations." }
+download:
+  title: Download the editable toolkit
+  side_note: "Prefer the open-access PDF archive with no form? Download directly on Zenodo using DOI 10.5281/zenodo.24854453."
+  intro: "Enter your details below to unlock immediate download of the editable Word (.docx) templates, full v1.0 ZIP bundle, and PDF copies."
+  name_label: "Your name"
+  email_label: "Work or personal email"
+  org_label: "Organisation"
+  role_label: "How are you planning to use BWPP?"
+  roles:
+    - "Internal AI governance (Track O)"
+    - "Building an AI product (Track P)"
+    - "Advisory, policy or research"
+    - "Education or public sector"
+  updates_label: "Send me v1.1 updates and upcoming worked examples (optional; unsubscribe anytime)."
+  privacy_note: "Your details are used only to provide the toolkit and any updates you opt into. Never sold or shared."
+  button: "Unlock editable toolkit"
+citation:
+  title: Cite or adapt
+  text: "Awaye, R. (2026). Before We Press Play (v1.0): An 8-Step AI Adoption and Governance Decision Framework (BWPP-OP1.0:1226). Zenodo. https://doi.org/10.5281/zenodo.24854453"
+  note: "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). If you adapt the framework, credit Rotimi Awaye and Before We Press Play, note that your version is modified, and do not imply endorsement."
+closing:
+  heading: "Need help applying BWPP?"
+  text: "Run a Before We Press Play governance review, stress-test a live AI rollout, or train your team on practical AI decision-making."
