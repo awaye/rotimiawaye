@@ -118,6 +118,8 @@ def pages():
             s("Name above the headline", "name"),
             s("Headline, first line", "headline_top"), s("Headline, second line", "headline_bottom"),
             s("Line under the headline", "subline"), s("Button label", "button"),
+            s("Second button label", "secondary_button", "Optional outline button beside the main button.", required=False),
+            link("Second button link", "secondary_link", "Optional. Page address for the second button, such as /before-we-press-play/."),
             img("Photo", "image", "A cut-out photo with a transparent background (PNG or WebP), at least 1100 pixels wide."),
             s("Photo description", "image_alt", "For people who cannot see the image"),
         ]),

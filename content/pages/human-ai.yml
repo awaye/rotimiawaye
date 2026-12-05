@@ -19,10 +19,10 @@ illusions:
   title: The Illusions of AI
   note: A series on the illusions AI creates, from how we learn and connect to what is real and what is safe.
   items:
-    - { icon: book-open, title: The Illusion of Learning, text: "Research-grounded analysis of AI and learning, drawing on MIT work and contemporary research into AI-assisted cognition.", link: "" }
-    - { icon: messages-square, title: The Illusion of Connection, text: "The second instalment, on the social impact of AI and the risk of people replacing real human connection with AI.", link: "" }
-    - { icon: newspaper, title: The Illusion of Reality, text: "On synthetic media and verification: the false belief that what we see, hear and receive digitally maps to what is actually happening.", link: "https://kini-ai.com/category/the-illusion-series/" }
-    - { icon: shield-check, title: The Illusion of Safety, text: "An analysis of the OpenAI and Hugging Face incident, and why safeguards fail when they are placed where the risk is not.", link: "https://kini-ai.com/the-illusion-of-safety/" }
+    - { icon: book-open, title: The Illusion of Learning, text: "Aug 2025. Research-grounded analysis of AI and learning, drawing on MIT work and contemporary research into AI-assisted cognition.", link: "https://kini-ai.com/the-illusion-of-learning/" }
+    - { icon: messages-square, title: The Illusion of Connection, text: "Jan 2026. The second instalment, on the social impact of AI and the risk of people replacing real human connection with AI.", link: "https://kini-ai.com/the-illusion-of-connection/" }
+    - { icon: newspaper, title: The Illusion of Reality, text: "Aug 2026. On synthetic media and verification: the false belief that what we see, hear and receive digitally maps to what is actually happening.", link: "https://kini-ai.com/the-illusion-of-reality/" }
+    - { icon: shield-check, title: The Illusion of Safety, text: "Dec 2026. An analysis of the OpenAI and Hugging Face incident, and why safeguards fail when they are placed where the risk is not.", link: "https://kini-ai.com/the-illusion-of-safety/" }
 publications:
   title: "Research, essays and publications"
   items:

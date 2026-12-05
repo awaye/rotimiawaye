@@ -117,6 +117,16 @@ collections:
         name: button
         widget: string
         required: true
+      - label: Second button label
+        name: secondary_button
+        widget: string
+        required: false
+        hint: Optional outline button beside the main button.
+      - label: Second button link
+        name: secondary_link
+        widget: string
+        required: false
+        hint: Optional. Page address for the second button, such as /before-we-press-play/.
       - label: Photo
         name: image
         widget: image

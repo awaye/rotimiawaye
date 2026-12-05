@@ -10,6 +10,9 @@
         <p class="hero-ask"{{ ed('hero.subline') }}>{{ hero.subline }}</p>
         <div class="cta-row">
           <a class="btn btn-spark" href="/{{ cta_path }}/"{{ ed('hero.button') }}>{{ hero.button }}</a>
+          {% if hero.secondary_button %}
+          <a class="btn btn-outline" href="{{ hero.secondary_link | default('/before-we-press-play/') }}"{{ ed('hero.secondary_button') }}>{{ hero.secondary_button }}</a>
+          {% endif %}
         </div>
       </div>
 
