@@ -325,6 +325,8 @@ def main():
     shutil.copy(ROOT / "script.js", DIST / "script.js")
     if (ROOT / "admin").exists():
         shutil.copytree(ROOT / "admin", DIST / "admin")
+    if (ROOT / "_headers").exists():
+        shutil.copy(ROOT / "_headers", DIST / "_headers")
 
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(str(TEMPLATES)),

@@ -69,7 +69,7 @@
 
         <div class="split-body">
           <p{{ ed('download.intro') }}>{{ d.intro }}</p>
-          <form class="form" name="bwpp-download" method="POST" action="/before-we-press-play/download/" data-netlify="true" netlify-honeypot="bot-field">
+          <form class="form" name="bwpp-download" method="POST" action="/api/submit">
             <input type="hidden" name="form-name" value="bwpp-download">
             <input type="hidden" name="framework-version" value="BWPP-OP1.0:1226">
             <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>

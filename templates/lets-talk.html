@@ -11,7 +11,7 @@
           <p class="split-note">{{ page.side.note }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
         </div>
 
-        <form class="form" name="enquiry" method="POST" action="/{{ cta_path }}/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="form" name="enquiry" method="POST" action="/api/submit">
           <input type="hidden" name="form-name" value="enquiry">
           <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
