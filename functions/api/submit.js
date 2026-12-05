@@ -87,49 +87,111 @@ async function addOptInContact(apiKey, segmentId, { email, name }) {
 }
 
 function buildBwppAutoReply(name) {
-  const firstName = (name.split(/\s+/).filter(Boolean)[0] || "there");
+  const firstName = name.split(/\s+/).filter(Boolean)[0] || "there";
+  const zipUrl =
+    "https://rotimiawaye.com/assets/downloads/bwpp-v1.0/Before-We-Press-Play-v1.0-Editable-Toolkit.zip";
+  const zenodoUrl = "https://doi.org/10.5281/zenodo.24854453";
+  const siteUrl = "https://rotimiawaye.com";
+  const letsTalkUrl = "https://rotimiawaye.com/lets-talk/";
+  const linkedinUrl = "https://www.linkedin.com/in/awayerotimiadeniyi";
+
   const text = [
     `Hi ${firstName},`,
     "",
-    "Thank you for downloading Before We Press Play (v1.0, BWPP-OP1.0:1226).",
+    "Thank you for downloading Before We Press Play (v1.0, BWPP-OP1.0:1226). Here is a direct copy of the editable toolkit so you always have it to hand.",
     "",
-    "Here are your direct links whenever you need them again:",
+    "Download the editable v1.0 ZIP toolkit (.docx and .pdf, hosted on rotimiawaye.com):",
+    zipUrl,
     "",
-    "Download page (full ZIP bundle and individual Word and PDF files):",
-    "https://rotimiawaye.com/before-we-press-play/download/",
-    "",
-    "Direct ZIP download (.docx + .pdf):",
-    "https://rotimiawaye.com/assets/downloads/bwpp-v1.0/Before-We-Press-Play-v1.0-Editable-Toolkit.zip",
-    "",
-    "Permanent Zenodo record (DOI 10.5281/zenodo.24854453):",
-    "https://doi.org/10.5281/zenodo.24854453",
+    "Permanent archive and citation record on Zenodo (DOI 10.5281/zenodo.24854453):",
+    zenodoUrl,
     "",
     "Where to start:",
-    "If you are assessing a simple, low-risk internal tool, begin with the One-Page Brief (15 to 20 minutes) alongside the KlaraGrid worked example. For Limited or High Risk systems, use the five-page Full Decision Record.",
+    "For a simple, low-risk internal tool, begin with the One-Page Brief (15 to 20 minutes) alongside the KlaraGrid worked example.",
+    "For Limited or High Risk systems, work through the five-page Full Decision Record.",
     "",
     "Everything in the pack is free to use and adapt under CC BY 4.0, and your completed Decision Records remain your own confidential property.",
     "",
     "If you are working through a live AI rollout or want a second pair of eyes on a decision record, just hit reply. I read every email.",
     "",
     "Warm regards,",
+    "",
     "Rotimi Awaye",
-    "https://rotimiawaye.com",
+    "AI Governance, Safety and Education | Co-Founder, Kini AI",
+    `Website: ${siteUrl}`,
+    `LinkedIn: ${linkedinUrl}`,
+    `Start a conversation: ${letsTalkUrl}`,
   ].join("\n");
 
-  const html = `<!doctype html><html><body style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#141414;line-height:1.65;max-width:580px;margin:0 auto;padding:24px 16px;">
-<p>Hi ${escHtml(firstName)},</p>
-<p>Thank you for downloading Before We Press Play (v1.0, BWPP-OP1.0:1226).</p>
-<p>Here are your direct links whenever you need them again:</p>
-<ul style="padding-left:20px;">
-  <li><a href="https://rotimiawaye.com/before-we-press-play/download/" style="color:#141414;">Download page</a> (full ZIP bundle and individual Word and PDF files)</li>
-  <li><a href="https://rotimiawaye.com/assets/downloads/bwpp-v1.0/Before-We-Press-Play-v1.0-Editable-Toolkit.zip" style="color:#141414;">Direct ZIP download (.docx + .pdf)</a></li>
-  <li><a href="https://doi.org/10.5281/zenodo.24854453" style="color:#141414;">Permanent Zenodo record</a> (DOI 10.5281/zenodo.24854453)</li>
-</ul>
-<p>Where to start: if you are assessing a simple, low-risk internal tool, begin with the One-Page Brief (15 to 20 minutes) alongside the KlaraGrid worked example. For Limited or High Risk systems, use the five-page Full Decision Record.</p>
-<p>Everything in the pack is free to use and adapt under CC BY 4.0, and your completed Decision Records remain your own confidential property.</p>
-<p>If you are working through a live AI rollout or want a second pair of eyes on a decision record, just hit reply. I read every email.</p>
-<p>Warm regards,<br>Rotimi Awaye<br><a href="https://rotimiawaye.com" style="color:#141414;">rotimiawaye.com</a></p>
-</body></html>`;
+  const html = `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background-color:#F5F5F5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111111;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F5F5;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;background-color:#FFFFFF;border:1px solid #E5E5E5;border-radius:10px;">
+          <tr>
+            <td style="padding:36px 32px 32px 32px;font-size:15px;line-height:1.7;color:#1A1A1A;">
+              <p style="margin:0 0 20px 0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#666666;">Before We Press Play &middot; v1.0 (BWPP-OP1.0:1226)</p>
+
+              <p style="margin:0 0 18px 0;">Hi ${escHtml(firstName)},</p>
+
+              <p style="margin:0 0 24px 0;">Thank you for downloading Before We Press Play. I have kept a direct copy of the editable toolkit below so you always have it to hand.</p>
+
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;">
+                <tr>
+                  <td align="center" bgcolor="#FF9248" style="border-radius:6px;">
+                    <a href="${zipUrl}" target="_blank" rel="noopener" style="display:inline-block;padding:14px 24px;font-size:15px;font-weight:600;color:#000000;text-decoration:none;">Download v1.0 ZIP toolkit (.docx + .pdf)</a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0 0 26px 0;font-size:13px;line-height:1.55;color:#5A6166;">Direct download from rotimiawaye.com (2.1 MB ZIP containing the Manual, Full Decision Record, One-Page Brief, and KlaraGrid Worked Example).</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px 0;background-color:#F2F2F2;border-radius:6px;">
+                <tr>
+                  <td style="padding:16px 18px;font-size:14px;line-height:1.6;color:#2A2E31;">
+                    Need the permanent citation or open-access archive?<br>
+                    <a href="${zenodoUrl}" target="_blank" rel="noopener" style="color:#000000;text-decoration:underline;">View the Zenodo record (DOI 10.5281/zenodo.24854453)</a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0 0 8px 0;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:#5A6166;">Where to start</p>
+
+              <p style="margin:0 0 14px 0;">For a simple, low-risk internal tool, begin with the One-Page Brief (15 to 20 minutes) alongside the KlaraGrid worked example.</p>
+
+              <p style="margin:0 0 22px 0;">For Limited or High Risk systems, work through the five-page Full Decision Record.</p>
+
+              <p style="margin:0 0 22px 0;">Everything in the pack is free to use and adapt under CC BY 4.0, and your completed Decision Records remain your own confidential property.</p>
+
+              <p style="margin:0 0 28px 0;">If you are working through a live AI rollout or want a second pair of eyes on a decision record, just hit reply. I read every email.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #E5E5E5;">
+                <tr>
+                  <td style="padding-top:22px;font-size:14px;line-height:1.65;color:#3A3F43;">
+                    <p style="margin:0 0 10px 0;color:#1A1A1A;">Warm regards,</p>
+                    <p style="margin:0 0 2px 0;font-size:15px;font-weight:600;color:#000000;">Rotimi Awaye</p>
+                    <p style="margin:0 0 10px 0;font-size:13px;color:#5A6166;">AI Governance, Safety and Education &middot; Co-Founder, Kini AI</p>
+                    <p style="margin:0;font-size:13px;">
+                      <a href="${siteUrl}" target="_blank" rel="noopener" style="color:#111111;text-decoration:underline;">rotimiawaye.com</a>
+                      &nbsp;&middot;&nbsp;
+                      <a href="${linkedinUrl}" target="_blank" rel="noopener" style="color:#111111;text-decoration:underline;">LinkedIn</a>
+                      &nbsp;&middot;&nbsp;
+                      <a href="${letsTalkUrl}" target="_blank" rel="noopener" style="color:#111111;text-decoration:underline;">Let's Talk</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 
   return { text, html };
 }
