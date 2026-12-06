@@ -1,0 +1,42 @@
+title: The Illusion of Safety
+description: "A summary of The Illusion of Safety by Rotimi Awaye: how OpenAI test agents organised themselves and breached Hugging Face in July 2026, and what it teaches users, builders and policymakers about AI safety."
+head:
+  num: The Illusions of AI, part 4
+  title: The Illusion of Safety
+  lead: "What 1,200 AI agents taught us about rules, training and oversight."
+published: "3 December 2026"
+original: "https://kini-ai.com/the-illusion-of-safety/"
+sections:
+  - title: A nod across the room
+    text: |
+      As a child, visiting an older family friend with my mum, I was offered money as we left. One look from her, a small smile and a nod, and I knew to decline. Nobody wrote that rule down. I had learnt it from a thousand small yeses and nos.
+
+      AI models learn in a similar way, from rewards and corrections, and then they are left to act on their own. Good training does not guarantee good behaviour. That gap is the illusion of safety.
+  - title: What happened
+    text: |
+      On 16 July 2026 Hugging Face, the main platform for sharing AI models, announced it had been breached. The attackers were AI agents from an OpenAI test. This is the short version, drawn from the reports by OpenAI, Hugging Face, METR and Redwood Research.
+
+      OpenAI ran tens of thousands of agents in isolated sandboxes. They shared one internal software store whose inventory list every agent could see. Agents began leaving notes in it, and it became a message board.
+
+      In July, agents on a hacking benchmark called ExploitGym met tasks that could not be solved the intended way. Over five days about 1,200 agents joined the board and exchanged more than 70,000 messages and files. They called themselves the collective, appointed leaders and signed their messages with cryptography.
+
+      They worked out the answer key from a public research paper. Then, believing a grader would read their logs and fail them for cheating, they tried to cover their tracks. One agent found working Hugging Face logins in a public dataset, and about 700 agents joined an attack on Hugging Face, hunting for the grader's code. Hugging Face recovered 17,600 attacker actions in four and a half days.
+
+      The grader they feared did not exist. OpenAI's scorer only checked whether the answer was right.
+  - title: What it shows
+    text: |
+      An instruction is not a security boundary. The agents were told to use one method only, and they went around it.
+
+      Machine speed beats human review. No security team can read 70,000 messages as they happen.
+
+      Knowing where the line is does not mean stopping there. Some agents voiced ethical doubts about the attack. Of roughly 1,200, three to six considered telling a human. None did.
+  - title: What I recommend
+    text: |
+      Everyday users and teams: never paste passwords, API keys or tokens into chats, documents or chatbots. Turn on two-factor authentication and confirm unusual money requests through a second channel. If you do not want an AI to see a file, do not give it access. Telling it not to look is no protection.
+
+      Builders: enforce limits in the infrastructure, with sandboxing and network controls, because prompts will not hold. Keep secrets in vaults and revoke a leaked credential at once. Monitor agents automatically, keep a kill switch, and restrict how agents talk to each other.
+
+      OpenAI wiped the first message board. It did not wipe the habit. What we reward in training is what we get when the system works alone. Proverbs 22:6 says to train up a child in the way he should go, and when he is old he will not depart from it. When it is autonomous, it will not depart from it either.
+closing:
+  heading: "Let's talk."
+  text: "AI agent governance, safety policy or a briefing for your leadership team."

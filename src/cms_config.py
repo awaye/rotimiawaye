@@ -166,7 +166,9 @@ def pages():
             s("Zenodo button label", "zenodo_label", required=False), link("Zenodo link", "zenodo_link"),
             s("Placeholder label", "soon_label", required=False), t("Placeholder text", "soon_text", required=False),
         ]),
-        obj("The Illusions of AI", "illusions", [s("Heading", "title"), t("Note", "note"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
+        obj("The Illusions of AI", "illusions", [s("Heading", "title"), s("Series link label", "link_label", required=False),
+                                                 s("Series link", "link", required=False), t("Note", "note"),
+                                                 lst("Items", "items", ROW(), summary="{{fields.title}}")]),
         obj("More governance work", "research", [
             s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}"),
             s("Label above the training courses", "study_label"),
@@ -222,6 +224,17 @@ def pages():
         lst("Sections", "sections", [s("Heading", "title"), {"label": "Text", "name": "text", "widget": "markdown"}], summary="{{fields.title}}"),
         closing(),
     ]))
+    f.append(file("The Illusions of AI (series page)", "content/pages/illusions-of-ai.yml", "illusions_of_ai", seo() + [
+        page_head_text(),
+        obj("The essays", "series", [s("Heading", "title"), t("Note", "note"), lst("Essays", "items", ROW(), summary="{{fields.title}}")]),
+        closing(),
+    ]))
+    for slug, name in (("learning", "Learning"), ("connection", "Connection"), ("reality", "Reality"), ("safety", "Safety")):
+        f.append(file("The Illusion of %s (summary)" % name, "content/pages/illusion-of-%s.yml" % slug, "illusion_of_" + slug, seo() + [
+            page_head(), s("First published on Kini AI", "published"), s("Full essay link", "original"),
+            lst("Sections", "sections", [s("Heading", "title"), {"label": "Text", "name": "text", "widget": "markdown"}], summary="{{fields.title}}"),
+            closing(),
+        ]))
     f.append(file("Thank-you page", "content/pages/thanks.yml", "thanks", seo() + [
         page_head(), s("Link label", "back_label")]))
     f.append(file("Writing page (blog list)", "content/pages/blog.yml", "blog_page", seo() + [

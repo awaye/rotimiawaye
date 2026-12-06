@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head, [("Home", "/"), ("Governance", "/governance/"), ("The Illusions of AI", "/governance/illusions-of-ai/"), (page.head.title, none)]) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="split-note">The short version. The full essay was first published on Kini AI on {{ page.published }}.</p>
+          <p class="split-note"><a href="{{ page.original }}" rel="noopener">Read the full essay on Kini AI</a></p>
+        </div>
+        <div class="split-body prose">
+          {% for sec in page.sections %}
+          <h2>{{ sec.title }}</h2>
+          {{ sec.text | md }}
+          {% endfor %}
+          <p><a href="{{ page.original }}" rel="noopener">Read the full essay on Kini AI</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title"><a href="/governance/illusions-of-ai/">More in the series</a></h2>
+        {{ m.rows(series["items"] | rejectattr("title", "equalto", page.title) | list, true) }}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

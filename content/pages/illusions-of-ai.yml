@@ -1,0 +1,18 @@
+title: The Illusions of AI
+description: "The Illusions of AI is a series by Rotimi Awaye on the dangers of AI we rarely say out loud: learning, connection, reality and safety. Short summaries, with links to the full essays on Kini AI."
+head:
+  num: A series
+  title: The Illusions of AI
+  lead: "The dangers of AI we rarely say out loud."
+  text: "Each essay takes a comfortable belief that lets harm slip in while we feel fine: that we are learning, that we are connected, that what we see is real, that the system is safe. Each one starts with a story, follows the evidence and brings it home to Africa. The full essays live on Kini AI. These are the short versions, for people who decide how AI gets used and want the argument in five minutes."
+series:
+  title: The essays
+  note: "Four so far, newest last. More are coming."
+  items:
+    - { icon: book-open, title: The Illusion of Learning, text: "August 2025. What MIT's Your Brain on ChatGPT study tells us about AI, memory and cognitive debt.", link: "/governance/illusions-of-ai/learning/" }
+    - { icon: messages-square, title: The Illusion of Connection, text: "January 2026. Why we catch feelings for AI, and what a lonely generation has to do with it.", link: "/governance/illusions-of-ai/connection/" }
+    - { icon: newspaper, title: The Illusion of Reality, text: "August 2026. How deepfakes became wide fakes, and what they break in trust, courts, business and elections.", link: "/governance/illusions-of-ai/reality/" }
+    - { icon: shield-check, title: The Illusion of Safety, text: "December 2026. What 1,200 OpenAI test agents and the Hugging Face breach teach us about rules and oversight.", link: "/governance/illusions-of-ai/safety/" }
+closing:
+  heading: "Let's talk."
+  text: "If your organisation is weighing these risks, I can help turn them into policy and training."

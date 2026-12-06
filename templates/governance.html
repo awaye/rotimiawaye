@@ -35,6 +35,7 @@
         <div>
           <h2 class="split-title">{{ page.illusions.title }}</h2>
           <p class="split-note">{{ page.illusions.note }}</p>
+          {% if page.illusions.get('link') %}<p class="split-note"><a href="{{ page.illusions.link }}">{{ page.illusions.link_label }}</a></p>{% endif %}
         </div>
         {{ m.rows(page.illusions["items"], true) }}
       </div>

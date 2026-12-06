@@ -617,6 +617,14 @@ collections:
         name: title
         widget: string
         required: true
+      - label: Series link label
+        name: link_label
+        widget: string
+        required: false
+      - label: Series link
+        name: link
+        widget: string
+        required: false
       - label: Note
         name: note
         widget: text
@@ -1515,6 +1523,350 @@ collections:
         required: true
     - label: Last updated
       name: updated
+      widget: string
+      required: true
+    - label: Sections
+      name: sections
+      widget: list
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: markdown
+      summary: '{{fields.title}}'
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: The Illusions of AI (series page)
+    name: illusions_of_ai
+    file: content/pages/illusions-of-ai.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+      - label: Paragraph under the intro
+        name: text
+        widget: text
+        required: false
+    - label: The essays
+      name: series
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Note
+        name: note
+        widget: text
+        required: true
+      - label: Essays
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        - label: Link
+          name: link
+          widget: string
+          required: false
+          hint: Optional. A web address, or a page such as /work/.
+        summary: '{{fields.title}}'
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: The Illusion of Learning (summary)
+    name: illusion_of_learning
+    file: content/pages/illusion-of-learning.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: First published on Kini AI
+      name: published
+      widget: string
+      required: true
+    - label: Full essay link
+      name: original
+      widget: string
+      required: true
+    - label: Sections
+      name: sections
+      widget: list
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: markdown
+      summary: '{{fields.title}}'
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: The Illusion of Connection (summary)
+    name: illusion_of_connection
+    file: content/pages/illusion-of-connection.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: First published on Kini AI
+      name: published
+      widget: string
+      required: true
+    - label: Full essay link
+      name: original
+      widget: string
+      required: true
+    - label: Sections
+      name: sections
+      widget: list
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: markdown
+      summary: '{{fields.title}}'
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: The Illusion of Reality (summary)
+    name: illusion_of_reality
+    file: content/pages/illusion-of-reality.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: First published on Kini AI
+      name: published
+      widget: string
+      required: true
+    - label: Full essay link
+      name: original
+      widget: string
+      required: true
+    - label: Sections
+      name: sections
+      widget: list
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: markdown
+      summary: '{{fields.title}}'
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: The Illusion of Safety (summary)
+    name: illusion_of_safety
+    file: content/pages/illusion-of-safety.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: First published on Kini AI
+      name: published
+      widget: string
+      required: true
+    - label: Full essay link
+      name: original
       widget: string
       required: true
     - label: Sections

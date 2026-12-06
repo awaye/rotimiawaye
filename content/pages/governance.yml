@@ -25,12 +25,14 @@ framework:
   soon_text: ""
 illusions:
   title: The Illusions of AI
+  link_label: See the whole series
+  link: /governance/illusions-of-ai/
   note: "A series calling out the dangers of AI: what it does to how we learn, how we connect, what we believe is real, and what we assume is safe."
   items:
-    - { icon: book-open, title: The Illusion of Learning, text: "August 2025. What AI does to learning, drawing on MIT research into AI-assisted cognition.", link: "https://kini-ai.com/the-illusion-of-learning/" }
-    - { icon: messages-square, title: The Illusion of Connection, text: "January 2026. The risk of people replacing real human connection with AI.", link: "https://kini-ai.com/the-illusion-of-connection/" }
-    - { icon: newspaper, title: The Illusion of Reality, text: "August 2026. Synthetic media, and the false belief that what we see and hear online maps to what is actually happening.", link: "https://kini-ai.com/the-illusion-of-reality/" }
-    - { icon: shield-check, title: The Illusion of Safety, text: "December 2026. The OpenAI and Hugging Face incident, and why safeguards fail when they sit where the risk is not.", link: "https://kini-ai.com/the-illusion-of-safety/" }
+    - { icon: book-open, title: The Illusion of Learning, text: "August 2025. What AI does to learning, drawing on MIT research into AI-assisted cognition.", link: "/governance/illusions-of-ai/learning/" }
+    - { icon: messages-square, title: The Illusion of Connection, text: "January 2026. The risk of people replacing real human connection with AI.", link: "/governance/illusions-of-ai/connection/" }
+    - { icon: newspaper, title: The Illusion of Reality, text: "August 2026. Synthetic media, and the false belief that what we see and hear online maps to what is actually happening.", link: "/governance/illusions-of-ai/reality/" }
+    - { icon: shield-check, title: The Illusion of Safety, text: "December 2026. The OpenAI and Hugging Face incident, and why safeguards fail when they sit where the risk is not.", link: "/governance/illusions-of-ai/safety/" }
 research:
   title: "More governance work"
   items:

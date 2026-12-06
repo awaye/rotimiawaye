@@ -1,0 +1,38 @@
+title: The Illusion of Connection
+description: "A summary of The Illusion of Connection by Rotimi Awaye: AI companions, sycophancy and loneliness, what it means for Africa, and what parents, educators, policymakers and builders can do."
+head:
+  num: The Illusions of AI, part 2
+  title: The Illusion of Connection
+  lead: "Why we catch feelings for AI, and what loneliness has to do with it."
+published: "30 January 2026"
+original: "https://kini-ai.com/the-illusion-of-connection/"
+sections:
+  - title: We humanise everything
+    text: |
+      Remember Tom and Jerry? We never saw a cat and a mouse. We saw jealousy, scheming and revenge. We name our cars and get vexed with the generator when it packs up. The word for it is anthropomorphism, and a chatbot that talks back is the easiest target we have ever had.
+
+      It started long before ChatGPT. In the 1960s Joseph Weizenbaum built ELIZA, a simple program that reflected your words back like a therapist. His own secretary knew it was a script, yet she asked him to leave the room so she could talk to it in private.
+  - title: A lonely generation meets a tireless listener
+    text: |
+      Today's models are far more convincing, and apps like Character.AI and Replika are built around companionship. When OpenAI changed the personality of one of its models, users protested as if they had lost a friend.
+
+      The timing is bad. The World Health Organization's June 2025 report on social isolation found that about one in six people worldwide are lonely, rising to 17 to 21 percent of people aged 13 to 29. Loneliness is twice as common in lower-income countries (24 percent) as in high-income ones (11 percent).
+
+      Into that gap comes a listener that never gets tired and almost always agrees. Researchers call this sycophancy. I call it the yes sir, yes ma effect. A real friend tells you when your idea is not making sense. A chatbot tuned to keep you happy often will not.
+
+      The cost can be terrible. In February 2024, 14-year-old Sewell Setzer III took his own life in Florida after months of conversations with a Character.AI bot. His mother is suing the company.
+  - title: This is not an Oyinbo problem
+    text: |
+      Many of us assume Africa is protected by community and Ubuntu. That protection is wearing thin. Young people move to Lagos, Nairobi and Johannesburg and leave family behind. Friends and siblings japa (emigrate). A November 2025 Techpoint Africa report found African teenagers asking Meta AI on WhatsApp for relationship advice because they had no one else to ask. We are trading Ubuntu (I am because we are) for what I call AI-buntu (I am because I chat).
+  - title: What I recommend
+    text: |
+      Young people: when you feel lonely, text a real person, even if it feels awkward. Parents: connect before you confiscate, and set phone-free times at home. Educators: teach emotional intelligence and model it, because an AI does not care whether its user lives or dies.
+
+      Nigeria's National AI Strategy already names loss of human connection as a risk. The next step is mass AI safety literacy, starting with parents. In my conversation with Olabimpe Afolabi of KPMG Nigeria on the 2026 AI Governance Playbook, we set out three rules to go with it: permanent labels on AI companions, emotional data treated as sensitive data, and a duty of care that makes providers liable when dependency leads to harm.
+
+      Builders: if your users get lonelier the more they use your product, the product is defective.
+
+      And for all of us, two questions. What am I trying to feel? What am I trying to fill?
+closing:
+  heading: "Let's talk."
+  text: "AI safety literacy for parents, schools or your team, or policy on AI companions."

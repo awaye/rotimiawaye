@@ -2,9 +2,10 @@
 
 {% macro badge(name) %}<span class="badge">{{ icon(name) }}</span>{% endmacro %}
 
-{% macro page_head(head) %}
+{% macro page_head(head, crumbs=none) %}
     <section class="page-head">
       <div class="wrap">
+        {% if crumbs %}<nav class="crumbs" aria-label="Breadcrumb"><ol>{% for label, href in crumbs %}<li>{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endif %}
         <p class="page-num"{{ ed('head.num') }}>{{ head.num }}</p>
         <h1{{ ed('head.title') }}>{{ head.title }}</h1>
         <p class="lead"{{ ed('head.lead') }}>{{ head.lead }}</p>

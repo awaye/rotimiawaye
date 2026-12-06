@@ -1,0 +1,40 @@
+title: The Illusion of Learning
+description: "A summary of The Illusion of Learning by Rotimi Awaye: what MIT's Your Brain on ChatGPT study found about AI, memory and cognitive debt, and how to use AI without losing the learning."
+head:
+  num: The Illusions of AI, part 1
+  title: The Illusion of Learning
+  lead: "What happens to our brains when AI does the thinking first."
+published: "24 August 2025"
+original: "https://kini-ai.com/the-illusion-of-learning/"
+sections:
+  - title: The email you cannot remember
+    text: |
+      Have you ever asked ChatGPT to write an email, liked the result, and found an hour later that you could barely remember a line of it? No be only you (you're not alone in this).
+
+      A 2025 preliminary study from MIT, Your Brain on ChatGPT, looked at exactly that feeling. Its central idea is cognitive debt: the price we pay later when we hand our thinking to AI before doing the gídígbò (heavy lifting) ourselves.
+  - title: What the researchers did
+    text: |
+      The team split 54 students into three groups for an essay task. One group used ChatGPT, one used a search engine, and one used nothing but their own heads. Every student wore an EEG cap, so the researchers could watch the brain at work during the writing, as well as mark the essay at the end.
+
+      In a fourth session, 18 students came back and swapped. ChatGPT users wrote without tools, and the brain-only group got ChatGPT.
+  - title: What they found
+    text: |
+      - The ChatGPT group showed up to 55 percent weaker brain connectivity than the brain-only group.
+      - 83 percent of ChatGPT users could not accurately quote their own essay minutes after writing it. In the brain-only group it was 11 percent. Not one ChatGPT user quoted their essay correctly.
+      - Human graders called the AI-assisted essays soulless and found them strikingly alike.
+      - After the swap, 7 of the 9 students who had started with ChatGPT could not quote their new essay. Students who started brain-only and then used ChatGPT kept good recall and a strong sense that the work was theirs.
+
+      So timing decides the outcome. Build the mental muscle first and AI makes you better. Skip that step and you are left with a polished essay and very little in your head.
+  - title: Why this matters here
+    text: |
+      Schools across Africa are adopting these tools quickly, and much of our assessment still rests on take-home assignments that a chatbot can finish in seconds. If we keep grading only the final output, we will certify students who have learnt very little. Offices carry the same risk. The professional who lets AI write every strategy draft slowly loses the ability to spot patterns and think on their feet.
+  - title: What I recommend
+    text: |
+      Brain first, AI second. Struggle with the material and form your own view, then bring AI in to test it or argue the other side. For educators, that means assessing the process: in-class writing, oral defences, and marking the working, the way we already do in maths.
+
+      For anyone writing AI policy for a school, one question belongs in every rollout plan: at what point in learning does the tool come in?
+
+      When I wrote the essay, my team at Kini AI was setting out to reproduce this research with students and teachers in Nigeria.
+closing:
+  heading: "Let's talk."
+  text: "AI policy for schools, teacher training or a talk on AI and learning."

@@ -65,6 +65,11 @@ PAGES = {
     "before-we-press-play-download": ("before-we-press-play-download.html", "before-we-press-play/download"),
     "privacy": ("privacy.html", "privacy"),
     "oropo": ("oropo.html", "oropo"),
+    "illusions-of-ai": ("illusions-of-ai.html", "governance/illusions-of-ai"),
+    "illusion-of-learning": ("illusion-essay.html", "governance/illusions-of-ai/learning"),
+    "illusion-of-connection": ("illusion-essay.html", "governance/illusions-of-ai/connection"),
+    "illusion-of-reality": ("illusion-essay.html", "governance/illusions-of-ai/reality"),
+    "illusion-of-safety": ("illusion-essay.html", "governance/illusions-of-ai/safety"),
 }
 
 
@@ -355,6 +360,9 @@ def main():
     def page_file(out_path):
         return "%s/index.html" % out_path if out_path else "index.html"
 
+    # The Illusions of AI series list, shown on each essay page.
+    env.globals["series"] = load_yaml(CONTENT / "pages" / "illusions-of-ai.yml")["series"]
+
     built = []
     for key, (template, out_path) in PAGES.items():
         page = load_yaml(CONTENT / "pages" / ("%s.yml" % key))
@@ -398,7 +406,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/blog/</link>'
         "<description>%s</description>%s</channel></rss>" % (xml_escape(site["name"]), site["url"], xml_escape(blog.get("description", "")), "".join(feed_items)),
         encoding="utf-8")
-    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/blog/"] + [p["url"] for p in posts]
+    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/blog/", "/governance/illusions-of-ai/"] + ["/governance/illusions-of-ai/%s/" % s for s in ("learning", "connection", "reality", "safety")] + [p["url"] for p in posts]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
         % "".join("<url><loc>%s%s</loc></url>" % (site["url"], u) for u in urls), encoding="utf-8")

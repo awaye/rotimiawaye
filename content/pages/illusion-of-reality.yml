@@ -1,0 +1,41 @@
+title: The Illusion of Reality
+description: "A summary of The Illusion of Reality by Rotimi Awaye: how deepfakes became wide fakes, what they break in trust, courts, business and elections across Africa, and the habits that protect us."
+head:
+  num: The Illusions of AI, part 3
+  title: The Illusion of Reality
+  lead: "When seeing is no longer believing."
+published: "5 August 2026"
+original: "https://kini-ai.com/the-illusion-of-reality/"
+sections:
+  - title: Makeup was different
+    text: |
+      We have all padded reality a little: powder, lotion, longer lashes, a filter. Nobody calls it fraud, because a real person is still underneath.
+
+      That floor has shifted. I call it the Illusion of Reality: the false belief that what we see, hear and receive digitally maps to what actually happened. The face, the voice and the words can now be generated without the person being there at all.
+  - title: From deep fake to wide fake
+    text: |
+      In 2014 Ian Goodfellow introduced the generative adversarial network. One AI makes a fake, another tries to catch it, and the first keeps improving until the detector fails. By 2017 a Reddit user called deepfakes had given the technique its name, and in 2019 the firm Deeptrace counted 14,678 deepfake videos online. 96 percent were non-consensual pornography.
+
+      Early deepfakes needed skill and expensive computers. Now a phone will do, often for free, and social media carries the result to millions in minutes. That is why I call it a wide fake: the danger is how many people can make one and how far it travels. In a 2025 iProov study of 2,000 people, only 0.1 percent could tell real from fake every time.
+  - title: What it breaks
+    text: |
+      Trust. Voice models can clone a person from about three seconds of audio, lifted from a voice note.
+
+      Courts. In September 2025 a California court threw out a case after finding the video testimony was a deepfake. Scholars call the wider risk the liar's dividend: once anything can be fake, the guilty can claim real evidence is fake.
+
+      Business. In 2024 the engineering firm Arup lost 25.6 million dollars after an employee joined a video call where the CFO and colleagues were all deepfakes.
+
+      Peace. In June 2025, days after a massacre in Yelwata, Benue State, a fake news broadcast claimed the Nigerian military was guarding cattle there. It was made to inflame tensions between farmers and herders.
+  - title: The African picture
+    text: |
+      Sumsub's 2025 to 2026 Identity Fraud Report puts Nigeria at about one in ten of the world's synthetic identity fakes, and Zambia saw deepfake attempts rise 967 percent in a year. The Reuters Institute found 73 percent of Africans worry about telling fact from fiction online, the highest of any region. Meanwhile the tools Big Tech offers, such as SynthID watermarks and C2PA content credentials, can be stripped by a crop and barely cover African languages.
+  - title: What I recommend
+    text: |
+      When any call or message comes with a request, start from the possibility that it is not who it seems. Agree a family code word: no code word, no transfer. Slow down, call back on a number you already have, and search before you share.
+
+      Institutions need layered verification and an out-of-band check on every money movement. That is the Arup lesson. Communities need digital literacy drives in the languages people actually speak. Big Tech should make provenance the default and build safety systems that understand African languages as fast as scammers do.
+
+      The first step is the simplest one: knowing the illusion exists.
+closing:
+  heading: "Let's talk."
+  text: "Deepfake awareness training, verification policy or a talk for your organisation."

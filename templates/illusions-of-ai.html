@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head, [("Home", "/"), ("Governance", "/governance/"), (page.head.title, none)]) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <h2 class="split-title">{{ page.series.title }}</h2>
+          <p class="split-note">{{ page.series.note }}</p>
+        </div>
+        {{ m.rows(page.series["items"], true) }}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}
