@@ -1,0 +1,46 @@
+title: AI Literacy and AI in Education
+description: "Rotimi Awaye on AI literacy and AI in education, including Kini AI's Project 1 Million and the AI for Africa's Education Summit."
+category: education
+head:
+  num: "02"
+  title: Education
+  lead: "AI literacy and AI in education."
+  text: "Teachers usually get the tool before anyone explains the rules. My education work starts there."
+thinking:
+  title: My approach
+  quote: "Intelligence is more than the collection of facts or the mastery of modern tools. It is a conscious practice expressed through how we make decisions, how we relate to others, and how we choose to navigate our daily responsibilities."
+  text: "I call it intelligence education: teaching people to think, decide and learn well alongside AI."
+questions:
+  title: What I work on
+  items:
+    - { icon: brain, title: AI literacy, text: "What AI can and cannot do, how to check its work, and when not to use it, for teachers, students, professionals and small business owners." }
+    - { icon: graduation-cap, title: AI in education, text: "Classroom practice, assessment, and the school policies that decide how AI is used." }
+    - { icon: user, title: Human agency, text: "Decisions, responsibility and judgement when AI is in the room." }
+project:
+  tag: "Kini AI"
+  title: "Kini AI's Project 1 Million"
+  statement: "One million AI literate people across Africa, starting with teachers, because one teacher reaches hundreds of students."
+  text: "The first pilot, with Lagos State Education District IV, trained 77 teachers and 300 students across six schools."
+summit:
+  title: "AI for Africa's Education Summit"
+  text: "In 2026 I convened the AI for Africa's Education Summit in Lagos. Educators, school leaders, students, edtech teams and policymakers met to work out how to teach and learn responsibly with AI."
+  link_label: "Read The Guardian Nigeria's coverage"
+  link: "https://guardian.ng/technology/tech/kini-ai-targets-1m-nigerians-for-training-by-2030/"
+training:
+  title: Training
+  text: "15+ hands-on workshops, from a beginners' guide to AI to masterclasses on NotebookLM and Perplexity. Built for national youth camps, pre-service teachers, executives, corporate teams and community groups, with facilitator guides so local trainers can run them."
+publications:
+  title: "Writing on learning"
+  items:
+    - { icon: audio-lines, title: The AI That Finally Came Full Circle for Learning, text: "What Google's NotebookLM Video Overviews mean for multimodal learning.", link: "" }
+    - { icon: newspaper, title: Kini AI Update, text: "A newsletter on AI adoption, tools and learning for educators and policymakers. More than 150 issues.", link: "" }
+  soon_label: ""
+  soon_text: ""
+bridge:
+  title: Why governance sits next to education
+  text: "Training people to use AI is half the job. The other half is deciding, before launch, what AI should and should not do."
+  link_label: See my governance work
+  link: /governance/
+closing:
+  heading: "Let's talk."
+  text: "Training for your teachers or staff, a programme partnership, or a talk on AI in education."

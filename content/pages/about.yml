@@ -1,27 +1,40 @@
 title: About
-description: "About Rotimi Awaye: biography, background, philosophy, recognition, affiliations and press."
+description: "Rotimi Awaye is an AI governance, safety and education specialist based in Gothenburg, Sweden, and co-founder and CEO of Kini AI."
 head:
-  num: "05"
+  num: "03"
   title: About
   lead: "Think clearly. Live consciously."
 bio:
   title: Biography
   photo: /assets/photos/about-960.webp
   photo_alt: "Rotimi Awaye smiling, seated in a blue checked shirt"
-  statement: "Rotimi Awaye is an AI and intelligence educator, curriculum designer and programme leader with 15+ years of practice across education, leadership, community development and skills development."
+  statement: "Rotimi Awaye is an AI governance, safety and education specialist based in Gothenburg, Sweden."
   paragraphs:
-    - "He is co-founder and Lead Intelligence Educator at [Kini AI](https://www.kini-ai.com), where he works across artificial, human and business intelligence and leads initiatives to make AI literacy accessible across African institutions and enterprises. He pioneered the AI for Africa's Education Summit and champions Project 1 Million."
-    - "He is a Google Certified Educator and a Perplexity AI Business Fellow, and has trained more than a thousand professionals, students, educators and leaders on practical AI adoption, prompt engineering, research and responsible AI use."
+    - "He helps organisations adopt AI safely by putting the EU AI Act and ISO 42001 into practice in language their staff understand. He also designs AI literacy programmes for educators, students and professionals."
+    - "He is co-founder and CEO of [Kini AI](https://www.kini-ai.com), which leads Project 1 Million, a goal of one million AI literate people across Africa. He convened the AI for Africa's Education Summit in Lagos in 2026 and wrote [Before We Press Play](/before-we-press-play/), an open 8-step AI decision framework archived on Zenodo."
+    - "Before AI, there were 15 years of education and leadership programmes across 10 countries. He has trained more than 1,500 people in practical AI, and he is a Perplexity AI Business Fellow and a Google Certified Educator."
+words:
+  title: In my words
+  text: "I want to be the person who turns a regulation into a training session and a decision someone can make on a Tuesday afternoon. The people AI touches most, teachers, students, parents and small business owners, are rarely in the room when the decisions get made. I bring them into it, along with an African lens that most of these rooms are still missing."
+selected:
+  title: Selected work
+  items:
+    - { icon: shield-check, title: Before We Press Play, text: "My open AI decision framework, free under CC BY 4.0.", link: /before-we-press-play/ }
+    - { icon: layers, title: "Kini AI's Project 1 Million", text: "Starting with a Lagos State pilot that trained 77 teachers and 300 students.", link: /education/ }
+    - { icon: compass, title: AI adoption advisory, text: "For organisations in media, healthcare, education, technology, real estate, entertainment, advocacy and professional services.", link: /work/ }
+  link_label: See all my work
+  link: /work/
 background:
   title: Background
   items:
     - { when: 2025 to now, title: "AI Business Fellow, Perplexity AI", text: "Enterprise AI adoption, remote." }
-    - { when: 2023 to now, title: "Co-Founder and Lead Intelligence Educator, Kini AI", text: "AI education, curriculum design, partnerships and programmes." }
+    - { when: 2023 to now, title: "Co-founder and CEO, Kini AI", text: "AI education, curriculum design, partnerships and programmes." }
     - { when: 2011 to now, title: "National Program Coordinator, S.W.A.T Leadership Academy", text: "National leadership and skills programmes for youth." }
     - { when: 2011 to 2025, title: "Regional Leader, International Church of Christ, Nigeria", text: "Campus and young professionals." }
     - { when: "2014", title: "B.Sc. Business Education, University of Lagos", text: "Registered Teacher, Teachers Registration Council of Nigeria." }
 philosophy:
   title: Philosophy
+  principle: "Technology should expand human capability, not replace human responsibility."
   quote: "To help people think clearly, live consciously, and engage the modern world with wisdom, responsibility, and depth."
   values:
     - { name: Clarity, text: "Making ideas simple and understandable." }
@@ -33,6 +46,7 @@ recognition:
   title: Recognition
   items:
     - { logo: perplexity, title: AI Business Fellow, text: "Global top 1,000 of about 50,000 applicants, 2025." }
+    - { logo: elon-university, title: Contributing expert, text: "Elon University Imagining the Digital Future Center, report on human resilience, March 2026." }
     - { logo: kini-ai, title: "Top AI company, InnovateAI 2026", text: "Named by AI in Nigeria." }
     - { logo: esan, title: Excellence Service Award, text: "2025." }
     - { logo: google, title: Google Certified Educator, text: "2025." }
@@ -40,12 +54,17 @@ recognition:
 affiliations:
   title: Affiliations
   items:
-    - { logo: kini-ai, note: Co-founder }
+    - { logo: kini-ai, note: Co-founder and CEO }
     - { logo: ai-fellowship, note: "Chapter Director, Nigeria" }
     - { logo: ai-in-nigeria, note: "Volunteer, 2024 and 2026" }
     - { logo: perplexity, note: AI Business Fellow }
+faith:
+  title: Faith and leadership
+  text: "Faith and leadership shaped how I think about responsibility. I write and teach on where they meet technology."
+  link_label: Faith + Leadership
+  link: /faith-leadership/
 press:
   title: Press
 closing:
   heading: "Let's talk."
-  text: "Speaking, advisory, research, policy, education or partnership."
+  text: "Speaking, advisory, training or a role."

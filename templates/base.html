@@ -53,13 +53,34 @@
         <img src="/assets/brand/logo/horizontal_white_orange.svg" alt="{{ site.name }}" width="143" height="30">
       </a>
       <nav class="foot-nav" aria-label="Footer">
-        <ul>
-          {% for label, path in nav %}
-          <li><a href="/{{ path }}/">{{ label }}</a></li>
-          {% endfor %}
-          <li><a href="/blog/">Writing</a></li>
-          <li><a href="/{{ cta_path }}/">{{ site.header_button }}</a></li>
-        </ul>
+        <div class="foot-group">
+          <p class="foot-label">Topics</p>
+          <ul>
+            <li><a href="/governance/">Governance</a></li>
+            <li><a href="/education/">Education</a></li>
+            <li><a href="/before-we-press-play/">Before We Press Play</a></li>
+            <li><a href="/blog/">Writing</a></li>
+          </ul>
+        </div>
+        <div class="foot-group">
+          <p class="foot-label">About</p>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/faith-leadership/">Faith + Leadership</a></li>
+            <li><a href="/about/#press">Press</a></li>
+          </ul>
+        </div>
+        <div class="foot-group">
+          <p class="foot-label">Connect</p>
+          <ul>
+            <li><a href="/{{ cta_path }}/">{{ site.header_button }}</a></li>
+            {% if site.linkedin %}<li><a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
+            <li><a href="https://www.kini-ai.com" rel="noopener">Kini AI</a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.24854453" rel="noopener">BWPP on Zenodo</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
       </nav>
       <p class="foot-mail"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
       <p class="foot-copy">&copy; <span id="year">2026</span> {{ site.name }}{% if site.footer_note %} &middot; {{ site.footer_note }}{% endif %}</p>

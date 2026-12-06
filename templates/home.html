@@ -5,15 +5,17 @@
     {% set cutout = image(hero.image, (700, 1100)) %}
     <section class="hero">
       <div class="hero-copy">
-        <p class="hero-name"{{ ed('hero.name') }}>{{ hero.name }}</p>
-        <h1><span{{ ed('hero.headline_top') }}>{{ hero.headline_top }}</span><br><span{{ ed('hero.headline_bottom') }}>{{ hero.headline_bottom }}</span></h1>
+        <h1 class="hero-name"><span{{ ed('hero.name') }}>{{ hero.name }}</span> <span class="hero-descriptor"{{ ed('hero.descriptor') }}>{{ hero.descriptor }}</span></h1>
+        <p class="hero-display"><span{{ ed('hero.headline_top') }}>{{ hero.headline_top }}</span><br><span{{ ed('hero.headline_bottom') }}>{{ hero.headline_bottom }}</span></p>
         <p class="hero-ask"{{ ed('hero.subline') }}>{{ hero.subline }}</p>
+        <p class="hero-text"{{ ed('hero.text') }}>{{ hero.text }}</p>
         <div class="cta-row">
-          <a class="btn btn-spark" href="/{{ cta_path }}/"{{ ed('hero.button') }}>{{ hero.button }}</a>
+          <a class="btn btn-spark" href="{{ hero.button_link }}"{{ ed('hero.button') }}>{{ hero.button }}</a>
           {% if hero.secondary_button %}
-          <a class="btn btn-outline" href="{{ hero.secondary_link | default('/before-we-press-play/') }}"{{ ed('hero.secondary_button') }}>{{ hero.secondary_button }}</a>
+          <a class="btn btn-outline" href="{{ hero.secondary_link | default('/' ~ cta_path ~ '/') }}"{{ ed('hero.secondary_button') }}>{{ hero.secondary_button }}</a>
           {% endif %}
         </div>
+        {% if hero.note %}<p class="hero-note"{{ ed('hero.note') }}>{{ hero.note }}</p>{% endif %}
       </div>
 
       <div class="hero-figure">
@@ -27,11 +29,26 @@
         <h2 class="split-title"{{ ed('intro.title') }}>{{ page.intro.title }}</h2>
         <div class="split-body">
           <p class="statement"{{ ed('intro.statement') }}>{{ page.intro.statement }}</p>
-          <p{{ ed('intro.text', 'md') }}>{{ page.intro.text | mdi }}</p>
-          <p><a class="arrow-link" href="/about/"{{ ed('intro.link_label') }}>{{ page.intro.link_label }}</a></p>
+          <ul class="feature-list">
+            {% for it in page.lanes %}
+            {% set i = loop.index0 %}
+            <li>
+              <a href="{{ it.link }}">
+                <span class="feature-tag">{{ icon(it.icon) }}<span{{ ed('lanes[' ~ i ~ '].tag') }}>{{ it.tag }}</span></span>
+                <span class="feature-name"{{ ed('lanes[' ~ i ~ '].name') }}>{{ it.name }}</span>
+                <span class="feature-desc"{{ ed('lanes[' ~ i ~ '].text') }}>{{ it.text }}</span>
+                <span class="feature-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
         </div>
       </div>
+    </section>
+
+    <section class="section section-space">
       <div class="wrap">
+        <h2 class="section-title"{{ ed('proof.title') }}>{{ page.proof.title }}</h2>
         <ul class="facts">
           {% for f in page.facts %}
           {% set i = loop.index0 %}
@@ -41,20 +58,14 @@
       </div>
     </section>
 
-    <section class="section section-space">
-      <div class="wrap">
-        <h2 class="section-title"{{ ed('featured.title') }}>{{ page.featured.title }}</h2>
-        <ul class="feature-list">
-          {% for it in page.featured["items"] %}
-          {% set i = loop.index0 %}
-          <li>
-            <a href="{{ it.link }}">
-              <span class="feature-tag">{{ icon(it.icon) }}<span{{ ed('featured.items[' ~ i ~ '].tag') }}>{{ it.tag }}</span></span>
-              <span class="feature-name"{{ ed('featured.items[' ~ i ~ '].name') }}>{{ it.name }}</span>
-              <span class="feature-desc"{{ ed('featured.items[' ~ i ~ '].text') }}>{{ it.text }}</span>
-              <span class="feature-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </li>
+    <section class="press" aria-labelledby="press-label">
+      <div class="wrap press-row">
+        <p class="press-label" id="press-label"{{ ed('label', file='content/press.yml') }}>{{ press.label }}</p>
+        <ul class="press-list">
+          {% set seen = [] %}
+          {% for p in press["items"] if p.logo not in seen %}
+          {% set _ = seen.append(p.logo) %}
+          <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }}>{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
           {% endfor %}
         </ul>
       </div>
@@ -63,21 +74,20 @@
     {% if posts %}
     <section class="section">
       <div class="wrap">
-        <h2 class="section-title">Latest writing</h2>
+        <h2 class="section-title">Latest writing and episodes</h2>
         {{ m.post_list(posts[:3]) }}
         <p><a class="arrow-link" href="/blog/">All writing</a></p>
       </div>
     </section>
     {% endif %}
 
-    <section class="press" aria-labelledby="press-label">
-      <div class="wrap press-row">
-        <p class="press-label" id="press-label"{{ ed('label', file='content/press.yml') }}>{{ press.label }}</p>
-        <ul class="press-list">
-          {% for p in press["items"] %}
-          <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }}>{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
-          {% endfor %}
-        </ul>
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('about.title') }}>{{ page.about.title }}</h2>
+        <div class="split-body">
+          <p class="statement"{{ ed('about.text', 'md') }}>{{ page.about.text | mdi }}</p>
+          <p><a class="arrow-link" href="/about/"{{ ed('about.link_label') }}>{{ page.about.link_label }}</a></p>
+        </div>
       </div>
     </section>
 

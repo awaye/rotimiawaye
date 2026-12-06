@@ -1,17 +1,25 @@
 title: "Let's Talk"
-description: "Get in touch with Rotimi Awaye about speaking, advisory, research, policy, education or partnerships."
+description: "Contact Rotimi Awaye about AI governance roles, advisory and consulting, training and workshops, or speaking."
 head:
   num: "06"
   title: "Let's Talk"
-  lead: "Tell me why you're reaching out and I'll get back to you."
+  lead: "Tell me what you're working on. I reply to every message."
+ways:
+  title: Ways to work with me
+  items:
+    - { icon: user, title: Roles, text: "AI governance, policy and AI in education roles, remote or from Gothenburg. I have full right to work in Sweden.", link: "" }
+    - { icon: compass, title: Advisory and consulting, text: "AI adoption and governance for organisations in Africa and Europe: a Before We Press Play review, an EU AI Act readiness check, or a rollout plan your staff can follow.", link: "" }
+    - { icon: presentation, title: Training and workshops, text: "AI literacy and governance training for teams, teachers and leaders.", link: "" }
+    - { icon: mic, title: Speaking, text: "Conferences, panels and podcasts on AI governance, AI safety and AI in education.", link: "" }
 side:
   title: Enquiries
   note: Prefer email?
 form:
   reason_label: What is this about?
-  reasons: [Speaking, Advisory, Research, Policy, Education, Partnership, Other]
+  reasons: [A role, Advisory or consulting, Training or a workshop, Speaking, Something else]
   name_label: Your name
   email_label: Email
   org_label: Organisation
   message_label: Message
-  button: Send
+  button: Send message
+  privacy_note: "I use your details only to reply to you. [Privacy notice](/privacy/)"

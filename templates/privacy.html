@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <p class="split-note">Last updated: {{ page.updated }}</p>
+        <div class="split-body prose">
+          {% for sec in page.sections %}
+          <h2>{{ sec.title }}</h2>
+          {{ sec.text | md }}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

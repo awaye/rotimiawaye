@@ -2,7 +2,9 @@
 # Add "link" to make an item clickable.
 label: Featured in
 items:
-  - { logo: guardian-ng, text: "Coverage of Kini AI's Project 1 Million.", link: "" }
+  - { logo: guardian-ng, text: "23 September 2026. Kini AI targets 1m Nigerians for training by 2030. Coverage of the AI for Africa's Education Summit.", link: "https://guardian.ng/technology/tech/kini-ai-targets-1m-nigerians-for-training-by-2030/" }
+  - { logo: vanguard, text: "21 April 2026. Firm takes AI education to grassroots, targets underserved communities.", link: "https://www.vanguardngr.com/2026/04/firm-takes-ai-education-to-grassroots-targets-underserved-communities/" }
+  - { logo: guardian-ng, text: "21 April 2026. Firm warns of false productivity as Nigerians misuse AI.", link: "https://guardian.ng/technology/tech/firm-warns-of-false-productivity-as-nigerians-misuse-ai/" }
   - { logo: the-nation, text: "Educationists' calls for the integration of AI in schools.", link: "" }
   - { logo: techcabal, text: "AI, society, faith and the growing adoption of AI.", link: "" }
   - { logo: globe-newsprint, text: "Responsible AI use and the future of learning.", link: "" }

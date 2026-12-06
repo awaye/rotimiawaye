@@ -26,35 +26,14 @@
 
     <section class="section">
       <div class="wrap split">
-        <h2 class="split-title has-badge">{{ m.badge(page.research.icon) }}{{ page.research.title }}</h2>
+        <h2 class="split-title has-badge">{{ m.badge(page.framework.icon) }}{{ page.framework.title }}</h2>
         <div class="split-body">
-          <p>{{ page.research.text }} <a class="arrow-link" href="{{ page.research.link }}">{{ page.research.link_label }}</a></p>
+          <p>{{ page.framework.text }} <a class="arrow-link" href="{{ page.framework.link }}">{{ page.framework.link_label }}</a></p>
         </div>
       </div>
     </section>
 
     <section class="section section-space">
-      <div class="wrap split">
-        <h2 class="split-title has-badge">{{ m.badge(page.training.icon) }}{{ page.training.title }}</h2>
-        <div class="split-body">
-          <p>{{ page.training.text }}</p>
-          <ul class="rows rows-compact">
-            {% for s in page.training.sessions %}
-            <li><h3>{{ s }}</h3></li>
-            {% endfor %}
-          </ul>
-          <p class="mini-label">{{ page.training.masterclass_label }}</p>
-          <ul class="marks">
-            {% for slug in page.training.masterclass_logos %}
-            <li class="mark">{{ logo_with_name(slug) }}</li>
-            {% endfor %}
-          </ul>
-          <p class="muted">{{ page.training.note }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.speaking.icon) }}{{ page.speaking.title }}</h2>
         <div class="split-body">
@@ -63,14 +42,14 @@
       </div>
     </section>
 
-    <section class="section section-space">
+    <section class="section">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.projects.icon) }}{{ page.projects.title }}</h2>
         {{ m.rows(page.projects["items"], true) }}
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-space">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.partnerships.icon) }}{{ page.partnerships.title }}</h2>
         {{ m.tiles(page.partnerships.tiles, true) }}

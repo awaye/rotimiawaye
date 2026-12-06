@@ -8,6 +8,7 @@
         <p class="page-num"{{ ed('head.num') }}>{{ head.num }}</p>
         <h1{{ ed('head.title') }}>{{ head.title }}</h1>
         <p class="lead"{{ ed('head.lead') }}>{{ head.lead }}</p>
+        {% if head.get('text') %}<p class="page-text"{{ ed('head.text') }}>{{ head.text }}</p>{% endif %}
       </div>
       <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
     </section>
@@ -81,7 +82,20 @@
 {% if items %}
           {{ post_list(items[:6]) }}
           <p><a class="arrow-link" href="/blog/">All writing</a></p>
-{% else %}
+{% elif soon_label or soon_text %}
           {{ soon(soon_label, soon_text) }}
 {% endif %}
+{% endmacro %}
+
+{# A short linking block between related pages: heading, one line, one link. #}
+{% macro bridge(b) %}
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ b.title }}</h2>
+        <div class="split-body">
+          <p class="statement">{{ b.text }}</p>
+          <p><a class="arrow-link" href="{{ b.link }}">{{ b.link_label }}</a></p>
+        </div>
+      </div>
+    </section>
 {% endmacro %}

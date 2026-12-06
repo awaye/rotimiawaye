@@ -21,6 +21,25 @@
 
     <section class="section section-space">
       <div class="wrap split">
+        <h2 class="split-title"{{ ed('words.title') }}>{{ page.words.title }}</h2>
+        <div class="split-body">
+          <p class="statement"{{ ed('words.text') }}>{{ page.words.text }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('selected.title') }}>{{ page.selected.title }}</h2>
+        <div class="split-body">
+          {{ m.rows(page.selected["items"], true, 'selected.items') }}
+          <p><a class="arrow-link" href="{{ page.selected.link }}"{{ ed('selected.link_label') }}>{{ page.selected.link_label }}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
         <h2 class="split-title"{{ ed('background.title') }}>{{ page.background.title }}</h2>
         <ol class="rows rows-dated">
           {% for it in page.background["items"] %}
@@ -35,6 +54,7 @@
       <div class="wrap split">
         <h2 class="split-title"{{ ed('philosophy.title') }}>{{ page.philosophy.title }}</h2>
         <div class="split-body">
+          {% if page.philosophy.get('principle') %}<p class="statement"{{ ed('philosophy.principle') }}>{{ page.philosophy.principle }}</p>{% endif %}
           <blockquote class="pull">
             <p{{ ed('philosophy.quote') }}>{{ page.philosophy.quote }}</p>
           </blockquote>
@@ -63,6 +83,16 @@
     </section>
 
     <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title"{{ ed('faith.title') }}>{{ page.faith.title }}</h2>
+        <div class="split-body">
+          <p{{ ed('faith.text') }}>{{ page.faith.text }}</p>
+          <p><a class="arrow-link" href="{{ page.faith.link }}"{{ ed('faith.link_label') }}>{{ page.faith.link_label }}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="press">
       <div class="wrap split">
         <h2 class="split-title"{{ ed('press.title') }}>{{ page.press.title }}</h2>
         {{ m.tiles(press["items"], true, true, 'items', 'content/press.yml') }}

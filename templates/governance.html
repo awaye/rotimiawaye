@@ -32,15 +32,35 @@
 
     <section class="section">
       <div class="wrap split">
+        <div>
+          <h2 class="split-title">{{ page.illusions.title }}</h2>
+          <p class="split-note">{{ page.illusions.note }}</p>
+        </div>
+        {{ m.rows(page.illusions["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
         <h2 class="split-title">{{ page.research.title }}</h2>
         <div class="split-body">
           {{ m.rows(page.research["items"], true) }}
           <p class="mini-label">{{ page.research.study_label }}</p>
           {{ m.tiles(page.research.study, true) }}
-          {{ m.latest(cat_posts, page.research.soon_label, page.research.soon_text) }}
         </div>
       </div>
     </section>
+
+    {% if cat_posts %}
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">Latest on governance</h2>
+        <div class="split-body">{{ m.latest(cat_posts, '', '') }}</div>
+      </div>
+    </section>
+    {% endif %}
+
+    {{ m.bridge(page.bridge) }}
 
     {{ m.closing(page.closing) }}
 {% endblock %}

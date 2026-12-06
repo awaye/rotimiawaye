@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "awaye/rotimiawaye"
 
 ICONS = sorted(p.stem for p in (ROOT / "assets" / "icons").glob("*.svg"))
-CATEGORIES = [("Human + AI", "human-ai"), ("Governance", "governance"), ("Faith + Leadership", "faith-leadership")]
+CATEGORIES = [("Governance", "governance"), ("Education", "education")]
 
 
 # ---------- field helpers ----------
@@ -89,6 +89,15 @@ def page_head(num_hint="The small number or word above the title"):
     return obj("Page heading", "head", [s("Small label", "num", num_hint), s("Title", "title"), t("Intro line", "lead")])
 
 
+def page_head_text():
+    return obj("Page heading", "head", [s("Small label", "num"), s("Title", "title"), t("Intro line", "lead"),
+                                        t("Paragraph under the intro", "text", required=False)])
+
+
+def bridge():
+    return obj("Link to the related topic", "bridge", [s("Heading", "title"), t("Text", "text"), s("Link label", "link_label"), s("Link", "link")])
+
+
 def closing():
     return obj("Closing banner (black, at the bottom)", "closing", [s("Heading", "heading"), t("Text", "text")])
 
@@ -115,33 +124,41 @@ def pages():
     f = []
     f.append(file("Home", "content/pages/home.yml", "home", seo() + [
         obj("Top section (hero)", "hero", [
-            s("Name above the headline", "name"),
+            s("Name (main page heading)", "name"),
+            s("Descriptor beside the name", "descriptor"),
             s("Headline, first line", "headline_top"), s("Headline, second line", "headline_bottom"),
-            s("Line under the headline", "subline"), s("Button label", "button"),
+            s("Line under the headline", "subline"), t("Paragraph under the headline", "text"),
+            s("Button label", "button"), s("Button link", "button_link", "For example /before-we-press-play/#download"),
             s("Second button label", "secondary_button", "Optional outline button beside the main button.", required=False),
-            link("Second button link", "secondary_link", "Optional. Page address for the second button, such as /before-we-press-play/."),
+            link("Second button link", "secondary_link", "Optional. Page address for the second button, such as /lets-talk/."),
+            s("Small note under the buttons", "note", required=False),
             img("Photo", "image", "A cut-out photo with a transparent background (PNG or WebP), at least 1100 pixels wide."),
             s("Photo description", "image_alt", "For people who cannot see the image"),
         ]),
-        obj("Introduction", "intro", [s("Heading", "title"), t("Large statement", "statement"),
-                                       t("Paragraph", "text", "You can add a link like this: [Kini AI](https://www.kini-ai.com)"),
-                                       s("Link label", "link_label")]),
-        lst("Facts (three numbers under the introduction)", "facts", [icon(), s("Number", "value"), s("Description", "label")], summary="{{fields.value}}"),
-        obj("Selected work and thinking", "featured", [s("Heading", "title"), lst("Items", "items", [
+        obj("Introduction", "intro", [s("Heading", "title"), t("Large statement", "statement")]),
+        lst("The two topics (Governance and Education cards)", "lanes", [
             icon(), s("Category label", "tag"), s("Title", "name"), t("Text", "text"),
-            s("Link", "link", "A page such as /human-ai/ or a web address")], summary="{{fields.name}}")]),
+            s("Link", "link", "A page such as /governance/")], summary="{{fields.name}}"),
+        obj("Proof heading", "proof", [s("Heading", "title")]),
+        lst("Facts (three numbers)", "facts", [icon(), s("Number", "value"), s("Description", "label")], summary="{{fields.value}}"),
+        obj("About me, briefly", "about", [s("Heading", "title"),
+                                            t("Paragraph", "text", "You can add a link like this: [Kini AI](https://www.kini-ai.com)"),
+                                            s("Link label", "link_label")]),
         closing(),
     ]))
-    f.append(file("Human + AI", "content/pages/human-ai.yml", "human_ai", seo() + [hidden("category"),
-        page_head(),
-        obj("The thinking", "thinking", [s("Heading", "title"), t("Quote", "quote"), t("Paragraph", "text")]),
-        obj("Three questions", "questions", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
-        obj("The Illusions of AI", "illusions", [s("Heading", "title"), t("Note", "note"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
-        obj("Research, essays and publications", "publications", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")] + soon("")),
+    f.append(file("Education", "content/pages/education.yml", "education", seo() + [hidden("category"),
+        page_head_text(),
+        obj("My approach", "thinking", [s("Heading", "title"), t("Quote", "quote"), t("Large statement", "text")]),
+        obj("What I work on", "questions", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
+        obj("Project 1 Million", "project", [s("Small label", "tag"), s("Title", "title"), t("Large statement", "statement"), t("Paragraph", "text")]),
+        obj("Summit", "summit", [s("Heading", "title"), t("Text", "text"), s("Link label", "link_label", required=False), link()]),
+        obj("Training", "training", [s("Heading", "title"), t("Text", "text")]),
+        obj("Writing on learning", "publications", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")] + soon("")),
+        bridge(),
         closing(),
     ]))
     f.append(file("Governance", "content/pages/governance.yml", "governance", seo() + [hidden("category"),
-        page_head(),
+        page_head_text(),
         obj("Focus areas", "focus", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
         obj("Before We Press Play", "framework", [
             s("Heading", "title"), s("Large statement", "statement"), t("Paragraph", "text"),
@@ -149,11 +166,13 @@ def pages():
             s("Zenodo button label", "zenodo_label", required=False), link("Zenodo link", "zenodo_link"),
             s("Placeholder label", "soon_label", required=False), t("Placeholder text", "soon_text", required=False),
         ]),
-        obj("Research, frameworks and policy work", "research", [
+        obj("The Illusions of AI", "illusions", [s("Heading", "title"), t("Note", "note"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
+        obj("More governance work", "research", [
             s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}"),
             s("Label above the training courses", "study_label"),
             lst("Study and training", "study", [logo(), s("Title", "title"), t("Text", "text")], summary="{{fields.title}}"),
         ] + soon("")),
+        bridge(),
         closing(),
     ]))
     f.append(file("Faith + Leadership", "content/pages/faith-leadership.yml", "faith_leadership", seo() + [hidden("category"),
@@ -167,12 +186,7 @@ def pages():
         obj("Selected work", "project", [s("Small label", "tag"), s("Title", "title"), t("Large statement", "statement"), t("Paragraph", "text")]),
         obj("Advisory", "advisory", [icon(), s("Heading", "title"), t("Text", "text"),
                                       lst("Clients", "clients", [logo(), s("Industry", "note")], summary="{{fields.logo}}: {{fields.note}}")]),
-        obj("Research", "research", [icon(), s("Heading", "title"), t("Text", "text"), s("Link label", "link_label"), s("Link", "link")]),
-        obj("Education and training", "training", [icon(), s("Heading", "title"), t("Text", "text"),
-                                                    strings("Sessions", "sessions", "One workshop or masterclass per line"),
-                                                    s("Label above the logos", "masterclass_label"),
-                                                    {"label": "Logos", "name": "masterclass_logos", "widget": "list", "field": logo("item", "Organisation")},
-                                                    t("Closing note", "note")]),
+        obj("Before We Press Play", "framework", [icon(), s("Heading", "title"), t("Text", "text"), s("Link label", "link_label"), s("Link", "link")]),
         obj("Speaking", "speaking", [icon(), s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
         obj("Projects", "projects", [icon(), s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
         obj("Partnerships", "partnerships", [icon(), s("Heading", "title"), lst("Partners", "tiles", [logo(), s("Title", "title"), t("Text", "text")], summary="{{fields.title}}")]),
@@ -183,20 +197,30 @@ def pages():
         obj("Biography", "bio", [s("Heading", "title"), img("Photo", "photo", "Upload a portrait. It is resized automatically."), s("Photo description", "photo_alt"),
                                   t("Large statement", "statement"),
                                   {"label": "Paragraphs", "name": "paragraphs", "widget": "list", "field": t("Paragraph", "paragraph", "You can add links like this: [Kini AI](https://www.kini-ai.com)")}]),
+        obj("In my words", "words", [s("Heading", "title"), t("Text", "text")]),
+        obj("Selected work", "selected", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}"), s("Link label", "link_label"), s("Link", "link")]),
         obj("Background", "background", [s("Heading", "title"), lst("Items", "items", [s("When", "when", "For example: 2023 to now"), s("Title", "title"), t("Text", "text")], summary="{{fields.when}}: {{fields.title}}")]),
-        obj("Philosophy", "philosophy", [s("Heading", "title"), t("Quote", "quote"), lst("Values", "values", [s("Name", "name"), t("Meaning", "text")], summary="{{fields.name}}")]),
+        obj("Philosophy", "philosophy", [s("Heading", "title"), t("Principle (large line)", "principle", required=False), t("Quote", "quote"), lst("Values", "values", [s("Name", "name"), t("Meaning", "text")], summary="{{fields.name}}")]),
         obj("Recognition", "recognition", [s("Heading", "title"), lst("Items", "items", [logo(), s("Title", "title"), t("Text", "text")], summary="{{fields.title}}")]),
         obj("Affiliations", "affiliations", [s("Heading", "title"), lst("Items", "items", [logo(), s("Role", "note")], summary="{{fields.logo}}: {{fields.note}}")]),
+        obj("Faith and leadership", "faith", [s("Heading", "title"), t("Text", "text"), s("Link label", "link_label"), s("Link", "link")]),
         obj("Press heading", "press", [s("Heading", "title", "The press items themselves are edited under Press.")]),
         closing(),
     ]))
     f.append(file("Let's Talk (enquiry form)", "content/pages/lets-talk.yml", "lets_talk", seo() + [
         page_head(),
+        obj("Ways to work with me", "ways", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
         obj("Left column", "side", [s("Heading", "title"), s("Text before the email address", "note")]),
         obj("Form", "form", [s("Question above the options", "reason_label"),
                              strings("Options", "reasons", "The reasons people can choose from"),
                              s("Name label", "name_label"), s("Email label", "email_label"), s("Organisation label", "org_label"),
-                             s("Message label", "message_label"), s("Button", "button")]),
+                             s("Message label", "message_label"), s("Button", "button"),
+                             t("Privacy line under the button", "privacy_note", "You can add a link like this: [Privacy notice](/privacy/)")]),
+    ]))
+    f.append(file("Privacy notice", "content/pages/privacy.yml", "privacy", seo() + [
+        page_head(), s("Last updated", "updated"),
+        lst("Sections", "sections", [s("Heading", "title"), {"label": "Text", "name": "text", "widget": "markdown"}], summary="{{fields.title}}"),
+        closing(),
     ]))
     f.append(file("Thank-you page", "content/pages/thanks.yml", "thanks", seo() + [
         page_head(), s("Link label", "back_label")]))

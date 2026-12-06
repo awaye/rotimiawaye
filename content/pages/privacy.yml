@@ -1,0 +1,35 @@
+title: Privacy
+description: "How rotimiawaye.com handles the personal data you send through its forms."
+head:
+  num: Privacy
+  title: Privacy notice
+  lead: "What happens to the details you send through this site."
+updated: "December 2026"
+sections:
+  - title: Who is responsible
+    text: "This site is run by Rotimi Awaye, Gothenburg, Sweden. I am responsible for the personal data you send through it. Contact: [me@rotimiawaye.com](mailto:me@rotimiawaye.com)."
+  - title: What I collect and why
+    text: |
+      Let's Talk form. Your name, email, organisation (optional), the topic and your message. I use them to reply to you and to follow up on what you asked about. The legal basis is my legitimate interest in answering enquiries, or taking steps you asked for before an agreement.
+
+      Before We Press Play download form. Your name, email, organisation (optional) and how you plan to use the framework. I use them to send you the toolkit and to understand who uses it. The legal basis is my legitimate interest in providing and improving the framework.
+
+      Updates list. If you tick the box for v1.1 updates, I add your name and email to a mailing list and send you updates and new worked examples. The legal basis is your consent. Every email has an unsubscribe link, and you can withdraw at any time.
+
+      I do not sell your data or use it for advertising.
+  - title: Who handles it for me
+    text: |
+      Resend, Inc. (United States) sends the emails and holds the updates list. Resend is certified under the EU to US Data Privacy Framework, and its data processing agreement includes the EU standard contractual clauses.
+
+      Zoho (EU data centre) hosts the me@rotimiawaye.com inbox, where form messages arrive.
+
+      Cloudflare, Inc. hosts the site and protects it from abuse. It may set a strictly necessary security cookie. It does not track you for advertising.
+  - title: Cookies and analytics
+    text: "The site does not use analytics, advertising or tracking cookies."
+  - title: How long I keep it
+    text: "Enquiries for two years after our last contact. Download records for two years. The updates list until you unsubscribe."
+  - title: Your rights
+    text: "You can ask to see the data I hold about you, correct it, delete it, or object to how I use it. Email [me@rotimiawaye.com](mailto:me@rotimiawaye.com) and I will reply within one month. If you are unhappy with my answer, you can complain to [Integritetsskyddsmyndigheten (IMY)](https://www.imy.se/en/), the Swedish data protection authority."
+closing:
+  heading: "Questions?"
+  text: "Email me@rotimiawaye.com or use the Let's Talk form."

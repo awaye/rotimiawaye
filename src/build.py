@@ -35,17 +35,14 @@ DIST = ROOT / "dist"
 # Main navigation (the structure the client settled on). Labels are fixed here;
 # page text is edited in the CMS.
 NAV = [
-    ("Human + AI", "human-ai"),
     ("Governance", "governance"),
-    ("Faith + Leadership", "faith-leadership"),
-    ("Work", "work"),
+    ("Education", "education"),
     ("About", "about"),
 ]
 CTA_PATH = "lets-talk"
 CATEGORIES = {
-    "human-ai": "Human + AI",
     "governance": "Governance",
-    "faith-leadership": "Faith + Leadership",
+    "education": "Education",
 }
 
 # Pages whose text and images can be edited directly on the page (see assets/edit/edit.js).
@@ -57,7 +54,7 @@ EDITABLE_PAGES = {"home", "about", "before-we-press-play"}
 # page content file -> (template, output path). "" is the home page.
 PAGES = {
     "home": ("home.html", ""),
-    "human-ai": ("human-ai.html", "human-ai"),
+    "education": ("education.html", "education"),
     "governance": ("governance.html", "governance"),
     "faith-leadership": ("faith-leadership.html", "faith-leadership"),
     "work": ("work.html", "work"),
@@ -66,6 +63,7 @@ PAGES = {
     "thanks": ("thanks.html", "lets-talk/thanks"),
     "before-we-press-play": ("before-we-press-play.html", "before-we-press-play"),
     "before-we-press-play-download": ("before-we-press-play-download.html", "before-we-press-play/download"),
+    "privacy": ("privacy.html", "privacy"),
 }
 
 
@@ -325,8 +323,9 @@ def main():
     shutil.copy(ROOT / "script.js", DIST / "script.js")
     if (ROOT / "admin").exists():
         shutil.copytree(ROOT / "admin", DIST / "admin")
-    if (ROOT / "_headers").exists():
-        shutil.copy(ROOT / "_headers", DIST / "_headers")
+    for name in ("_headers", "_redirects"):
+        if (ROOT / name).exists():
+            shutil.copy(ROOT / name, DIST / name)
 
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(str(TEMPLATES)),
@@ -398,7 +397,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/blog/</link>'
         "<description>%s</description>%s</channel></rss>" % (xml_escape(site["name"]), site["url"], xml_escape(blog.get("description", "")), "".join(feed_items)),
         encoding="utf-8")
-    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/%s/" % CTA_PATH, "/blog/"] + [p["url"] for p in posts]
+    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/blog/"] + [p["url"] for p in posts]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
         % "".join("<url><loc>%s%s</loc></url>" % (site["url"], u) for u in urls), encoding="utf-8")

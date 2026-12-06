@@ -44,12 +44,10 @@ collections:
     name: category
     widget: select
     options:
-    - label: Human + AI
-      value: human-ai
     - label: Governance
       value: governance
-    - label: Faith + Leadership
-      value: faith-leadership
+    - label: Education
+      value: education
     hint: Decides which page the post appears on.
   - label: Summary
     name: summary
@@ -97,8 +95,12 @@ collections:
       widget: object
       collapsed: false
       fields:
-      - label: Name above the headline
+      - label: Name (main page heading)
         name: name
+        widget: string
+        required: true
+      - label: Descriptor beside the name
+        name: descriptor
         widget: string
         required: true
       - label: Headline, first line
@@ -113,10 +115,19 @@ collections:
         name: subline
         widget: string
         required: true
+      - label: Paragraph under the headline
+        name: text
+        widget: text
+        required: true
       - label: Button label
         name: button
         widget: string
         required: true
+      - label: Button link
+        name: button_link
+        widget: string
+        required: true
+        hint: For example /before-we-press-play/#download
       - label: Second button label
         name: secondary_button
         widget: string
@@ -126,7 +137,11 @@ collections:
         name: secondary_link
         widget: string
         required: false
-        hint: Optional. Page address for the second button, such as /before-we-press-play/.
+        hint: Optional. Page address for the second button, such as /lets-talk/.
+      - label: Small note under the buttons
+        name: note
+        widget: string
+        required: false
       - label: Photo
         name: image
         widget: image
@@ -150,17 +165,8 @@ collections:
         name: statement
         widget: text
         required: true
-      - label: Paragraph
-        name: text
-        widget: text
-        required: true
-        hint: 'You can add a link like this: [Kini AI](https://www.kini-ai.com)'
-      - label: Link label
-        name: link_label
-        widget: string
-        required: true
-    - label: Facts (three numbers under the introduction)
-      name: facts
+    - label: The two topics (Governance and Education cards)
+      name: lanes
       widget: list
       fields:
       - label: Icon
@@ -195,6 +201,42 @@ collections:
         - user
         - users
         default: audio-lines
+      - label: Category label
+        name: tag
+        widget: string
+        required: true
+      - label: Title
+        name: name
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+      - label: Link
+        name: link
+        widget: string
+        required: true
+        hint: A page such as /governance/
+      summary: '{{fields.name}}'
+    - label: Proof heading
+      name: proof
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+    - label: Facts (three numbers)
+      name: facts
+      widget: list
+      fields:
+      - label: Icon
+        name: icon
+        widget: select
+        options: *id001
+        default: audio-lines
       - label: Number
         name: value
         widget: string
@@ -204,8 +246,8 @@ collections:
         widget: string
         required: true
       summary: '{{fields.value}}'
-    - label: Selected work and thinking
-      name: featured
+    - label: About me, briefly
+      name: about
       widget: object
       collapsed: false
       fields:
@@ -213,33 +255,15 @@ collections:
         name: title
         widget: string
         required: true
-      - label: Items
-        name: items
-        widget: list
-        fields:
-        - label: Icon
-          name: icon
-          widget: select
-          options: *id001
-          default: audio-lines
-        - label: Category label
-          name: tag
-          widget: string
-          required: true
-        - label: Title
-          name: name
-          widget: string
-          required: true
-        - label: Text
-          name: text
-          widget: text
-          required: true
-        - label: Link
-          name: link
-          widget: string
-          required: true
-          hint: A page such as /human-ai/ or a web address
-        summary: '{{fields.name}}'
+      - label: Paragraph
+        name: text
+        widget: text
+        required: true
+        hint: 'You can add a link like this: [Kini AI](https://www.kini-ai.com)'
+      - label: Link label
+        name: link_label
+        widget: string
+        required: true
     - label: Closing banner (black, at the bottom)
       name: closing
       widget: object
@@ -253,9 +277,9 @@ collections:
         name: text
         widget: text
         required: true
-  - label: Human + AI
-    name: human_ai
-    file: content/pages/human-ai.yml
+  - label: Education
+    name: education
+    file: content/pages/education.yml
     fields:
     - label: Page title
       name: title
@@ -279,7 +303,6 @@ collections:
         name: num
         widget: string
         required: true
-        hint: The small number or word above the title
       - label: Title
         name: title
         widget: string
@@ -288,7 +311,11 @@ collections:
         name: lead
         widget: text
         required: true
-    - label: The thinking
+      - label: Paragraph under the intro
+        name: text
+        widget: text
+        required: false
+    - label: My approach
       name: thinking
       widget: object
       collapsed: false
@@ -301,11 +328,11 @@ collections:
         name: quote
         widget: text
         required: true
-      - label: Paragraph
+      - label: Large statement
         name: text
         widget: text
         required: true
-    - label: Three questions
+    - label: What I work on
       name: questions
       widget: object
       collapsed: false
@@ -337,8 +364,29 @@ collections:
           required: false
           hint: Optional. A web address, or a page such as /work/.
         summary: '{{fields.title}}'
-    - label: The Illusions of AI
-      name: illusions
+    - label: Project 1 Million
+      name: project
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: tag
+        widget: string
+        required: true
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Large statement
+        name: statement
+        widget: text
+        required: true
+      - label: Paragraph
+        name: text
+        widget: text
+        required: true
+    - label: Summit
+      name: summit
       widget: object
       collapsed: false
       fields:
@@ -346,34 +394,33 @@ collections:
         name: title
         widget: string
         required: true
-      - label: Note
-        name: note
+      - label: Text
+        name: text
         widget: text
         required: true
-      - label: Items
-        name: items
-        widget: list
-        fields:
-        - label: Icon
-          name: icon
-          widget: select
-          options: *id001
-          default: audio-lines
-        - label: Title
-          name: title
-          widget: string
-          required: true
-        - label: Text
-          name: text
-          widget: text
-          required: true
-        - label: Link
-          name: link
-          widget: string
-          required: false
-          hint: Optional. A web address, or a page such as /work/.
-        summary: '{{fields.title}}'
-    - label: Research, essays and publications
+      - label: Link label
+        name: link_label
+        widget: string
+        required: false
+      - label: Link
+        name: link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
+    - label: Training
+      name: training
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+    - label: Writing on learning
       name: publications
       widget: object
       collapsed: false
@@ -414,6 +461,27 @@ collections:
         name: soon_text
         widget: text
         required: true
+    - label: Link to the related topic
+      name: bridge
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+      - label: Link label
+        name: link_label
+        widget: string
+        required: true
+      - label: Link
+        name: link
+        widget: string
+        required: true
     - label: Closing banner (black, at the bottom)
       name: closing
       widget: object
@@ -453,7 +521,6 @@ collections:
         name: num
         widget: string
         required: true
-        hint: The small number or word above the title
       - label: Title
         name: title
         widget: string
@@ -462,6 +529,10 @@ collections:
         name: lead
         widget: text
         required: true
+      - label: Paragraph under the intro
+        name: text
+        widget: text
+        required: false
     - label: Focus areas
       name: focus
       widget: object
@@ -537,7 +608,43 @@ collections:
         name: soon_text
         widget: text
         required: false
-    - label: Research, frameworks and policy work
+    - label: The Illusions of AI
+      name: illusions
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Note
+        name: note
+        widget: text
+        required: true
+      - label: Items
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        - label: Link
+          name: link
+          widget: string
+          required: false
+          hint: Optional. A web address, or a page such as /work/.
+        summary: '{{fields.title}}'
+    - label: More governance work
       name: research
       widget: object
       collapsed: false
@@ -605,6 +712,27 @@ collections:
       - label: Placeholder text
         name: soon_text
         widget: text
+        required: true
+    - label: Link to the related topic
+      name: bridge
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+      - label: Link label
+        name: link_label
+        widget: string
+        required: true
+      - label: Link
+        name: link
+        widget: string
         required: true
     - label: Closing banner (black, at the bottom)
       name: closing
@@ -803,8 +931,8 @@ collections:
           widget: string
           required: true
         summary: '{{fields.logo}}: {{fields.note}}'
-    - label: Research
-      name: research
+    - label: Before We Press Play
+      name: framework
       widget: object
       collapsed: false
       fields:
@@ -828,56 +956,6 @@ collections:
       - label: Link
         name: link
         widget: string
-        required: true
-    - label: Education and training
-      name: training
-      widget: object
-      collapsed: false
-      fields:
-      - label: Icon
-        name: icon
-        widget: select
-        options: *id001
-        default: audio-lines
-      - label: Heading
-        name: title
-        widget: string
-        required: true
-      - label: Text
-        name: text
-        widget: text
-        required: true
-      - label: Sessions
-        name: sessions
-        widget: list
-        field:
-          label: Item
-          name: item
-          widget: string
-          required: true
-        hint: One workshop or masterclass per line
-      - label: Label above the logos
-        name: masterclass_label
-        widget: string
-        required: true
-      - label: Logos
-        name: masterclass_logos
-        widget: list
-        field:
-          label: Organisation
-          name: item
-          widget: relation
-          collection: settings
-          file: logos
-          search_fields:
-          - logos.*.name
-          value_field: logos.*.slug
-          display_fields:
-          - logos.*.name
-          hint: Choose from the list. To add a new one, use Logos under Site settings.
-      - label: Closing note
-        name: note
-        widget: text
         required: true
     - label: Speaking
       name: speaking
@@ -1067,6 +1145,59 @@ collections:
           widget: text
           required: true
           hint: 'You can add links like this: [Kini AI](https://www.kini-ai.com)'
+    - label: In my words
+      name: words
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+    - label: Selected work
+      name: selected
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Items
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        - label: Link
+          name: link
+          widget: string
+          required: false
+          hint: Optional. A web address, or a page such as /work/.
+        summary: '{{fields.title}}'
+      - label: Link label
+        name: link_label
+        widget: string
+        required: true
+      - label: Link
+        name: link
+        widget: string
+        required: true
     - label: Background
       name: background
       widget: object
@@ -1103,6 +1234,10 @@ collections:
         name: title
         widget: string
         required: true
+      - label: Principle (large line)
+        name: principle
+        widget: text
+        required: false
       - label: Quote
         name: quote
         widget: text
@@ -1182,6 +1317,27 @@ collections:
           widget: string
           required: true
         summary: '{{fields.logo}}: {{fields.note}}'
+    - label: Faith and leadership
+      name: faith
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+      - label: Link label
+        name: link_label
+        widget: string
+        required: true
+      - label: Link
+        name: link
+        widget: string
+        required: true
     - label: Press heading
       name: press
       widget: object
@@ -1237,6 +1393,38 @@ collections:
         name: lead
         widget: text
         required: true
+    - label: Ways to work with me
+      name: ways
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Items
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        - label: Link
+          name: link
+          widget: string
+          required: false
+          hint: Optional. A web address, or a page such as /work/.
+        summary: '{{fields.title}}'
     - label: Left column
       name: side
       widget: object
@@ -1287,6 +1475,72 @@ collections:
       - label: Button
         name: button
         widget: string
+        required: true
+      - label: Privacy line under the button
+        name: privacy_note
+        widget: text
+        required: true
+        hint: 'You can add a link like this: [Privacy notice](/privacy/)'
+  - label: Privacy notice
+    name: privacy
+    file: content/pages/privacy.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: Last updated
+      name: updated
+      widget: string
+      required: true
+    - label: Sections
+      name: sections
+      widget: list
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: markdown
+      summary: '{{fields.title}}'
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
         required: true
   - label: Thank-you page
     name: thanks

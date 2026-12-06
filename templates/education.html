@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.thinking.title }}</h2>
+        <div class="split-body">
+          <p class="statement">{{ page.thinking.text }}</p>
+          <blockquote class="pull">
+            <p>{{ page.thinking.quote }}</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.questions.title }}</h2>
+        {{ m.rows(page.questions["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="project">
+          <p class="feature-tag">{{ page.project.tag }}</p>
+          <h2>{{ page.project.title }}</h2>
+          <p class="statement">{{ page.project.statement }}</p>
+          <p>{{ page.project.text }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.summit.title }}</h2>
+        <div class="split-body">
+          <p>{{ page.summit.text }}</p>
+          {% if page.summit.link %}<p><a class="arrow-link" href="{{ page.summit.link }}"{{ link_rel(page.summit.link) }}>{{ page.summit.link_label }}</a></p>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.training.title }}</h2>
+        <div class="split-body">
+          <p>{{ page.training.text }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.publications.title }}</h2>
+        <div class="split-body">
+          {{ m.rows(page.publications["items"], true) }}
+        </div>
+      </div>
+    </section>
+
+    {% if cat_posts %}
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">Latest on education</h2>
+        <div class="split-body">{{ m.latest(cat_posts, '', '') }}</div>
+      </div>
+    </section>
+    {% endif %}
+
+    {{ m.bridge(page.bridge) }}
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

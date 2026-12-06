@@ -1,32 +1,35 @@
-title: "Rotimi Awaye | Before We Press Play"
-description: "Rotimi Awaye is an AI and intelligence educator working on human agency, AI governance and responsible adoption. Before we press play, what could go wrong?"
+title: "Rotimi Awaye | AI Governance, Safety and Education Specialist"
+description: "Rotimi Awaye helps organisations adopt AI safely and trains people to use it well. Author of Before We Press Play, a free 8-step AI governance framework."
 hero:
   name: Rotimi Awaye
+  descriptor: "AI Governance, Safety and Education Specialist"
   headline_top: Before We
   headline_bottom: Press Play
   subline: What could go wrong?
-  button: "Let's Talk"
-  secondary_button: "Explore the framework"
-  secondary_link: /before-we-press-play/
+  text: "My free 8-step framework for deciding whether an AI system should go live. It maps 390 requirements across 11 laws and standards, including the EU AI Act."
+  button: "Download the free framework"
+  button_link: /before-we-press-play/#download
+  secondary_button: "Let's Talk"
+  secondary_link: /lets-talk/
+  note: "Free under CC BY 4.0 · DOI 10.5281/zenodo.24854453"
   image: /assets/photos/cutout-1100.webp
   image_alt: "Rotimi Awaye, smiling, in a blue checked shirt"
 intro:
-  title: Who is Rotimi?
-  statement: "I'm an AI and intelligence educator and curriculum designer. My work sits where AI meets human judgement: how people think and learn alongside it, how institutions govern it, and how leaders and communities carry responsibility for it."
-  text: "I've trained more than a thousand educators, students and professionals, and I co-founded [Kini AI](https://www.kini-ai.com) to make AI literacy a standard across African institutions and enterprises."
-  link_label: About Rotimi
+  title: Governance is an education problem
+  statement: "AI reaches people long before anyone explains the rules. I work on both sides of that gap: the decisions institutions make, and what the people using AI understand."
+lanes:
+  - { icon: scale, tag: Governance, name: "AI governance, safety and policy", text: "I put the EU AI Act and ISO 42001 into practice in language staff can act on. Home of Before We Press Play and The Illusions of AI, my series on the dangers of AI.", link: /governance/ }
+  - { icon: graduation-cap, tag: Education, name: "AI literacy and AI in education", text: "I train teachers, students and professionals to use AI with judgement. Home of Kini AI's Project 1 Million: one million AI literate people across Africa, starting with teachers.", link: /education/ }
+proof:
+  title: The work so far
 facts:
-  - { icon: clock, value: "15+", label: "years in education and leadership" }
-  - { icon: users, value: "1,000+", label: "educators, students and professionals trained on AI" }
+  - { icon: users, value: "1,500+", label: "educators, students and professionals trained in practical AI" }
+  - { icon: clock, value: "15+", label: "years in education and leadership programmes across 10 countries" }
   - { icon: award, value: "Top 1,000", label: "of about 50,000 applicants, Perplexity AI Business Fellow" }
-featured:
-  title: Selected work and thinking
-  items:
-    - { icon: shield-check, tag: Framework, name: "Before We Press Play v1.0", text: "An 8-step AI decision framework for organisations and product teams. Published under CC BY 4.0 with DOI 10.5281/zenodo.24854453.", link: /before-we-press-play/ }
-    - { icon: brain, tag: Human + AI, name: The Illusions of AI, text: "Research-grounded essays on what AI does to learning, human connection, reality and safety.", link: /human-ai/ }
-    - { icon: scale, tag: Governance, name: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: /governance/ }
-    - { icon: layers, tag: Work, name: Project 1 Million, text: "A national initiative to bring safe, ethical AI education to educators, students, SMEs, women and people with special needs in Nigeria by 2030.", link: /work/ }
-    - { icon: compass, tag: Faith + Leadership, name: "Faith, leadership and responsibility", text: "Where faith, leadership, technology and human responsibility meet. Articles, talks and teaching.", link: /faith-leadership/ }
+about:
+  title: "About me, briefly"
+  text: "I'm Rotimi, co-founder and CEO of [Kini AI](https://www.kini-ai.com). After 15 years in education, I turn AI rules into decisions someone can make on a Tuesday afternoon."
+  link_label: More about me
 closing:
   heading: "Let's talk."
-  text: Speaking, advisory, research, policy, education or partnership.
+  text: "Hiring for AI governance or AI in education? Planning an AI rollout, or looking for a speaker? Tell me what you're working on."

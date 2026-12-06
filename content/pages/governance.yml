@@ -1,10 +1,11 @@
-title: Governance
-description: "AI governance, AI safety, policy and responsible adoption, including the Before We Press Play framework."
+title: AI Governance and Safety
+description: "AI governance, safety and policy work by Rotimi Awaye, including the Before We Press Play framework and The Illusions of AI series."
 category: governance
 head:
-  num: "02"
+  num: "01"
   title: Governance
-  lead: "AI governance, safety and policy, and how institutions adopt AI responsibly."
+  lead: "AI governance, safety and policy, and how institutions adopt AI without handing over responsibility."
+  text: "Most organisations do not fail at AI governance because they dislike rules. They fail because the rules arrive too late, buried in long statutes, after a tool is already live. My work moves those decisions to before launch."
 focus:
   title: Focus areas
   items:
@@ -15,25 +16,37 @@ focus:
 framework:
   title: Before We Press Play
   statement: "Before we press play, what could go wrong, what must remain human, and who is responsible?"
-  text: "Version 1.0 (BWPP-OP1.0:1226) is now published under CC BY 4.0 and archived on Zenodo (DOI 10.5281/zenodo.24854453). An 8-step AI decision framework for organisations and product teams."
-  link_label: "Explore Before We Press Play v1.0"
-  link: "/before-we-press-play/"
-  zenodo_label: "Read on Zenodo (DOI)"
+  text: "An 8-step AI decision framework for organisations and product teams. Version 1.0 is published under CC BY 4.0 and archived on Zenodo (DOI 10.5281/zenodo.24854453)."
+  link_label: "Download the free framework"
+  link: "/before-we-press-play/#download"
+  zenodo_label: "Read on Zenodo"
   zenodo_link: "https://doi.org/10.5281/zenodo.24854453"
   soon_label: ""
   soon_text: ""
-research:
-  title: "Research, frameworks and policy work"
+illusions:
+  title: The Illusions of AI
+  note: "A series calling out the dangers of AI: what it does to how we learn, how we connect, what we believe is real, and what we assume is safe."
   items:
-    - { icon: shield-check, title: The Illusion of Safety, text: "Dec 2026. An analysis of the OpenAI and Hugging Face incident, and why safeguards fail when they are placed where the risk is not.", link: "https://kini-ai.com/the-illusion-of-safety/" }
+    - { icon: book-open, title: The Illusion of Learning, text: "August 2025. What AI does to learning, drawing on MIT research into AI-assisted cognition.", link: "https://kini-ai.com/the-illusion-of-learning/" }
+    - { icon: messages-square, title: The Illusion of Connection, text: "January 2026. The risk of people replacing real human connection with AI.", link: "https://kini-ai.com/the-illusion-of-connection/" }
+    - { icon: newspaper, title: The Illusion of Reality, text: "August 2026. Synthetic media, and the false belief that what we see and hear online maps to what is actually happening.", link: "https://kini-ai.com/the-illusion-of-reality/" }
+    - { icon: shield-check, title: The Illusion of Safety, text: "December 2026. The OpenAI and Hugging Face incident, and why safeguards fail when they sit where the risk is not.", link: "https://kini-ai.com/the-illusion-of-safety/" }
+research:
+  title: "More governance work"
+  items:
     - { icon: presentation, title: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: "" }
-    - { icon: landmark, title: AI policy and safety in education, text: "Programming on AI policy and safety in education at the AI for Africa's Education Summit, Lagos 2026.", link: "" }
-  study_label: Study and training
+    - { icon: landmark, title: AI policy and safety in education, text: "The policy and safety programme at the AI for Africa's Education Summit, Lagos 2026.", link: "/education/" }
+  study_label: Study and certification
   study:
-    - { logo: oxford-said, title: AI and Digital Transformation in Government, text: "University of Oxford, developed in partnership with UNESCO. September 2026." }
+    - { logo: oxford-said, title: AI and Digital Transformation in Government, text: "University of Oxford Saïd Business School, with UNESCO. September 2026." }
     - { logo: smart-africa, title: Policy Implications of AI in Africa, text: "Smart Africa Digital Academy. September 2026." }
-  soon_label: More coming.
-  soon_text: "Frameworks, research and policy work will be added here."
+  soon_label: ""
+  soon_text: ""
+bridge:
+  title: Why education sits next to governance
+  text: "A policy only works when the people using AI understand it. That is why the other half of my work is education."
+  link_label: See my education work
+  link: /education/
 closing:
   heading: "Let's talk."
   text: "Policy, advisory or research on AI governance and responsible adoption."
