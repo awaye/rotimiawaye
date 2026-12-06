@@ -36,10 +36,12 @@ speaking:
     - { icon: graduation-cap, title: OAU Education Conference, text: "AI and education engagement, covered by The Mirror NG.", link: "" }
 projects:
   icon: layers
-  title: AI tools I have built
+  title: Solutions
   items:
+    - { icon: mic, title: Oropo, text: "Free dictation for Mac and Windows. Press a key, talk, and it types. Speech recognition runs on your own computer, so nothing you say leaves it.", link: "/oropo/" }
+    - { icon: route, title: AI Pathfinder, text: "Kini AI's AI literacy test. It maps your self-assessment to curated resources and starter tools, from beginner to advanced.", link: "https://app.kini-ai.com/" }
+    - { icon: globe, title: "Africa's AI Compass", text: "A living map of how AI is taking shape across Africa: governance, education, safety, investment and the founders building it.", link: "https://kini-ai.com/africas-ai-compass/" }
     - { icon: bot, title: Bamise AI Agent, text: "A workflow builder that recommends the top five AI tools and step-by-step workflows for a task. Piloted with 100+ trainees.", link: "" }
-    - { icon: route, title: AI Pathfinder, text: "A learning guide that maps self-assessments to curated resources and starter tools, from beginner to advanced.", link: "" }
     - { icon: audio-lines, title: Muyiwa AI Voice Agent, text: "A voice-first assistant for on-demand help, also deployed as website support.", link: "" }
 partnerships:
   icon: handshake

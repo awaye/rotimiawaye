@@ -16,6 +16,13 @@
 
     <section class="section section-space">
       <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.projects.icon) }}{{ page.projects.title }}</h2>
+        {{ m.rows(page.projects["items"], true) }}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.advisory.icon) }}{{ page.advisory.title }}</h2>
         <div class="split-body">
           <p>{{ page.advisory.text }}</p>
@@ -24,7 +31,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-space">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.framework.icon) }}{{ page.framework.title }}</h2>
         <div class="split-body">
@@ -33,7 +40,7 @@
       </div>
     </section>
 
-    <section class="section section-space">
+    <section class="section">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.speaking.icon) }}{{ page.speaking.title }}</h2>
         <div class="split-body">
@@ -42,12 +49,6 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap split">
-        <h2 class="split-title has-badge">{{ m.badge(page.projects.icon) }}{{ page.projects.title }}</h2>
-        {{ m.rows(page.projects["items"], true) }}
-      </div>
-    </section>
 
     <section class="section section-space">
       <div class="wrap split">
