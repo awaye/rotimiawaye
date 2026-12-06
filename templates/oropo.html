@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block content %}
+    {{ m.page_head(page.head) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.download.title }}</h2>
+        <div class="split-body">
+          <p class="statement">{{ page.download.statement }}</p>
+          <p>{{ page.download.text }}</p>
+          <div class="cta-row">
+            <a class="btn btn-spark" href="{{ page.download.mac_url }}">{{ page.download.mac_label }}</a>
+            <a class="btn btn-spark" href="{{ page.download.win_url }}">{{ page.download.win_label }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.first_open.title }}</h2>
+        <div class="split-body">
+          <p>{{ page.first_open.text }}</p>
+          {{ m.rows(page.first_open["items"], true) }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.how.title }}</h2>
+        <div class="split-body">
+          {{ m.rows(page.how["items"], true) }}
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

@@ -64,6 +64,7 @@ PAGES = {
     "before-we-press-play": ("before-we-press-play.html", "before-we-press-play"),
     "before-we-press-play-download": ("before-we-press-play-download.html", "before-we-press-play/download"),
     "privacy": ("privacy.html", "privacy"),
+    "oropo": ("oropo.html", "oropo"),
 }
 
 

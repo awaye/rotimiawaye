@@ -1,0 +1,30 @@
+title: "Oropo: offline dictation for Mac and Windows"
+description: "Oropo is a free dictation app for Mac and Windows. Press a key, talk, and it types. Speech recognition runs on your own computer, so nothing you say leaves it."
+head:
+  num: "Oropo · Version 1.2"
+  title: "Speak. It types."
+  lead: "Oropo is a free dictation app for Mac and Windows. Press a key, talk, and your words appear wherever your cursor is."
+  text: "It runs fully on your own computer, using the open Whisper speech model. No internet, no account, and nothing you say is sent anywhere. Oropo means speak in Yoruba."
+download:
+  title: "Download"
+  statement: "Free for Mac and Windows."
+  text: "The Mac version needs an Apple Silicon Mac (M1 or newer) with macOS 13 or later. The Windows version needs Windows 10 or 11, 64-bit. Each download is about 180 MB because the speech model is built in."
+  mac_label: "Download for Mac"
+  mac_url: "https://github.com/awaye/oropo-downloads/releases/latest/download/Oropo-mac.dmg"
+  win_label: "Download for Windows"
+  win_url: "https://github.com/awaye/oropo-downloads/releases/latest/download/Oropo-windows-setup.exe"
+first_open:
+  title: "First open"
+  text: "Oropo is not signed by Apple or Microsoft yet, so your computer will warn you the first time. This is a one-time step."
+  items:
+    - { icon: shield-check, title: "On a Mac", text: "Drag Oropo into Applications and open it. When macOS says it can't verify the app, click Done. Then open System Settings, go to Privacy and Security, scroll down and click Open Anyway." }
+    - { icon: shield-check, title: "On Windows", text: "Run the installer. If you see Windows protected your PC, click More info, then Run anyway." }
+how:
+  title: "How to dictate"
+  items:
+    - { icon: mic, title: "Talk key", text: "Tap Right Option on a Mac or Right Alt on Windows, speak, then tap it again. Or hold it while you talk." }
+    - { icon: audio-lines, title: "Hands-free", text: "Press Control + Option + S on a Mac or Ctrl + Alt + S on Windows. It stops by itself when you stop talking." }
+    - { icon: clock, title: "Change your keys", text: "Pick different keys any time in Settings. Press Escape to cancel a recording." }
+closing:
+  heading: "Want to bring practical AI tools into your team?"
+  text: "Talk to me about AI literacy, governance and safe adoption."
