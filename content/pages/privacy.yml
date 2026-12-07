@@ -25,7 +25,7 @@ sections:
 
       Cloudflare, Inc. hosts the site and protects it from abuse. It may set a strictly necessary security cookie. It does not track you for advertising.
   - title: Cookies and analytics
-    text: "The site does not use analytics, advertising or tracking cookies."
+    text: "The site uses cookieless Cloudflare Web Analytics to measure aggregate page views, referrers and page performance. It does not set analytics, advertising or tracking cookies, and it does not collect personal identifiers."
   - title: How long I keep it
     text: "Enquiries for two years after our last contact. Download records for two years. The updates list until you unsubscribe."
   - title: Your rights
