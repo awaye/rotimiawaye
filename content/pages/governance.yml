@@ -37,7 +37,8 @@ research:
   title: "More governance work"
   items:
     - { icon: book-open, title: "AI Governance, Policy and Safety: A Practical Guide", text: "Plain-English definitions of 55 core terms, laws and standards across European and African practice.", link: "/governance/guide/" }
-    - { icon: presentation, title: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: "" }
+    - { icon: globe, title: "Elon University: Building a Human Resilience Infrastructure for the AI Age", text: "Invited contributing expert (one of 386 global experts, March 2026). Featured Chapter 6 essay on African realities, AI literacy and protecting human agency.", link: "https://imaginingthedigitalfuture.org/as-we-say-in-africa-when-two-elephants-fight-the-grass-suffers-as-ai-advances-there-will-be-pushback-pain-and-correction-before-real-stability-emerges/" }
+    - { icon: presentation, title: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria, on practical AI governance for African leaders.", link: "https://www.youtube.com/watch?v=TGoPt5TTjnc" }
     - { icon: landmark, title: AI policy and safety in education, text: "The policy and safety programme at the AI for Africa's Education Summit, Lagos 2026.", link: "/education/" }
   study_label: Study and certification
   study:
