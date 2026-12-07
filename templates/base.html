@@ -20,13 +20,14 @@
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ description }}">
   <meta name="twitter:image" content="{{ share_image | default(site.url ~ site.share_image, true) }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/publications/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/icon/icon_orange.svg">
   <link rel="preload" href="/assets/fonts/hubot-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="edit-repo" content="{{ edit_repo }}">
   <meta name="edit-branch" content="{{ edit_branch }}">
   <meta name="edit-v" content="{{ edit_v }}">
   <link rel="stylesheet" href="/styles.css?v={{ css_v }}">
+{% block head_extra %}{% endblock %}
 </head>
 <body class="{{ body_class }}">
   <a class="skip" href="#main">Skip to content</a>
@@ -60,9 +61,10 @@
           <p class="foot-label">Topics</p>
           <ul>
             <li><a href="/governance/">Governance</a></li>
+            <li><a href="/governance/guide/">AI Governance Guide</a></li>
             <li><a href="/education/">Education</a></li>
             <li><a href="/before-we-press-play/">Before We Press Play</a></li>
-            <li><a href="/blog/">Writing</a></li>
+            <li><a href="/publications/">Publications</a></li>
           </ul>
         </div>
         <div class="foot-group">

@@ -36,6 +36,7 @@ illusions:
 research:
   title: "More governance work"
   items:
+    - { icon: book-open, title: "AI Governance, Policy and Safety: A Practical Guide", text: "Plain-English definitions of 55 core terms, laws and standards across European and African practice.", link: "/governance/guide/" }
     - { icon: presentation, title: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria.", link: "" }
     - { icon: landmark, title: AI policy and safety in education, text: "The policy and safety programme at the AI for Africa's Education Summit, Lagos 2026.", link: "/education/" }
   study_label: Study and certification

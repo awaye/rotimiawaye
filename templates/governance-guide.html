@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block head_extra %}
+{% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+    <section class="page-head guide-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/governance/">Governance</a></li><li><span aria-current="page">Guide</span></li></ol></nav>
+        <p class="page-num">{{ page.head.num }}</p>
+        <h1>{{ page.head.title }}</h1>
+        <p class="lead">{{ page.head.lead }}</p>
+        {% if page.head.get('text') %}<p class="page-text guide-sublink">{{ page.head.text | mdi }}</p>{% endif %}
+        <p class="guide-notice">{{ page.notice }}</p>
+      </div>
+      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
+    </section>
+
+    <section class="section guide-section" id="terms">
+      <div class="wrap">
+        <div class="guide-controls" data-guide-controls>
+          <div class="guide-toolbar">
+            <div class="guide-search-wrap">
+              <label class="sr-only" for="guide-search">Search terms, acronyms or laws</label>
+              <input id="guide-search" class="guide-search" type="search" placeholder="Search {{ page.terms | length }} terms, acronyms or laws..." autocomplete="off">
+            </div>
+            <div class="guide-pills" role="group" aria-label="Filter by pillar">
+              <button type="button" class="guide-pill active" data-pillar="all" aria-pressed="true">All <span class="pill-count">{{ page.terms | length }}</span></button>
+              <button type="button" class="guide-pill" data-pillar="Governance" aria-pressed="false">Governance <span class="pill-count">{{ page.terms | selectattr('pillar', 'equalto', 'Governance') | list | length }}</span></button>
+              <button type="button" class="guide-pill" data-pillar="Policy" aria-pressed="false">Policy <span class="pill-count">{{ page.terms | selectattr('pillar', 'equalto', 'Policy') | list | length }}</span></button>
+              <button type="button" class="guide-pill" data-pillar="Safety" aria-pressed="false">Safety <span class="pill-count">{{ page.terms | selectattr('pillar', 'equalto', 'Safety') | list | length }}</span></button>
+            </div>
+          </div>
+
+          <div class="guide-subbar">
+            {% set letters = [] %}
+            {% for term in page.terms %}
+              {% set ch = term.term[0] | upper %}
+              {% if ch not in letters %}{% set _ = letters.append(ch) %}{% endif %}
+            {% endfor %}
+            <nav class="guide-az" aria-label="Jump by letter">
+              {% for ch in letters %}
+              <a href="#letter-{{ ch }}" data-az="{{ ch }}">{{ ch }}</a>
+              {% endfor %}
+            </nav>
+            <div class="guide-meta-bar">
+              <span class="guide-count" id="guide-count" aria-live="polite">Showing {{ page.terms | length }} of {{ page.terms | length }} terms</span>
+              <a class="guide-jump-laws" href="#laws">Laws and standards &darr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-list" id="guide-list">
+          {% set seen_letters = [] %}
+          {% for t in page.terms %}
+            {% set ch = t.term[0] | upper %}
+            {% set is_new_letter = ch not in seen_letters %}
+            {% if is_new_letter %}{% set _ = seen_letters.append(ch) %}{% endif %}
+          <article class="term-card" id="{{ t.id }}" data-pillar="{{ t.pillar }}" data-letter="{{ ch }}" data-search="{{ (t.term ~ ' ' ~ t.pillar ~ ' ' ~ t.meaning ~ ' ' ~ t.practice ~ ' ' ~ t.where) | lower }}">
+            {% if is_new_letter %}<span class="letter-anchor" id="letter-{{ ch }}" aria-hidden="true"></span>{% endif %}
+            <div class="term-top">
+              <div class="term-title-wrap">
+                <h3>{{ t.term }}</h3>
+                <span class="pillar-tag pillar-{{ t.pillar | lower }}">{{ t.pillar }}</span>
+              </div>
+              <button type="button" class="term-copy" data-copy-anchor="#{{ t.id }}" aria-label="Copy link to {{ t.term }}" title="Copy direct link">
+                <span class="copy-hash" aria-hidden="true">#</span>
+                <span class="copy-label">Copy link</span>
+              </button>
+            </div>
+            <dl class="term-body">
+              <div class="term-row">
+                <dt>Plain meaning</dt>
+                <dd>{{ t.meaning | mdi }}</dd>
+              </div>
+              <div class="term-row">
+                <dt>Why it matters</dt>
+                <dd>{{ t.practice | mdi }}</dd>
+              </div>
+              <div class="term-row">
+                <dt>Where it shows up</dt>
+                <dd>{{ t.where | mdi }}</dd>
+              </div>
+            </dl>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="guide-empty" id="guide-empty" hidden>
+          <p>No matching terms found.</p>
+          <button type="button" class="btn btn-outline" id="guide-reset">Reset search and filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space" id="laws">
+      <div class="wrap split">
+        <div>
+          <h2 class="split-title">{{ page.laws_heading }}</h2>
+          <p class="split-note">{{ page.laws_intro }}</p>
+        </div>
+        <ol class="rows laws-list">
+          {% for law in page.laws %}
+          <li>
+            <div>
+              <h3>{{ law.title }}</h3>
+              <p class="law-meta">{{ law.type }}</p>
+              <p class="law-pub">{{ law.publisher | mdi }}</p>
+            </div>
+            <p>{{ law.text | mdi }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.deeper.title }}</h2>
+        {{ m.rows(page.deeper["items"], true) }}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

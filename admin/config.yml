@@ -12,10 +12,10 @@ locale: en
 media_folder: assets/uploads
 public_folder: /assets/uploads
 collections:
-- name: blog
-  label: Blog posts
-  label_singular: Blog post
-  folder: content/blog
+- name: publications
+  label: Publications
+  label_singular: Publication
+  folder: content/publications
   create: true
   extension: md
   format: frontmatter
@@ -1894,6 +1894,165 @@ collections:
         name: text
         widget: text
         required: true
+  - label: AI Governance, Policy and Safety Guide
+    name: governance_guide
+    file: content/pages/governance-guide.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Last updated (display)
+      name: updated
+      widget: string
+      required: true
+    - label: Last updated (ISO date, YYYY-MM-DD)
+      name: updated_iso
+      widget: string
+      required: true
+    - label: Practical guide notice
+      name: notice
+      widget: text
+      required: true
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+      - label: Paragraph under the intro
+        name: text
+        widget: text
+        required: false
+    - label: Terms heading
+      name: terms_heading
+      widget: string
+      required: true
+    - label: Terms and concepts
+      name: terms
+      widget: list
+      fields:
+      - label: Anchor ID (lowercase with hyphens)
+        name: id
+        widget: string
+        required: true
+      - label: Term
+        name: term
+        widget: string
+        required: true
+      - label: Pillar
+        name: pillar
+        widget: select
+        options:
+        - Governance
+        - Policy
+        - Safety
+      - label: Plain meaning
+        name: meaning
+        widget: text
+        required: true
+      - label: Why it matters in practice
+        name: practice
+        widget: text
+        required: true
+      - label: Where it shows up
+        name: where
+        widget: text
+        required: true
+      summary: '{{fields.term}} ({{fields.pillar}})'
+      label_singular: Term
+    - label: Laws heading
+      name: laws_heading
+      widget: string
+      required: true
+    - label: Laws intro
+      name: laws_intro
+      widget: text
+      required: true
+    - label: Laws and standards
+      name: laws
+      widget: list
+      fields:
+      - label: Name
+        name: title
+        widget: string
+        required: true
+      - label: Published by
+        name: publisher
+        widget: string
+        required: true
+      - label: Type
+        name: type
+        widget: string
+        required: true
+      - label: What it does
+        name: text
+        widget: text
+        required: true
+      summary: '{{fields.title}}'
+      label_singular: Law or standard
+    - label: Go deeper
+      name: deeper
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: title
+        widget: string
+        required: true
+      - label: Links
+        name: items
+        widget: list
+        fields:
+        - label: Icon
+          name: icon
+          widget: select
+          options: *id001
+          default: audio-lines
+        - label: Title
+          name: title
+          widget: string
+          required: true
+        - label: Text
+          name: text
+          widget: text
+          required: true
+        - label: Link
+          name: link
+          widget: string
+          required: false
+          hint: Optional. A web address, or a page such as /work/.
+        summary: '{{fields.title}}'
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
   - label: Thank-you page
     name: thanks
     file: content/pages/thanks.yml
@@ -1930,9 +2089,9 @@ collections:
       name: back_label
       widget: string
       required: true
-  - label: Writing page (blog list)
-    name: blog_page
-    file: content/pages/blog.yml
+  - label: Publications page (list)
+    name: publications_page
+    file: content/pages/publications.yml
     fields:
     - label: Page title
       name: title
@@ -1962,7 +2121,7 @@ collections:
         name: lead
         widget: text
         required: true
-    - label: Text when there are no posts yet
+    - label: Text when there are no publications yet
       name: empty_text
       widget: string
       required: true

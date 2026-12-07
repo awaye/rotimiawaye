@@ -82,7 +82,7 @@
 {% macro latest(items, soon_label, soon_text) %}
 {% if items %}
           {{ post_list(items[:6]) }}
-          <p><a class="arrow-link" href="/blog/">All writing</a></p>
+          <p><a class="arrow-link" href="/publications/">All publications</a></p>
 {% elif soon_label or soon_text %}
           {{ soon(soon_label, soon_text) }}
 {% endif %}

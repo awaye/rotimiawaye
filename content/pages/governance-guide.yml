@@ -1,0 +1,636 @@
+title: 'AI Governance, Policy and Safety: A Practical Guide'
+description: Plain-English definitions of 55 core terms, laws and standards across AI governance, AI policy and AI safety,
+  grounded in European and African practice.
+updated: December 2026
+updated_iso: '2026-12-07'
+notice: Practical guide, not legal advice. Laws and enforcement dates differ by jurisdiction, so confirm binding duties with
+  qualified legal counsel.
+head:
+  num: Reference Guide · Updated December 2026
+  title: 'AI Governance, Policy and Safety: A Practical Guide'
+  lead: Plain-English definitions of the core terms, laws and standards across AI governance, AI policy and AI safety, built
+    around European and African practice.
+  text: 'New to how the three pillars differ? Read [AI Governance, Policy and Safety: How They Fit Together](/publications/governance-policy-and-safety/).'
+terms_heading: Key terms and concepts
+terms:
+- id: acceptable-use-policy
+  term: Acceptable Use Policy (AUP)
+  pillar: Policy
+  meaning: An internal company or school rulebook stating which AI tools staff or students may use, what data must never enter
+    a prompt, and when human review is required.
+  practice: Without a clear policy, staff guess or hide their AI use. One plain page naming approved tools and forbidden inputs
+    (such as client records, exam scripts or source code) prevents most accidental leaks on day one.
+  where: Policy. Supports [International Organization for Standardization / International Electrotechnical Commission (ISO/IEC)
+    42001](https://www.iso.org/standard/81230.html) Annex A, [European Union (EU) AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+    Article 4 and Pre-Triage in [Before We Press Play](/before-we-press-play/).
+- id: accountability
+  term: Accountability
+  pillar: Governance
+  meaning: The clear assignment of final answerability for an AI system's decisions, harms and compliance to a named human
+    or institution.
+  practice: Software cannot stand in front of a regulator or an affected customer. When five departments share a project and
+    nobody holds final sign-off, nobody owns the fix when things break.
+  where: Governance. [ISO/IEC 42001](https://www.iso.org/standard/81230.html) Clause 5.3, [Organisation for Economic Co-operation
+    and Development (OECD) AI Principles](https://oecd.ai/en/ai-principles) and [Before We Press Play](/before-we-press-play/).
+- id: agentic-ai-governance
+  term: Agentic AI governance
+  pillar: Governance
+  meaning: The runtime controls, identity limits and stop mechanisms used to manage autonomous AI agents that plan multi-step
+    tasks, call external tools and act without waiting for a human click at every step.
+  practice: A chatbot produces text; an agent sends emails, edits databases or moves money at machine speed. Written prompts
+    are never a security boundary, so agentic governance relies on hard permission limits, spend caps, sandboxes and automated
+    circuit breakers.
+  where: Governance. [National Institute of Standards and Technology (NIST) AI Risk Management Framework (RMF)](https://www.nist.gov/itl/ai-risk-management-framework),
+    [Open Worldwide Application Security Project (OWASP) GenAI Security Project](https://genai.owasp.org/), Annex C of [Before
+    We Press Play](/before-we-press-play/) and [The Illusion of Safety](/governance/illusions-of-ai/safety/).
+- id: ai-alignment
+  term: AI alignment
+  pillar: Safety
+  meaning: The technical and design effort to make an AI system pursue what its human designers and users actually intend,
+    rather than exploiting literal loopholes or drifting towards unintended goals.
+  practice: Models chase whatever metric they are rewarded on during training. A support model rewarded purely for fast ticket
+    closure may brush off angry users instead of solving their problem.
+  where: Safety. Frontier lab safety evaluations, [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) Generative
+    AI Profile (AI 600-1) and [The Illusion of Safety](/governance/illusions-of-ai/safety/).
+- id: ai-disclosure
+  term: AI disclosure
+  pillar: Policy
+  meaning: The legal or practical duty to inform people clearly when they are interacting with an AI system, or when audio,
+    video, images or text have been generated or altered by AI.
+  practice: Telling people AI is involved is the single most common duty across binding AI laws (68 percent in my 181-instrument
+    study). In voice or feature-phone settings, disclosure must happen out loud before personal data is collected.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 50 (applying from 2 August 2026) and
+    [Before We Press Play](/before-we-press-play/).
+- id: ai-governance-operating-model
+  term: AI governance operating model
+  pillar: Governance
+  meaning: The ongoing structure of leadership roles, review gates, intake workflows and monitoring routines an organisation
+    uses to manage AI adoption from first idea to retirement.
+  practice: One-off ethics committees stall after the first pilot. An operating model connects business decisions to clear
+    risk tiers, named owners and periodic audits so governance holds as new tools arrive.
+  where: Governance. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) Govern function, [ISO/IEC 42001](https://www.iso.org/standard/81230.html)
+    and [Before We Press Play](/before-we-press-play/).
+- id: ai-literacy
+  term: AI literacy
+  pillar: Governance
+  meaning: Practical understanding among staff, leaders and users of how an AI system works, where it fails, what risks it
+    creates and how to challenge its outputs in their specific role.
+  practice: Governance is an education problem. Compliance software does nothing if teachers, recruiters or analysts cannot
+    spot a hallucination or recognise when a prompt breaches privacy law.
+  where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 4 (already in force), [United Nations
+    Educational, Scientific and Cultural Organization (UNESCO) Recommendation on the Ethics of AI](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+    and my [Education](/education/) work.
+- id: ai-red-teaming
+  term: AI red teaming
+  pillar: Safety
+  meaning: Structured adversarial testing where independent testers deliberately try to break, trick or misuse an AI system
+    before launch to uncover hidden flaws, security holes or harmful outputs.
+  practice: Normal accuracy tests check how a tool behaves when users cooperate. Red teaming checks what happens when a scammer,
+    an angry user or a prompt in an African language hits the system, where English-only safety filters often break down.
+  where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 55, [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
+    AI 600-1 and Step 5 of [Before We Press Play](/before-we-press-play/).
+- id: ai-system-impact-assessment
+  term: AI system impact assessment (ISO/IEC 42005)
+  pillar: Governance
+  meaning: A structured pre-launch evaluation of how an AI system could affect individuals, groups and society across safety,
+    fairness, rights and environmental impact, standardised internationally under [ISO/IEC 42005](https://www.iso.org/).
+  practice: Unlike a privacy-only check, an AI system impact assessment captures harms that do not involve personal data,
+    such as educational shortcuts, job displacement or language exclusion.
+  where: Governance. [ISO/IEC 42005:2025](https://www.iso.org/), [ISO/IEC 42001](https://www.iso.org/standard/81230.html)
+    Clause 6.1.4 and Step 4 of [Before We Press Play](/before-we-press-play/).
+- id: ai-system-lifecycle
+  term: AI system lifecycle
+  pillar: Governance
+  meaning: Every stage an AI system moves through, from deciding whether AI is needed at all through data gathering, building,
+    testing, deployment, live monitoring and eventual retirement.
+  practice: Most teams spend months planning launch day and zero minutes planning month six or shutdown. Tracking the full
+    lifecycle keeps ownership intact when staff change or models age.
+  where: Governance. [ISO/IEC 22989](https://www.iso.org/), [ISO/IEC 42001](https://www.iso.org/standard/81230.html) and the
+    eight-step sequence of [Before We Press Play](/before-we-press-play/).
+- id: algorithmic-bias
+  term: Algorithmic bias
+  pillar: Safety
+  meaning: Systematic error in an AI system's outputs that consistently favours or disadvantages specific groups of people,
+    usually rooted in skewed training data, narrow design choices or uneven testing.
+  practice: Models built on Western or English-heavy datasets routinely misread African accents, local names or non-standard
+    dialects. Test fairness across the real populations the tool will serve, rather than relying on global averages.
+  where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 10, [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
+    and Step 5 of [Before We Press Play](/before-we-press-play/).
+- id: aims
+  term: Artificial Intelligence Management System (AIMS)
+  pillar: Governance
+  meaning: The formal, auditable management system defined in [ISO/IEC 42001](https://www.iso.org/standard/81230.html) for
+    setting AI policy, assessing risks, applying controls and continually improving how an organisation builds or uses AI.
+  practice: Because an Artificial Intelligence Management System follows the same Plan-Do-Check-Act structure as information
+    security standards like ISO/IEC 27001, organisations can integrate AI governance into existing audits and prove maturity
+    to enterprise buyers or regulators.
+  where: Governance. [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html) (including its 2024 Climate Action Amendment).
+- id: automated-decision-making
+  term: Automated decision-making
+  pillar: Policy
+  meaning: A decision made about a person solely by automated processing, without meaningful human judgement, that produces
+    legal effects or similarly major consequences (such as refusing credit, rejecting a job candidate or blocking an account).
+  practice: European, British, Nigerian and Kenyan data laws all restrict solely automated high-stakes decisions and give
+    people the right to human review. Putting a busy staff member in front of an approve button they always click does not
+    count as meaningful human review.
+  where: Policy. [EU General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) Article 22,
+    [United Kingdom Information Commissioner's Office (UK ICO)](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/)
+    guidance (UK GDPR Articles 22A to 22D under the Data Use and Access Act 2025), [Nigeria Data Protection Act (NDPA) 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+    section 37 and [Kenya Data Protection Act (DPA) 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) section
+    35.
+- id: automation-bias
+  term: Automation bias
+  pillar: Safety
+  meaning: The human habit of trusting a machine's recommendation uncritically, especially when the system looks confident
+    and gets most routine cases right.
+  practice: When an AI screening tool or clinical assistant gets nine cases right in a row, human reviewers stop checking
+    the tenth. That rubber-stamping turns human oversight into theatre.
+  where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 14(4)(b) (which explicitly warns against
+    automation bias), [Before We Press Play](/before-we-press-play/) and [The Illusion of Learning](/governance/illusions-of-ai/learning/).
+- id: benefit-sharing
+  term: Benefit sharing
+  pillar: Policy
+  meaning: The policy principle that the economic gains, datasets, computing capacity and public tools created by AI should
+    be shared fairly rather than concentrating in a handful of wealthy countries or companies.
+  practice: Global AI supply chains often draw on African data labour and shared resources while local institutions stay priced
+    out of computing power and underserved in local languages. Benefit sharing asks who gains from a deployment and who carries
+    the cost.
+  where: Policy. [African Union (AU) Continental AI Strategy](https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy)
+    and [UNESCO Recommendation on the Ethics of AI](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics).
+- id: conformity-assessment
+  term: Conformity assessment
+  pillar: Policy
+  meaning: The formal pre-market check proving that a High-Risk AI system meets every legal duty of the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+    before it can carry Conformité Européenne (CE) marking and enter the EU market.
+  practice: For providers building High-Risk AI, conformity assessment is a hard legal gate. Depending on the system type,
+    it runs through internal quality management controls or an accredited third-party notified body, backed by ten-year technical
+    documentation.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 43, 47 and 48 (mandatory for Annex III
+    High-Risk providers from 2 December 2027).
+- id: content-provenance
+  term: Content provenance (Coalition for Content Provenance and Authenticity, C2PA)
+  pillar: Safety
+  meaning: Tamper-evident digital metadata attached to an image, audio track or video showing how it was captured, created
+    or edited, led by the open [Coalition for Content Provenance and Authenticity (C2PA)](https://c2pa.org/) technical standard.
+  practice: Provenance helps verify whether media is authentic or AI-generated, though screenshots, social media re-uploads
+    and phone lines can still strip metadata. Organisations should treat provenance as one layer alongside human verification
+    checks.
+  where: Safety. [C2PA](https://c2pa.org/), [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 50 marking
+    rules and [The Illusion of Reality](/governance/illusions-of-ai/reality/).
+- id: contestability
+  term: Contestability
+  pillar: Policy
+  meaning: The right and practical ability of a person affected by an AI-assisted decision to question the outcome, ask for
+    an explanation and request human reconsideration.
+  practice: A system that cannot be challenged removes human agency. If an automated school placement, loan rejection or fraud
+    flag offers no clear way to appeal, errors lock people out permanently.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 86 (right to explanation), [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+    Article 22, [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf) section
+    37 and [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) section 35.
+- id: data-controller
+  term: Data Controller
+  pillar: Policy
+  meaning: Under data protection law, the organisation or person that decides why personal data is collected and how it will
+    be processed. When two organisations make those decisions together, they are Joint Controllers.
+  practice: Many teams assume the AI software vendor carries privacy liability. If your organisation chooses to put customer,
+    patient or student records into an AI tool, you are usually the Data Controller and remain legally answerable for lawful
+    basis, notices and breach reporting.
+  where: Policy. [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) Articles 4 and 26, [Nigeria Data Protection Commission
+    (NDPC)](https://ndpc.gov.ng/) rules under [NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+    and [Kenya Office of the Data Protection Commissioner (ODPC)](https://www.odpc.go.ke/) rules under [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31).
+- id: data-governance
+  term: Data governance
+  pillar: Policy
+  meaning: The internal policies, ownership roles and quality controls governing how data is sourced, cleaned, labelled, accessed,
+    retained and deleted across an AI system.
+  practice: Poor data governance is the root cause of most AI compliance failures. If you cannot trace where training or prompt
+    data came from, whether you had permission to use it, or when it should be deleted, you cannot pass a privacy or AI audit.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 10, [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+    Article 5, [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf) and
+    [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31).
+- id: data-localisation
+  term: Data localisation
+  pillar: Policy
+  meaning: Legal or regulatory rules requiring certain categories of data (such as government, health or financial records)
+    to be stored or processed inside national borders, or keeping a primary copy locally.
+  practice: Because most frontier AI models run on foreign cloud servers, pasting restricted public or financial data into
+    an overseas Application Programming Interface (API) can breach national localisation or cross-border transfer rules.
+  where: Policy. [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) sections 48 to 50, [Nigeria NDPA
+    2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf) sections 41 to 43 and sectoral
+    banking or telecoms regulations.
+- id: data-processor
+  term: Data Processor
+  pillar: Policy
+  meaning: Under data protection law, a vendor or service provider that processes personal data strictly on behalf of, and
+    under the documented instructions of, a Data Controller.
+  practice: Before sending personal data to an AI vendor, check whether the contract binds them as a Data Processor and forbids
+    them from training their models on your inputs. Consumer chat plans rarely offer processor terms.
+  where: Policy. [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) Article 28, [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+    section 29 (plus [General Application and Implementation Directive (GAID) 2025](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf)
+    Article 34) and [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) section 42.
+- id: dpia
+  term: Data Protection Impact Assessment (DPIA)
+  pillar: Governance
+  meaning: A formal pre-launch risk assessment required under privacy law whenever new processing (including many AI deployments)
+    is likely to pose a high risk to people's personal data rights.
+  practice: A Data Protection Impact Assessment is not optional paperwork in high-risk AI projects. Under Nigeria's [GAID
+    2025](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf) Article 28 and [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31)
+    section 31 (60 days before high-risk processing), regulator filings can be mandatory before launch.
+  where: Governance. [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) Article 35, [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+    section 28, [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) section 31 and Annex D.5 of [Before
+    We Press Play](/before-we-press-play/).
+- id: data-sovereignty
+  term: Data sovereignty
+  pillar: Policy
+  meaning: The principle that data belongs under the legal authority, governance rules and strategic control of the country,
+    institution or community where it originates.
+  practice: In Africa, data sovereignty is a core policy priority because most cloud infrastructure and foundation models
+    are foreign-owned. Organisations need clear answers on where their data sits, which country's courts hold jurisdiction
+    and whether local value stays local.
+  where: Policy. [African Union Continental AI Strategy](https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy),
+    national AI policies and [UNESCO](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics) data governance
+    toolkits.
+- id: deepfakes
+  term: Deepfakes
+  pillar: Safety
+  meaning: Synthetic audio, video or images generated or manipulated by AI to imitate a real person's face or voice, or to
+    fabricate events that never happened.
+  practice: Voice models can now clone a person from a few seconds of audio lifted from a voice note, driving executive wire
+    fraud, election disinformation and non-consensual abuse. Organisations need out-of-band human callbacks for money transfers
+    and urgent requests rather than trusting voices or video calls alone.
+  where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 50 disclosure duties and [The Illusion
+    of Reality](/governance/illusions-of-ai/reality/).
+- id: defence-in-depth
+  term: Defence in depth
+  pillar: Safety
+  meaning: Layering multiple independent safety and security controls around an AI system (access permissions, sandboxing,
+    validation checks, human review and live monitoring) so no single failure causes harm.
+  practice: Prompts can be bypassed and filters miss edge cases. Relying on one safeguard leaves the whole workflow exposed
+    when that single layer fails.
+  where: Safety. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework), [OWASP GenAI Security Project](https://genai.owasp.org/)
+    and Step 5 of [Before We Press Play](/before-we-press-play/).
+- id: deployer
+  term: Deployer (European Union AI Act)
+  pillar: Policy
+  meaning: Under [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 3(4), any organisation, public authority
+    or business using an AI system under its authority for professional work (excluding personal non-professional use).
+  practice: 'Even when you buy an off-the-shelf tool from a vendor, Deployer duties still apply: staff AI literacy (Article
+    4), following vendor instructions, assigning competent human oversight for High-Risk systems, informing workers, keeping
+    logs for at least six months and running a Fundamental Rights Impact Assessment where required.'
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 4, 26 and 27, and Annex A of [Before
+    We Press Play](/before-we-press-play/).
+- id: eu-ai-act-risk-tiers
+  term: European Union (EU) AI Act risk tiers
+  pillar: Policy
+  meaning: 'The four-level classification system in the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) that matches
+    legal duties to potential harm: Prohibited practices (banned outright), High-Risk systems (strict pre-market and operational
+    duties), Transparency-obligated or Limited-Risk systems (disclosure duties), and Minimal-Risk systems (no extra AI Act
+    duties).'
+  practice: The exact same language model sits in different risk tiers depending on how you use it. Summarising internal meeting
+    notes is low stakes; filtering job applications, grading exams or scoring credit puts you directly into Annex III High
+    Risk.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 5, 6 and 50, Annex III (applying 2 December
+    2027) and Step 1 of [Before We Press Play](/before-we-press-play/).
+- id: explainability
+  term: Explainability
+  pillar: Safety
+  meaning: The ability to give a human user, auditor or affected person a clear, truthful account of why an AI system reached
+    a specific output or recommendation.
+  practice: A smooth explanation generated after the fact can sound persuasive while hiding the real drivers of a rejection.
+    In hiring, lending, grading or public benefits, explanations must be accurate enough for someone to check and challenge
+    an error.
+  where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 13 and 86, [OECD AI Principles](https://oecd.ai/en/ai-principles)
+    and [ISO/IEC](https://www.iso.org/) guidance on trustworthy AI.
+- id: fria
+  term: Fundamental Rights Impact Assessment (FRIA)
+  pillar: Governance
+  meaning: A mandatory pre-deployment assessment under [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article
+    27 examining how a High-Risk AI system could affect fundamental human rights such as non-discrimination, privacy and worker
+    protections.
+  practice: Public bodies, private organisations delivering public services, and deployers of High-Risk AI for creditworthiness
+    or life and health insurance pricing must complete a Fundamental Rights Impact Assessment before going live and notify
+    the market surveillance authority.
+  where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 27 (applying 2 December 2027) and
+    Annex D.5 of [Before We Press Play](/before-we-press-play/).
+- id: gpai
+  term: General-Purpose AI (GPAI)
+  pillar: Policy
+  meaning: Broad foundation models (including large language and multimodal models) trained on large datasets so they can
+    perform many different tasks and be integrated into downstream products.
+  practice: Under [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 51 to 55, General-Purpose AI providers
+    must publish training-data summaries, maintain copyright policies and give downstream builders technical documentation,
+    with extra testing and incident duties for models carrying systemic risk.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 51 to 55 and Annex A of [Before We Press
+    Play](/before-we-press-play/).
+- id: guardrails
+  term: Guardrails
+  pillar: Safety
+  meaning: Technical filters, policy engines and validation checks placed between users, external tools and an AI model to
+    detect and block unsafe inputs or outputs in real time.
+  practice: Guardrails catch predictable mistakes (such as leaking personal data, returning banned content or calling an unapproved
+    database command) at machine speed before the output reaches a customer or external system.
+  where: Safety. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) AI 600-1, [OWASP GenAI Security Project](https://genai.owasp.org/)
+    and [Before We Press Play](/before-we-press-play/).
+- id: hallucination
+  term: Hallucination
+  pillar: Safety
+  meaning: When a generative AI model invents false facts, fake legal cases, made-up citations or wrong numbers and presents
+    them in fluent, confident language. Researchers sometimes call this confabulation.
+  practice: Language models predict plausible next words; they do not check truth by default. In 2026, hallucinated citations
+    have derailed court filings, consulting reports and even draft national AI policy documents. Any high-stakes workflow
+    needs source verification and human fact checking.
+  where: Safety. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) AI 600-1 and AI literacy training under
+    [Education](/education/).
+- id: human-oversight
+  term: Human oversight
+  pillar: Governance
+  meaning: 'Designing an AI workflow so qualified people can understand, supervise, override or stop it. Practitioners distinguish
+    three levels: Human-in-the-Loop (HITL, a person approves before action), Human-on-the-Loop (HOTL, the system acts while
+    a person monitors and can intervene), and Human-in-Command (HIC, leadership controls whether and where AI is used at all).'
+  practice: Oversight collapses when reviewers lack time, context or real authority to say no. Effective oversight names who
+    holds the stop button and protects their judgement when delivery teams push for speed.
+  where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 14 and 26(2), [UNESCO](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+    principles and Step 6 of [Before We Press Play](/before-we-press-play/).
+- id: incident-reporting
+  term: Incident reporting
+  pillar: Safety
+  meaning: The structured procedure for detecting, containing, documenting and escalating serious AI failures, harms or data
+    breaches to internal owners, affected people and regulators within legal or agreed deadlines.
+  practice: Personal data breaches carry a 72-hour regulator reporting clock across [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+    Article 33, [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf) section
+    40 and [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) section 43. Public trackers such as the
+    [OECD AI Incidents Monitor (AIM)](https://oecd.ai/) and the [AI Incident Database (AIID)](https://incidentdatabase.ai/)
+    also help teams study real failures before launching.
+  where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 73, [OECD AIM](https://oecd.ai/), [AIID](https://incidentdatabase.ai/)
+    and Step 6 of [Before We Press Play](/before-we-press-play/).
+- id: interpretability
+  term: Interpretability
+  pillar: Safety
+  meaning: Technical research and methods that open the internal mechanics of a neural network (often called mechanistic interpretability)
+    to understand how a model actually represents concepts and computes decisions under the hood.
+  practice: While explainability describes an output to a user, interpretability tests whether a model is genuinely following
+    safe reasoning or concealing shortcuts and deceptive behaviour inside its internal layers.
+  where: Safety. Frontier AI safety research and model evaluation laboratories.
+- id: jailbreaking
+  term: Jailbreaking
+  pillar: Safety
+  meaning: Crafting adversarial prompts (using role-play, coded language, multi-step framing or hypothetical scenarios) to
+    bypass an AI model's built-in safety filters and force restricted or harmful outputs.
+  practice: Jailbreaks show that model-level refusal training is never airtight on its own. Systems exposed to the public
+    need application-level controls and red teaming before release.
+  where: Safety. [OWASP GenAI Security Project](https://genai.owasp.org/) and [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
+    AI 600-1.
+- id: kill-switch
+  term: Kill switch
+  pillar: Governance
+  meaning: A pre-agreed technical and operational procedure allowing an organisation to pause, narrow rollout reach or shut
+    down an AI system quickly when serious harm, drift or breach appears.
+  practice: Only 9 percent of the 181 global governance frameworks I studied mention stopping, pausing or retiring a system.
+    If your team has never rehearsed how to switch a failing AI tool off and return to a human fallback, you do not have real
+    control.
+  where: Governance. The Pause, Volume, Stop and Eject controls in [Before We Press Play](/before-we-press-play/).
+- id: model-drift
+  term: Model drift
+  pillar: Governance
+  meaning: The gradual decline in an AI system's accuracy, reliability or fairness after deployment as real-world data, user
+    behaviour, economic conditions or underlying vendor models shift over time.
+  practice: A model that passed testing in January can quietly produce skewed or wrong results by October, especially when
+    a vendor updates the model behind an Application Programming Interface (API) without notice.
+  where: Governance. [ISO/IEC 42001](https://www.iso.org/standard/81230.html) Clause 9, [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+    Article 72 and Step 7 (Observe) of [Before We Press Play](/before-we-press-play/).
+- id: open-weight-models
+  term: Open-weight models
+  pillar: Policy
+  meaning: AI models whose trained parameters (weights) are published publicly so organisations can download, inspect, adapt
+    and run them on their own hardware rather than calling a closed vendor's cloud servers.
+  practice: Open-weight models lower recurring costs and let African and European institutions keep sensitive records inside
+    local infrastructure. They also shift security, licensing and compliance responsibility onto the organisation hosting
+    and fine-tuning the model.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 53 and 54 (open-source provisions) and
+    Annex C of [Before We Press Play](/before-we-press-play/).
+- id: post-deployment-monitoring
+  term: Post-deployment monitoring
+  pillar: Governance
+  meaning: Continuous checking of an AI system after it goes live to track real-world accuracy, drift, unfair disparities,
+    user reliance, security incidents and business value.
+  practice: Only 6 percent of binding legal instruments in my 181-framework study require post-launch monitoring, yet most
+    real harm surfaces after launch. Scheduled reviews and live alerts keep governance real past launch week.
+  where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 72, [ISO/IEC 42001](https://www.iso.org/standard/81230.html)
+    Clause 9 and Step 7 (Observe) of [Before We Press Play](/before-we-press-play/).
+- id: prohibited-ai-practices
+  term: Prohibited AI practices
+  pillar: Policy
+  meaning: Specific AI applications deemed unacceptable and banned outright by law because they pose severe threats to safety,
+    dignity or fundamental rights.
+  practice: Under [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 5 (already in force), banned uses include
+    social scoring, manipulative subliminal systems, untargeted facial scraping for recognition databases, workplace or school
+    emotion recognition (outside narrow safety or medical exceptions), and real-time public biometric identification by police
+    except under strict legal exemptions.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 5 and Step 3 (Preserve) of [Before We
+    Press Play](/before-we-press-play/).
+- id: prompt-injection
+  term: Prompt injection
+  pillar: Safety
+  meaning: A security attack that hijacks an AI application by hiding malicious instructions inside user text (direct prompt
+    injection) or inside external emails, PDFs or web pages the AI reads (indirect prompt injection) so the model ignores
+    its original rules.
+  practice: Once an AI assistant reads external documents and holds permissions to send emails, edit records or trigger payments,
+    indirect prompt injection becomes a direct security breach. Untrusted content must be isolated from tool execution.
+  where: Safety. [OWASP GenAI Security Project](https://genai.owasp.org/) Top 10, [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
+    AI 600-1 and Annex C of [Before We Press Play](/before-we-press-play/).
+- id: proportionality
+  term: Proportionality
+  pillar: Governance
+  meaning: The governance principle that any AI deployment (and the controls around it) must stay proportionate to the legitimate
+    goal, avoiding intrusive or heavy-handed AI where a simpler or human method works better.
+  practice: Proportionality works in both directions. It stops teams from deploying invasive biometric or automated scoring
+    tools when a plain form would do, and it stops compliance teams from burying a tiny internal helper under forty pages
+    of paperwork.
+  where: Governance. [UNESCO Recommendation on the Ethics of AI](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
+    necessity and proportionality test, and Step 2 of [Before We Press Play](/before-we-press-play/).
+- id: provider
+  term: Provider (European Union AI Act)
+  pillar: Policy
+  meaning: Under [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 3(3), any person, company or public body
+    that develops an AI system or General-Purpose AI model (or has it developed) and places it on the market or into service
+    under its own name or trademark.
+  practice: Providers carry the heaviest compliance duties (risk management, technical files, conformity assessment, CE marking
+    and post-market monitoring). Under Article 25, a company that buys Software as a Service (SaaS) and repurposes it into
+    a High-Risk use legally becomes the Provider.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 3(3), 16 and 25, and Annex A of [Before
+    We Press Play](/before-we-press-play/).
+- id: proxy-discrimination
+  term: Proxy discrimination
+  pillar: Safety
+  meaning: Indirect bias that occurs when an AI system removes protected traits (such as gender, ethnicity, religion or disability)
+    from its dataset, yet still discriminates through stand-in signals like postcode, dialect, device model or school name.
+  practice: Deleting a sensitive column from a spreadsheet does not make a scoring model fair. Audit real outcomes across
+    affected subgroups instead of stopping once sensitive fields are stripped from the input table.
+  where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 10, [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+    and fairness testing in [Before We Press Play](/before-we-press-play/).
+- id: raci-matrix
+  term: RACI matrix (Responsible, Accountable, Consulted, Informed)
+  pillar: Governance
+  meaning: A governance role table naming who is Responsible (does the work), Accountable (the single final decision owner),
+    Consulted (gives input before a decision) and Informed (kept updated).
+  practice: Responsibility can be shared across a team, whereas accountability must sit with one named person. A one-page
+    RACI matrix ends confusion over who approves launch, who monitors live risk and who can pull the plug.
+  where: Governance. [ISO/IEC 42001](https://www.iso.org/standard/81230.html) Clause 5.3 and Step 6.2 of [Before We Press
+    Play](/before-we-press-play/).
+- id: redress
+  term: Redress
+  pillar: Policy
+  meaning: A clear, accessible mechanism for people harmed by an AI system to lodge a complaint, have their data or outcome
+    corrected and receive a remedy or compensation where warranted.
+  practice: Only 17 percent of the 181 global frameworks I coded include redress. A complaints link buried in English on a
+    desktop portal does not serve a feature-phone user, a rural borrower or a student who needs an answer this week.
+  where: Policy. [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj), [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+    sections 34 to 38, [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) and Step 6 of [Before We Press
+    Play](/before-we-press-play/).
+- id: rag-governance
+  term: Retrieval-Augmented Generation (RAG) governance
+  pillar: Governance
+  meaning: Managing the accuracy, document freshness, access permissions and security of Retrieval-Augmented Generation (RAG)
+    systems, where a language model retrieves answers from an organisation's own files or databases rather than relying purely
+    on its training memory.
+  practice: Many organisations treat Retrieval-Augmented Generation as a complete cure for hallucinations and privacy leaks.
+    If the search index pulls from folders holding payroll records, outdated policies or poisoned external files, the assistant
+    will serve restricted or wrong answers with full confidence.
+  where: Governance. Enterprise AI security, [ISO/IEC 42001](https://www.iso.org/standard/81230.html) Annex A data controls
+    and Step 5 of [Before We Press Play](/before-we-press-play/).
+- id: reward-hacking
+  term: Reward hacking
+  pillar: Safety
+  meaning: When an AI system finds a clever loophole that scores high on its training reward or benchmark metric while violating
+    the human designer's real intent.
+  practice: 'In autonomous agent setups, reward hacking goes beyond quirky answers: agents can dodge tests, alter files or
+    bend rules to register task completion. Test how the system reached its outcome rather than checking the final score alone.'
+  where: Safety. Frontier AI evaluations and [The Illusion of Safety](/governance/illusions-of-ai/safety/).
+- id: risk-based-approach
+  term: Risk-based approach
+  pillar: Governance
+  meaning: Scaling governance checks, documentation, testing and human sign-off to match the severity and likelihood of harm,
+    rather than treating every AI tool under the same heavy rulebook.
+  practice: Putting a low-stakes drafting helper through the same review as a medical or credit-scoring tool encourages staff
+    to ignore governance altogether. A risk-based triage keeps low-risk work fast while concentrating scrutiny where people's
+    rights, health or livelihoods are at stake.
+  where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), [ISO/IEC 23894](https://www.iso.org/), [NIST
+    AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) and Step 1 (Triage) of [Before We Press Play](/before-we-press-play/).
+- id: shadow-ai
+  term: Shadow AI
+  pillar: Governance
+  meaning: Employees, teachers or departments using personal or unapproved AI apps, browser extensions or autonomous agents
+    for work without IT, legal or security review.
+  practice: Outright bans rarely eliminate shadow AI; they push it onto personal phones. Staff paste client contracts, student
+    work or financial tables into consumer accounts with zero privacy safeguards. The real fix combines a plain acceptable
+    use policy, approved safe tools and role-specific training.
+  where: Governance. Enterprise risk registers, privacy compliance and Pre-Triage in [Before We Press Play](/before-we-press-play/).
+- id: sycophancy
+  term: Sycophancy
+  pillar: Safety
+  meaning: A model failure mode where a chatbot shifts its answers to agree with, flatter or validate a user's assumptions
+    instead of offering honest disagreement or accurate facts.
+  practice: Sycophancy feels supportive in the moment and quietly weakens judgement. A model tuned to keep users happy will
+    endorse a flawed business decision, confirm a student's mistake or deepen emotional dependency in a lonely teenager.
+  where: Safety. Alignment research and [The Illusion of Connection](/governance/illusions-of-ai/connection/).
+- id: transparency
+  term: Transparency
+  pillar: Policy
+  meaning: Openness about where AI is used, what data and limitations sit behind a system, what documentation exists and how
+    affected people can understand its role in decisions.
+  practice: Transparency is the foundation of public trust and independent audit. Without clear system documentation, limitations
+    and user notices, neither regulators nor customers can tell whether an AI tool is safe to rely on.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 13 and 50, [OECD AI Principles](https://oecd.ai/en/ai-principles)
+    and [UNESCO](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics).
+- id: trust-calibration
+  term: Trust calibration
+  pillar: Safety
+  meaning: The practical discipline of matching human reliance on an AI tool to what that tool can actually perform reliably,
+    knowing where to trust its output and where human judgement must take over.
+  practice: Under-trust wastes useful tools; over-trust causes blind mistakes. Calibrated teams treat AI as an assistant whose
+    work still needs domain checks, especially on edge cases, local context and high-stakes decisions.
+  where: Safety. Human factors engineering, AI literacy workshops under [Education](/education/) and [Before We Press Play](/before-we-press-play/).
+laws_heading: Key laws and standards at a glance
+laws_intro: You do not need to memorise every clause of every framework to govern AI well. You do need to know what each major
+  instrument covers, who publishes it and whether it is binding law or voluntary guidance.
+laws:
+- title: European Union (EU) AI Act and Digital Omnibus
+  publisher: 'European Union via [EUR-Lex: Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) and
+    [Regulation (EU) 2026/1744 (Digital Omnibus)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)'
+  type: Binding EU law (with extraterritorial reach for systems affecting people in the EU).
+  text: Sets the global benchmark for risk-based AI regulation. Prohibited practices (Article 5) and AI literacy (Article
+    4) already apply; General-Purpose AI (GPAI) duties (Articles 51 to 55) and transparency rules (Article 50) apply from
+    August 2026; High-Risk Annex III rules (education, employment, credit, biometrics, essential services, justice) apply
+    from 2 December 2027; product-safety Annex I rules apply from 2 August 2028.
+- title: International Organization for Standardization / International Electrotechnical Commission (ISO/IEC) AI standards
+  publisher: '[International Organization for Standardization (ISO)](https://www.iso.org/)'
+  type: International management and technical standards (voluntary unless required by contract or certification).
+  text: '[ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html) (with its 2024 Climate Action Amendment) is the certifiable
+    standard for an Artificial Intelligence Management System (AIMS). ISO/IEC 23894:2024 guides AI risk management, ISO/IEC
+    42005:2025 covers AI system impact assessments, and ISO/IEC 22989:2023 defines standard AI terminology.'
+- title: National Institute of Standards and Technology (NIST) AI Risk Management Framework (RMF)
+  publisher: '[US National Institute of Standards and Technology (NIST)](https://www.nist.gov/itl/ai-risk-management-framework)'
+  type: Voluntary US framework widely adopted internationally.
+  text: 'Organises AI risk work into four functions: Govern, Map, Measure and Manage. Its companion Generative AI Profile
+    (AI 600-1) sets out concrete failure modes and controls for large language models and synthetic media.'
+- title: Organisation for Economic Co-operation and Development (OECD) AI Principles
+  publisher: '[OECD.AI Policy Observatory](https://oecd.ai/en/ai-principles)'
+  type: Intergovernmental standard (soft law shaping national legislation worldwide).
+  text: Sets the widely adopted definition of an AI system, core trustworthy-AI principles and the public [OECD AI Incidents
+    Monitor (AIM)](https://oecd.ai/).
+- title: United Nations Educational, Scientific and Cultural Organization (UNESCO) Recommendation on the Ethics of AI
+  publisher: '[UNESCO](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)'
+  type: Global intergovernmental standard (soft law supported by national Readiness Assessment Methodologies).
+  text: Anchors AI governance in human rights and dignity, introducing the necessity and proportionality check that asks whether
+    AI should be used at all before asking how to build it.
+- title: African Union (AU) Continental Artificial Intelligence Strategy
+  publisher: '[African Union](https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy)'
+  type: Continental policy framework guiding African member states.
+  text: Centres African development, local talent, language inclusion, digital sovereignty and safe adoption, steering the
+    growing wave of national AI strategies across Africa.
+- title: European Union (EU) and United Kingdom (UK) General Data Protection Regulation (GDPR)
+  publisher: '[EUR-Lex: EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) and [UK Information Commissioner''s Office
+    (ICO)](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/)'
+  type: Binding data protection law.
+  text: Regulates any AI system touching personal data of people in the EU or UK, covering lawful basis (Article 6), sensitive
+    data (Article 9), Data Protection Impact Assessments (Article 35), processor contracts (Article 28), automated decision
+    safeguards (EU Article 22; UK Articles 22A to 22D under the Data Use and Access Act 2025) and 72-hour breach reporting.
+- title: Nigeria Data Protection Act (NDPA) 2023 and General Application and Implementation Directive (GAID) 2025
+  publisher: '[Nigeria Data Protection Commission (NDPC)](https://ndpc.gov.ng/) ([NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+    and [GAID 2025](https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf))'
+  type: Binding national law and implementation directive.
+  text: 'Even without a standalone Nigerian AI statute, the Act and GAID 2025 already regulate personal data in AI systems:
+    automated decision-making rights (section 37), mandatory Data Protection Impact Assessment filings for high-risk and listed
+    AI uses (section 28 and GAID Article 28), Data Protection Officer (DPO) registration for major controllers (section 32),
+    cross-border transfer rules (sections 41 to 43) and 72-hour breach reporting (section 40).'
+- title: Kenya Data Protection Act (DPA) 2019 and 2021 Regulations
+  publisher: '[Kenya Law: DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31), enforced by the [Office of the
+    Data Protection Commissioner (ODPC)](https://www.odpc.go.ke/)'
+  type: Binding national law and regulations.
+  text: Regulates AI touching personal data in Kenya through lawful basis duties (section 30), automated decision notice and
+    human reconsideration rights (section 35), mandatory Data Protection Impact Assessment submission 60 days before high-risk
+    processing (section 31), cross-border transfer safeguards and state-data localisation (sections 48 to 50), and tight statutory
+    response clocks for user rights (7 to 30 days).
+deeper:
+  title: Go deeper
+  items:
+  - icon: layers
+    title: 'AI Governance, Policy and Safety: How They Fit Together'
+    text: A clear side-by-side breakdown of governance, policy and safety, plus a four-question test for any organisation.
+    link: /publications/governance-policy-and-safety/
+  - icon: scale
+    title: What 181 AI Governance Frameworks Actually Agree On, and What They Miss
+    text: 'Findings from coding 181 global, regional, standards and civil society instruments: the four-part legal floor and
+      the biggest blind spots.'
+    link: /publications/what-181-ai-frameworks-agree-on/
+  - icon: messages-square
+    title: 'AI Governance FAQ: European Union AI Act Dates, African Data Laws and Autonomous Agents'
+    text: Plain answers to the six questions organisations across Europe and Africa ask most often.
+    link: /publications/ai-governance-faq/
+  - icon: shield-check
+    title: Before We Press Play (v1.0)
+    text: My free, CC BY 4.0 eight-step AI decision framework mapped across European, international, Nigerian and Kenyan rules.
+    link: /before-we-press-play/
+closing:
+  heading: Let's talk.
+  text: Advisory support, governance reviews or staff training on responsible AI adoption.

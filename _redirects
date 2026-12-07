@@ -1,3 +1,6 @@
 # Old addresses that moved. Cloudflare Pages reads this file.
 /human-ai /education/ 301
 /human-ai/ /education/ 301
+/blog /publications/ 301
+/blog/ /publications/ 301
+/blog/* /publications/:splat 301

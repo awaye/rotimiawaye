@@ -235,10 +235,35 @@ def pages():
             lst("Sections", "sections", [s("Heading", "title"), {"label": "Text", "name": "text", "widget": "markdown"}], summary="{{fields.title}}"),
             closing(),
         ]))
+    f.append(file("AI Governance, Policy and Safety Guide", "content/pages/governance-guide.yml", "governance_guide", seo() + [
+        s("Last updated (display)", "updated"),
+        s("Last updated (ISO date, YYYY-MM-DD)", "updated_iso"),
+        t("Practical guide notice", "notice"),
+        page_head_text(),
+        s("Terms heading", "terms_heading"),
+        lst("Terms and concepts", "terms", [
+            s("Anchor ID (lowercase with hyphens)", "id"),
+            s("Term", "term"),
+            {"label": "Pillar", "name": "pillar", "widget": "select", "options": ["Governance", "Policy", "Safety"]},
+            t("Plain meaning", "meaning"),
+            t("Why it matters in practice", "practice"),
+            t("Where it shows up", "where"),
+        ], summary="{{fields.term}} ({{fields.pillar}})", label_singular="Term"),
+        s("Laws heading", "laws_heading"),
+        t("Laws intro", "laws_intro"),
+        lst("Laws and standards", "laws", [
+            s("Name", "title"),
+            s("Published by", "publisher"),
+            s("Type", "type"),
+            t("What it does", "text"),
+        ], summary="{{fields.title}}", label_singular="Law or standard"),
+        obj("Go deeper", "deeper", [s("Heading", "title"), lst("Links", "items", ROW(), summary="{{fields.title}}")]),
+        closing(),
+    ]))
     f.append(file("Thank-you page", "content/pages/thanks.yml", "thanks", seo() + [
         page_head(), s("Link label", "back_label")]))
-    f.append(file("Writing page (blog list)", "content/pages/blog.yml", "blog_page", seo() + [
-        page_head(), s("Text when there are no posts yet", "empty_text"), closing()]))
+    f.append(file("Publications page (list)", "content/pages/publications.yml", "publications_page", seo() + [
+        page_head(), s("Text when there are no publications yet", "empty_text"), closing()]))
     f.append(file("Before We Press Play (v1.0)", "content/pages/before-we-press-play.yml", "before_we_press_play", seo() + [
         page_head(),
         obj("Version and DOI strip", "meta", [
@@ -319,7 +344,7 @@ def config():
         "public_folder": "/assets/uploads",
         "collections": [
             {
-                "name": "blog", "label": "Blog posts", "label_singular": "Blog post", "folder": "content/blog",
+                "name": "publications", "label": "Publications", "label_singular": "Publication", "folder": "content/publications",
                 "create": True, "extension": "md", "format": "frontmatter",
                 "slug": "{{year}}-{{month}}-{{day}}-{{slug}}", "summary": "{{title}} ({{date}})",
                 "sortable_fields": ["date", "title"], "editor": {"preview": False},

@@ -72,6 +72,7 @@ PAGES = {
     "illusion-of-connection": ("illusion-essay.html", "governance/illusions-of-ai/connection"),
     "illusion-of-reality": ("illusion-essay.html", "governance/illusions-of-ai/reality"),
     "illusion-of-safety": ("illusion-essay.html", "governance/illusions-of-ai/safety"),
+    "governance-guide": ("governance-guide.html", "governance/guide"),
 }
 
 
@@ -173,9 +174,122 @@ def _external(html_text):
     return re.sub(r"<a [^>]*>", fix, html_text)
 
 
+def _enhance_tables(html_text):
+    """Attach header labels to table cells so markdown tables stack cleanly on mobile."""
+    def fix_table(m):
+        tbl = m.group(0)
+        headers = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", tbl, re.S)]
+        if not headers:
+            return '<div class="table-wrap">%s</div>' % tbl
+
+        def fix_row(rm):
+            row = rm.group(0)
+            idx = [0]
+
+            def fix_td(cm):
+                col = idx[0]
+                idx[0] += 1
+                label = htmllib.escape(headers[col]) if col < len(headers) else ""
+                attrs = cm.group(1)
+                if label and "data-label=" not in attrs:
+                    attrs = '%s data-label="%s"' % (attrs, label)
+                return "<td%s>%s</td>" % (attrs, cm.group(2))
+
+            return re.sub(r"<td([^>]*)>(.*?)</td>", fix_td, row, flags=re.S)
+
+        tbl = re.sub(r"<tbody>(.*?)</tbody>", lambda bm: "<tbody>%s</tbody>" % re.sub(r"<tr[^>]*>.*?</tr>", fix_row, bm.group(1), flags=re.S), tbl, flags=re.S)
+        return '<div class="table-wrap">%s</div>' % tbl
+
+    return re.sub(r"<table>.*?</table>", fix_table, html_text, flags=re.S)
+
+
 def md_block(text):
     _md.reset()
-    return Markup(_external(_md.convert(text or "")))
+    return Markup(_enhance_tables(_external(_md.convert(text or ""))))
+
+
+def plain_text(md_str):
+    """Strip markdown link syntax to plain text for JSON-LD structured data."""
+    return re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", md_str or "").strip()
+
+
+def guide_json_ld(page, site):
+    page_url = site["url"] + "/governance/guide/"
+    author = {
+        "@type": "Person",
+        "name": site["name"],
+        "url": site["url"] + "/about/",
+        "jobTitle": "AI Governance, Safety and Education Specialist",
+        "sameAs": [u for u in [site.get("linkedin"), "https://doi.org/10.5281/zenodo.24854453"] if u],
+    }
+    graph = [
+        {
+            "@type": "Article",
+            "headline": page["title"],
+            "description": page.get("description", ""),
+            "url": page_url,
+            "datePublished": page.get("updated_iso", "2026-12-07"),
+            "dateModified": page.get("updated_iso", "2026-12-07"),
+            "author": author,
+            "publisher": {"@type": "Person", "name": site["name"], "url": site["url"] + "/"},
+        },
+        {
+            "@type": "DefinedTermSet",
+            "name": page["title"],
+            "description": page.get("description", ""),
+            "url": page_url,
+            "hasDefinedTerm": [
+                {
+                    "@type": "DefinedTerm",
+                    "name": t["term"],
+                    "description": plain_text(t["meaning"]),
+                    "url": "%s#%s" % (page_url, t["id"]),
+                    "inDefinedTermSet": page_url,
+                }
+                for t in page.get("terms", [])
+            ],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Governance", "item": site["url"] + "/governance/"},
+                {"@type": "ListItem", "position": 3, "name": page["title"], "item": page_url},
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+def post_json_ld(post, site):
+    post_url = site["url"] + post["url"]
+    date_iso = post["date"].isoformat()
+    graph = [
+        {
+            "@type": "Article",
+            "headline": post["title"],
+            "description": post.get("summary", ""),
+            "url": post_url,
+            "datePublished": date_iso,
+            "dateModified": date_iso,
+            "author": {
+                "@type": "Person",
+                "name": site["name"],
+                "url": site["url"] + "/about/",
+                "jobTitle": "AI Governance, Safety and Education Specialist",
+            },
+            "publisher": {"@type": "Person", "name": site["name"], "url": site["url"] + "/"},
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Publications", "item": site["url"] + "/publications/"},
+                {"@type": "ListItem", "position": 3, "name": post["title"], "item": post_url},
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 
 def md_inline(text):
@@ -271,11 +385,14 @@ def ed_img(ctx, path, alt=None):
     return Markup(out)
 
 
-# ---------- blog ----------
+# ---------- publications ----------
 
 def load_posts():
     posts = []
-    for path in sorted((CONTENT / "blog").glob("*.md")):
+    pub_dir = CONTENT / "publications"
+    if not pub_dir.exists():
+        return posts
+    for path in sorted(pub_dir.glob("*.md")):
         text = path.read_text(encoding="utf-8")
         m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
         if not m:
@@ -299,7 +416,7 @@ def load_posts():
             "cover": meta.get("cover") or "",
             "cover_alt": meta.get("cover_alt") or "",
             "body": md_block(m.group(2)),
-            "url": "/blog/%s/" % slug,
+            "url": "/publications/%s/" % slug,
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
     return posts
@@ -412,21 +529,23 @@ def main():
         page_share = page_og(key, page, out_path)
         if key == "home":
             home_share = page_share
+        page_json_ld = guide_json_ld(page, site) if key == "governance-guide" else None
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,
                description=page.get("description", ""), url=site["url"] + ("/%s/" % out_path if out_path else "/"),
                share_image=page_share,
                body_class="home" if key == "home" else "", cat_posts=cat_posts,
                noindex=(key == "before-we-press-play-download"),
+               json_ld=page_json_ld,
                edit_file=("content/pages/%s.yml" % key) if key in EDITABLE_PAGES else None)
         built.append(out_path or "/")
 
-    # Blog
-    blog = load_yaml(CONTENT / "pages" / "blog.yml")
-    find_nulls(blog, "content/pages/blog.yml")
-    env.globals["blog_closing"] = blog["closing"]
-    blog_share = page_og("blog", blog, "blog")
-    render("blog-index.html", "blog/index.html", current="blog", page=blog, page_title="%s | %s" % (blog["title"], site["name"]),
-           description=blog.get("description", ""), url=site["url"] + "/blog/", share_image=blog_share, body_class="", cat_posts=posts)
+    # Publications
+    publications = load_yaml(CONTENT / "pages" / "publications.yml")
+    find_nulls(publications, "content/pages/publications.yml")
+    env.globals["blog_closing"] = publications["closing"]
+    publications_share = page_og("publications", publications, "publications")
+    render("blog-index.html", "publications/index.html", current="publications", page=publications, page_title="%s | %s" % (publications["title"], site["name"]),
+           description=publications.get("description", ""), url=site["url"] + "/publications/", share_image=publications_share, body_class="", cat_posts=posts)
     for p in posts:
         cover = image(p["cover"], (800, 1400)) if p["cover"] else None
         if p["cover"]:
@@ -434,17 +553,18 @@ def main():
         else:
             post_share = site["url"] + og_gen.generate_page_card(
                 OG_DIR, "post-" + p["slug"],
-                kicker=p["category_label"] or "Writing",
+                kicker=p["category_label"] or "Publications",
                 title=p["title"],
-                lead=p["summary"] or blog.get("description", ""),
+                lead=p["summary"] or publications.get("description", ""),
                 footer_left=p["url"],
                 footer_right="rotimiawaye.com",
             )
-        render("blog-post.html", "blog/%s/index.html" % p["slug"], current="blog", post=p, cover=cover,
+        render("blog-post.html", "publications/%s/index.html" % p["slug"], current="publications", post=p, cover=cover,
                page_title="%s | %s" % (p["title"], site["name"]),
-               description=p["summary"] or blog.get("description", ""), url=site["url"] + p["url"],
-               share_image=post_share, body_class="post")
-    built.append("blog (%d posts)" % len(posts))
+               description=p["summary"] or publications.get("description", ""), url=site["url"] + p["url"],
+               share_image=post_share, body_class="post",
+               json_ld=post_json_ld(p, site))
+    built.append("publications (%d posts)" % len(posts))
 
     # 404, feed, sitemap, robots
     render("404.html", "404.html", current="", page_title="Page not found | " + site["name"], description="",
@@ -456,11 +576,11 @@ def main():
             "<item><title>%s</title><link>%s%s</link><guid>%s%s</guid><pubDate>%s</pubDate><description>%s</description></item>"
             % (xml_escape(p["title"]), site["url"], p["url"], site["url"], p["url"],
                dt.datetime.combine(p["date"], dt.time(9)).strftime("%a, %d %b %Y %H:%M:%S +0000"), xml_escape(p["summary"])))
-    (DIST / "blog" / "feed.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/blog/</link>'
-        "<description>%s</description>%s</channel></rss>" % (xml_escape(site["name"]), site["url"], xml_escape(blog.get("description", "")), "".join(feed_items)),
+    (DIST / "publications" / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/publications/</link>'
+        "<description>%s</description>%s</channel></rss>" % (xml_escape(site["name"]), site["url"], xml_escape(publications.get("description", "")), "".join(feed_items)),
         encoding="utf-8")
-    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/blog/", "/governance/illusions-of-ai/"] + ["/governance/illusions-of-ai/%s/" % s for s in ("learning", "connection", "reality", "safety")] + [p["url"] for p in posts]
+    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/governance/guide/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/publications/", "/governance/illusions-of-ai/"] + ["/governance/illusions-of-ai/%s/" % s for s in ("learning", "connection", "reality", "safety")] + [p["url"] for p in posts]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
         % "".join("<url><loc>%s%s</loc></url>" % (site["url"], u) for u in urls), encoding="utf-8")

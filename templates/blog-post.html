@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
+{% block head_extra %}
+{% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+{% endblock %}
 {% block content %}
     <section class="page-head post-head">
       <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/publications/">Publications</a></li><li><span aria-current="page">{{ post.title }}</span></li></ol></nav>
         <p class="page-num">{% if post.category_label %}{{ post.category_label }} &middot; {% endif %}{{ post.date | datefmt }}</p>
         <h1>{{ post.title }}</h1>
         {% if post.summary %}<p class="lead">{{ post.summary }}</p>{% endif %}
@@ -20,7 +24,7 @@
         <div class="article-body">
           {{ post.body }}
         </div>
-        <p class="article-back"><a class="arrow-link" href="/blog/">All writing</a></p>
+        <p class="article-back"><a class="arrow-link" href="/publications/">All publications</a></p>
       </div>
     </article>
 
