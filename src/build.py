@@ -27,6 +27,8 @@ import yaml
 from markupsafe import Markup
 from PIL import Image
 
+import og as og_gen
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEMPLATES = ROOT / "templates"
@@ -100,6 +102,7 @@ def find_nulls(obj, where, trail=""):
 # ---------- images ----------
 
 IMG_DIR = DIST / "assets" / "_img"
+OG_DIR = DIST / "assets" / "_og"
 _image_cache = {}
 
 
@@ -324,7 +327,7 @@ def main():
     posts = load_posts()
 
     # Static files
-    shutil.copytree(ROOT / "assets", DIST / "assets", ignore=shutil.ignore_patterns("_img"))
+    shutil.copytree(ROOT / "assets", DIST / "assets", ignore=shutil.ignore_patterns("_img", "_og"))
     shutil.copy(ROOT / "styles.css", DIST / "styles.css")
     shutil.copy(ROOT / "script.js", DIST / "script.js")
     if (ROOT / "admin").exists():
@@ -363,13 +366,52 @@ def main():
     # The Illusions of AI series list, shown on each essay page.
     env.globals["series"] = load_yaml(CONTENT / "pages" / "illusions-of-ai.yml")["series"]
 
+    # Generate a branded hero card for any page without a custom share_image.
+    def page_og(key, page, out_path):
+        if page.get("share_image"):
+            return site["url"] + page["share_image"]
+        if key == "home" and page.get("hero"):
+            hero = page["hero"]
+            cutout = local_path(hero["image"]) if hero.get("image") else ROOT / "assets/photos/cutout-1100.webp"
+            return site["url"] + og_gen.generate_home_card(OG_DIR, hero, cutout, footer_right="rotimiawaye.com")
+        head = page.get("head") or {}
+        kicker = head.get("num") or ""
+        title = head.get("title") or page.get("title") or site["name"]
+        lead = head.get("lead") or page.get("description") or ""
+        page_title_raw = (page.get("title") or "").strip()
+        if page_title_raw and page_title_raw.lower() != title.strip().lower():
+            footer_left = page_title_raw
+        elif "/" in (out_path or ""):
+            minor = {"of", "and", "in", "for", "the", "to", "a"}
+            def fmt_seg(seg):
+                words = seg.split("-")
+                out = []
+                for idx, w in enumerate(words):
+                    if w.lower() == "ai":
+                        out.append("AI")
+                    elif idx > 0 and w.lower() in minor:
+                        out.append(w.lower())
+                    else:
+                        out.append(w.capitalize())
+                return " ".join(out)
+            footer_left = " · ".join(fmt_seg(p) for p in out_path.split("/")[:-1])
+        else:
+            footer_left = "AI Governance, Safety and Education"
+        return site["url"] + og_gen.generate_page_card(
+            OG_DIR, key, kicker=kicker, title=title, lead=lead,
+            footer_left=footer_left, footer_right="rotimiawaye.com",
+        )
+
     built = []
+    home_share = None
     for key, (template, out_path) in PAGES.items():
         page = load_yaml(CONTENT / "pages" / ("%s.yml" % key))
         find_nulls(page, "content/pages/%s.yml" % key)
         cat_posts = [p for p in posts if p["category"] == page.get("category")] if page.get("category") else []
         full_title = page["title"] if key == "home" else "%s | %s" % (page["title"], site["name"])
-        page_share = (site["url"] + page["share_image"]) if page.get("share_image") else None
+        page_share = page_og(key, page, out_path)
+        if key == "home":
+            home_share = page_share
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,
                description=page.get("description", ""), url=site["url"] + ("/%s/" % out_path if out_path else "/"),
                share_image=page_share,
@@ -382,19 +424,31 @@ def main():
     blog = load_yaml(CONTENT / "pages" / "blog.yml")
     find_nulls(blog, "content/pages/blog.yml")
     env.globals["blog_closing"] = blog["closing"]
+    blog_share = page_og("blog", blog, "blog")
     render("blog-index.html", "blog/index.html", current="blog", page=blog, page_title="%s | %s" % (blog["title"], site["name"]),
-           description=blog.get("description", ""), url=site["url"] + "/blog/", body_class="", cat_posts=posts)
+           description=blog.get("description", ""), url=site["url"] + "/blog/", share_image=blog_share, body_class="", cat_posts=posts)
     for p in posts:
         cover = image(p["cover"], (800, 1400)) if p["cover"] else None
+        if p["cover"]:
+            post_share = site["url"] + og_gen.generate_cover_card(OG_DIR, "post-" + p["slug"], local_path(p["cover"]))
+        else:
+            post_share = site["url"] + og_gen.generate_page_card(
+                OG_DIR, "post-" + p["slug"],
+                kicker=p["category_label"] or "Writing",
+                title=p["title"],
+                lead=p["summary"] or blog.get("description", ""),
+                footer_left=p["url"],
+                footer_right="rotimiawaye.com",
+            )
         render("blog-post.html", "blog/%s/index.html" % p["slug"], current="blog", post=p, cover=cover,
                page_title="%s | %s" % (p["title"], site["name"]),
                description=p["summary"] or blog.get("description", ""), url=site["url"] + p["url"],
-               share_image=(site["url"] + cover["src"]) if cover else None, body_class="post")
+               share_image=post_share, body_class="post")
     built.append("blog (%d posts)" % len(posts))
 
     # 404, feed, sitemap, robots
     render("404.html", "404.html", current="", page_title="Page not found | " + site["name"], description="",
-           url=site["url"] + "/", body_class="")
+           url=site["url"] + "/", share_image=home_share, body_class="")
 
     feed_items = []
     for p in posts[:20]:
