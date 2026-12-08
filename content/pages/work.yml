@@ -8,7 +8,11 @@ project:
   tag: Selected work
   title: "Kini AI's Project 1 Million"
   statement: "Kini AI's programme to make one million people across Africa AI literate, starting with teachers."
-  text: "Its first pilot, with Lagos State Education District IV, trained teachers, students and school administrators on AI for teaching and learning."
+  text: "Its first pilot, with Lagos State Education District IV, trained 77 teachers and surveyed 300 SS2 students across six public secondary schools."
+  link_label: "Read the District IV report"
+  link: "/publications/lagos-district-iv-ai-literacy-pilot-report/"
+  download_label: "Download full PDF (10.8 MB)"
+  download_link: "/assets/downloads/project-1m-district-iv-report.pdf"
 advisory:
   icon: compass
   title: Advisory

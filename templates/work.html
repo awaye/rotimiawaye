@@ -10,6 +10,14 @@
           <h2>{{ page.project.title }}</h2>
           <p class="statement">{{ page.project.statement }}</p>
           <p>{{ page.project.text }}</p>
+          {% if page.project.get('link') %}
+          <div class="cta-row">
+            <a class="btn btn-spark" href="{{ page.project.link }}"{{ link_rel(page.project.link) }}>{{ page.project.link_label }}</a>
+            {% if page.project.get('download_link') %}
+            <a class="btn btn-outline" href="{{ page.project.download_link }}" download>{{ page.project.download_label }}</a>
+            {% endif %}
+          </div>
+          {% endif %}
         </div>
       </div>
     </section>

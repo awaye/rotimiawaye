@@ -20,7 +20,11 @@ project:
   tag: "Kini AI"
   title: "Kini AI's Project 1 Million"
   statement: "One million AI literate people across Africa, starting with teachers, because one teacher reaches hundreds of students."
-  text: "The first pilot, with Lagos State Education District IV, trained 77 teachers and 300 students across six schools."
+  text: "The first pilot, with Lagos State Education District IV, trained 77 teachers and surveyed 300 SS2 students across six public secondary schools, achieving a 100 percent completion rate."
+  link_label: "Read the District IV report"
+  link: "/publications/lagos-district-iv-ai-literacy-pilot-report/"
+  download_label: "Download full PDF (10.8 MB)"
+  download_link: "/assets/downloads/project-1m-district-iv-report.pdf"
 summit:
   title: "AI for Africa's Education Summit"
   text: "In 2026 I convened the AI for Africa's Education Summit in Lagos. Educators, school leaders, students, edtech teams and policymakers met to work out how to teach and learn responsibly with AI."

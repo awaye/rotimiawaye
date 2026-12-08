@@ -150,7 +150,11 @@ def pages():
         page_head_text(),
         obj("My approach", "thinking", [s("Heading", "title"), t("Quote", "quote"), t("Large statement", "text")]),
         obj("What I work on", "questions", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")]),
-        obj("Project 1 Million", "project", [s("Small label", "tag"), s("Title", "title"), t("Large statement", "statement"), t("Paragraph", "text")]),
+        obj("Project 1 Million", "project", [
+            s("Small label", "tag"), s("Title", "title"), t("Large statement", "statement"), t("Paragraph", "text"),
+            s("Primary button label", "link_label", required=False), link("Primary button link", "link"),
+            s("Download button label", "download_label", required=False), link("Download file link", "download_link"),
+        ]),
         obj("Summit", "summit", [s("Heading", "title"), t("Text", "text"), s("Link label", "link_label", required=False), link()]),
         obj("Training", "training", [s("Heading", "title"), t("Text", "text")]),
         obj("Writing on learning", "publications", [s("Heading", "title"), lst("Items", "items", ROW(), summary="{{fields.title}}")] + soon("")),
@@ -185,7 +189,11 @@ def pages():
     ]))
     f.append(file("Work", "content/pages/work.yml", "work", seo() + [
         page_head(),
-        obj("Selected work", "project", [s("Small label", "tag"), s("Title", "title"), t("Large statement", "statement"), t("Paragraph", "text")]),
+        obj("Selected work", "project", [
+            s("Small label", "tag"), s("Title", "title"), t("Large statement", "statement"), t("Paragraph", "text"),
+            s("Primary button label", "link_label", required=False), link("Primary button link", "link"),
+            s("Download button label", "download_label", required=False), link("Download file link", "download_link"),
+        ]),
         obj("Advisory", "advisory", [icon(), s("Heading", "title"), t("Text", "text"),
                                       lst("Clients", "clients", [logo(), s("Industry", "note")], summary="{{fields.logo}}: {{fields.note}}")]),
         obj("Before We Press Play", "framework", [icon(), s("Heading", "title"), t("Text", "text"), s("Link label", "link_label"), s("Link", "link")]),

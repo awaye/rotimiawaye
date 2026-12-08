@@ -385,6 +385,24 @@ collections:
         name: text
         widget: text
         required: true
+      - label: Primary button label
+        name: link_label
+        widget: string
+        required: false
+      - label: Primary button link
+        name: link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
+      - label: Download button label
+        name: download_label
+        widget: string
+        required: false
+      - label: Download file link
+        name: download_link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
     - label: Summit
       name: summit
       widget: object
@@ -901,6 +919,24 @@ collections:
         name: text
         widget: text
         required: true
+      - label: Primary button label
+        name: link_label
+        widget: string
+        required: false
+      - label: Primary button link
+        name: link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
+      - label: Download button label
+        name: download_label
+        widget: string
+        required: false
+      - label: Download file link
+        name: download_link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
     - label: Advisory
       name: advisory
       widget: object
