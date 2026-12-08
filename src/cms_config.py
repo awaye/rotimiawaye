@@ -256,6 +256,7 @@ def pages():
             t("Plain meaning", "meaning"),
             t("Why it matters in practice", "practice"),
             t("Where it shows up", "where"),
+            s("Publish date (optional, YYYY-MM-DD)", "publish_date", "Leave blank to publish now, or set a future date to auto-publish at 08:00 Stockholm time.", required=False),
         ], summary="{{fields.term}} ({{fields.pillar}})", label_singular="Term"),
         s("Laws heading", "laws_heading"),
         t("Laws intro", "laws_intro"),
@@ -359,7 +360,7 @@ def config():
                 "fields": [
                     s("Title", "title"),
                     {"label": "Date", "name": "date", "widget": "datetime", "date_format": "YYYY-MM-DD", "time_format": False, "format": "YYYY-MM-DD",
-                     "default": "{{now}}", "required": False, "hint": "Defaults to today. Change it to date the post differently."},
+                     "default": "{{now}}", "required": False, "hint": "Defaults to today. Pick a future date (YYYY-MM-DD) to auto-publish at 08:00 Stockholm time."},
                     {"label": "Category", "name": "category", "widget": "select",
                      "options": [{"label": a, "value": b} for a, b in CATEGORIES], "hint": "Decides which page the post appears on."},
                     t("Summary", "summary", "One or two sentences. Shown in lists and when the post is shared."),

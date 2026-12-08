@@ -1,6 +1,6 @@
 ---
 title: "What 181 AI Governance Frameworks Actually Agree On, and What They Miss"
-date: 2026-12-07
+date: 2026-11-28
 category: governance
 summary: "Findings from coding 181 global, regional, standards and civil society AI governance instruments: the four-part binding legal floor, the 9 percent shutdown blind spot, and how Africa and Europe frame AI differently."
 draft: false

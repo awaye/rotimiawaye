@@ -1,6 +1,6 @@
 ---
 title: "When Two Elephants Fight: Elon University's 2026 AI Report"
-date: 2026-12-07
+date: 2026-11-12
 category: governance
 summary: "My featured Chapter 6 essay in Elon University's 2026 global report on building a human resilience infrastructure for the AI age."
 draft: false

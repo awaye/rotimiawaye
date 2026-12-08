@@ -39,7 +39,7 @@ collections:
     format: YYYY-MM-DD
     default: '{{now}}'
     required: false
-    hint: Defaults to today. Change it to date the post differently.
+    hint: Defaults to today. Pick a future date (YYYY-MM-DD) to auto-publish at 08:00 Stockholm time.
   - label: Category
     name: category
     widget: select
@@ -2012,6 +2012,11 @@ collections:
         name: where
         widget: text
         required: true
+      - label: Publish date (optional, YYYY-MM-DD)
+        name: publish_date
+        widget: string
+        required: false
+        hint: Leave blank to publish now, or set a future date to auto-publish at 08:00 Stockholm time.
       summary: '{{fields.term}} ({{fields.pillar}})'
       label_singular: Term
     - label: Laws heading

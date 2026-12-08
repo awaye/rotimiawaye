@@ -1,0 +1,62 @@
+name: Scheduled Publish
+
+on:
+  schedule:
+    # Runs daily at 07:00 UTC (08:00 CET / 09:00 CEST in Stockholm)
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  publish-due:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check if any scheduled publications or guide terms are due today
+        id: check
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, pathlib, re
+          from zoneinfo import ZoneInfo
+
+          today = dt.datetime.now(ZoneInfo("Europe/Stockholm")).date().isoformat()
+          due = []
+
+          pub_dir = pathlib.Path("content/publications")
+          if pub_dir.exists():
+              for p in sorted(pub_dir.glob("*.md")):
+                  text = p.read_text(encoding="utf-8")
+                  m = re.match(r"^---\s*\n(.*?)\n---", text, re.S)
+                  if not m:
+                      continue
+                  fm = m.group(1)
+                  if re.search(r"^\s*draft\s*:\s*true\b", fm, re.M | re.I):
+                      continue
+                  dm = re.search(r"^\s*date\s*:\s*['\"]?(\d{4}-\d{2}-\d{2})['\"]?", fm, re.M)
+                  if dm and dm.group(1) == today:
+                      due.append(str(p))
+
+          guide = pathlib.Path("content/pages/governance-guide.yml")
+          if guide.exists():
+              for m in re.finditer(r"^\s*publish_date\s*:\s*['\"]?(\d{4}-\d{2}-\d{2})['\"]?", guide.read_text(encoding="utf-8"), re.M):
+                  if m.group(1) == today:
+                      due.append("governance-guide term")
+
+          manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+          should_deploy = bool(due) or manual
+          print(f"Stockholm date: {today}; due items: {due}; manual: {manual}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"deploy={'true' if should_deploy else 'false'}\n")
+          PY
+
+      - name: Trigger Cloudflare Pages deploy hook
+        if: steps.check.outputs.deploy == 'true'
+        env:
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK" ]; then
+            echo "CF_DEPLOY_HOOK secret is not configured." >&2
+            exit 1
+          fi
+          curl -sSf -X POST "$CF_DEPLOY_HOOK" > /dev/null
+          echo "Triggered Cloudflare Pages rebuild."

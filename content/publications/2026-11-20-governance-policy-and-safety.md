@@ -1,6 +1,6 @@
 ---
 title: "AI Governance, Policy and Safety: How They Fit Together"
-date: 2026-12-07
+date: 2026-11-20
 category: governance
 summary: "A plain-English side-by-side breakdown of AI governance, AI policy and AI safety, why treating them as one thing fails, and a four-question test for any organisation."
 draft: false

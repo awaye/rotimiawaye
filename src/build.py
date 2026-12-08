@@ -20,6 +20,10 @@ import re
 import shutil
 import sys
 from xml.sax.saxutils import escape as xml_escape
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:
+    ZoneInfo = None
 
 import jinja2
 import markdown as md_lib
@@ -412,6 +416,15 @@ def link_rel(url):
     return Markup(' rel="noopener"') if str(url).startswith("http") else Markup("")
 
 
+def today_local():
+    if ZoneInfo is not None:
+        try:
+            return dt.datetime.now(ZoneInfo("Europe/Stockholm")).date()
+        except Exception:
+            pass
+    return dt.date.today()
+
+
 def to_date(value):
     if isinstance(value, dt.datetime):
         return value.date()
@@ -455,11 +468,14 @@ def ed_img(ctx, path, alt=None):
 
 # ---------- publications ----------
 
-def load_posts():
+def load_posts(today=None):
+    if today is None:
+        today = today_local()
     posts = []
+    scheduled_urls = set()
     pub_dir = CONTENT / "publications"
     if not pub_dir.exists():
-        return posts
+        return posts, scheduled_urls
     for path in sorted(pub_dir.glob("*.md")):
         text = path.read_text(encoding="utf-8")
         m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
@@ -471,23 +487,28 @@ def load_posts():
         slug = path.stem
         # drop a leading date from the file name so URLs stay clean
         slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", slug)
+        post_date = to_date(meta.get("date") or today)
+        url = "/publications/%s/" % slug
+        if post_date > today:
+            scheduled_urls.add(url)
+            continue
         cat = meta.get("category") or ""
         if cat and cat not in CATEGORIES:
             die("%s: category '%s' must be one of %s" % (path.name, cat, ", ".join(CATEGORIES)))
         posts.append({
             "slug": slug,
             "title": meta.get("title") or slug.replace("-", " ").title(),
-            "date": to_date(meta.get("date") or dt.date.today()),
+            "date": post_date,
             "category": cat,
             "category_label": CATEGORIES.get(cat, ""),
             "summary": meta.get("summary") or "",
             "cover": meta.get("cover") or "",
             "cover_alt": meta.get("cover_alt") or "",
             "body": md_block(m.group(2)),
-            "url": "/publications/%s/" % slug,
+            "url": url,
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
-    return posts
+    return posts, scheduled_urls
 
 
 # ---------- build ----------
@@ -509,7 +530,8 @@ def main():
         LOGOS[entry["slug"]] = entry
     press = load_yaml(CONTENT / "press.yml")
     find_nulls(press, "content/press.yml")
-    posts = load_posts()
+    today = today_local()
+    posts, scheduled_urls = load_posts(today)
 
     # Static files
     shutil.copytree(ROOT / "assets", DIST / "assets", ignore=shutil.ignore_patterns("_img", "_og"))
@@ -600,6 +622,17 @@ def main():
     for key, (template, out_path) in PAGES.items():
         page = load_yaml(CONTENT / "pages" / ("%s.yml" % key))
         find_nulls(page, "content/pages/%s.yml" % key)
+        if key == "governance-guide":
+            if "terms" in page:
+                page["terms"] = [
+                    t for t in page["terms"]
+                    if not t.get("publish_date") or to_date(t["publish_date"]) <= today
+                ]
+            if scheduled_urls and page.get("deeper", {}).get("items"):
+                page["deeper"]["items"] = [
+                    it for it in page["deeper"]["items"]
+                    if it.get("link") not in scheduled_urls
+                ]
         cat_posts = [p for p in posts if p["category"] == page.get("category")] if page.get("category") else []
         full_title = page["title"] if key == "home" else "%s | %s" % (page["title"], site["name"])
         page_share = page_og(key, page, out_path)

@@ -1,6 +1,6 @@
 ---
 title: "AI Governance FAQ: European Union AI Act Dates, African Data Laws and Autonomous Agents"
-date: 2026-12-07
+date: 2026-12-04
 category: governance
 summary: "Plain-English answers to the six AI governance questions organisations, hiring teams and educators across Europe and Africa ask most often."
 draft: false
