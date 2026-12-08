@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
+{% block head_extra %}
+{% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+{% endblock %}
 {% block content %}
     {% set hero = page.hero %}
     {% set cutout = image(hero.image, (700, 1100)) %}

@@ -213,6 +213,74 @@ def plain_text(md_str):
     return re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", md_str or "").strip()
 
 
+def person_node(site):
+    same_as = [
+        site.get("linkedin"),
+        "https://www.kini-ai.com",
+        "https://doi.org/10.5281/zenodo.24854453",
+        "https://imaginingthedigitalfuture.org/as-we-say-in-africa-when-two-elephants-fight-the-grass-suffers-as-ai-advances-there-will-be-pushback-pain-and-correction-before-real-stability-emerges/",
+        "https://businessday.ng/news/article/how-rotimi-awaye-is-turning-ai-awareness-into-real-use-in-nigeria/",
+    ]
+    if site.get("orcid"):
+        same_as.append(site["orcid"])
+    return {
+        "@type": "Person",
+        "@id": site["url"] + "/#person",
+        "name": site["name"],
+        "url": site["url"] + "/",
+        "image": site["url"] + "/assets/photos/og.jpg",
+        "jobTitle": "AI Governance, Safety and Education Specialist",
+        "description": site.get("description", ""),
+        "email": "mailto:" + site["email"] if site.get("email") else None,
+        "homeLocation": {"@type": "Place", "name": "Gothenburg, Sweden"},
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Kini AI",
+            "url": "https://www.kini-ai.com",
+        },
+        "knowsAbout": [
+            "AI Governance",
+            "AI Safety",
+            "AI Policy",
+            "AI in Education",
+            "EU AI Act",
+            "ISO/IEC 42001",
+            "AI Literacy",
+        ],
+        "sameAs": [u for u in same_as if u],
+    }
+
+
+def home_json_ld(site):
+    person = {k: v for k, v in person_node(site).items() if v is not None}
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": site["url"] + "/#website",
+            "url": site["url"] + "/",
+            "name": site["name"],
+            "description": site.get("description", ""),
+            "publisher": {"@id": site["url"] + "/#person"},
+        },
+        person,
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+def about_json_ld(site):
+    person = {k: v for k, v in person_node(site).items() if v is not None}
+    graph = [
+        {
+            "@type": "ProfilePage",
+            "url": site["url"] + "/about/",
+            "name": "About " + site["name"],
+            "mainEntity": {"@id": site["url"] + "/#person"},
+        },
+        person,
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
 def guide_json_ld(page, site):
     page_url = site["url"] + "/governance/guide/"
     author = {
@@ -537,7 +605,14 @@ def main():
         page_share = page_og(key, page, out_path)
         if key == "home":
             home_share = page_share
-        page_json_ld = guide_json_ld(page, site) if key == "governance-guide" else None
+        if key == "home":
+            page_json_ld = home_json_ld(site)
+        elif key == "about":
+            page_json_ld = about_json_ld(site)
+        elif key == "governance-guide":
+            page_json_ld = guide_json_ld(page, site)
+        else:
+            page_json_ld = None
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,
                description=page.get("description", ""), url=site["url"] + ("/%s/" % out_path if out_path else "/"),
                share_image=page_share,
