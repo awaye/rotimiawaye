@@ -460,10 +460,16 @@ def main():
         lstrip_blocks=True,
         undefined=jinja2.StrictUndefined,
     )
+    brand_v = hashlib.sha1(b"".join(
+        (ROOT / "assets" / "brand" / p).read_bytes()
+        for p in ("logo/horizontal_black_orange.svg", "logo/vertical_white_orange.svg", "icon/icon_orange.svg")
+    )).hexdigest()[:8]
+
     env.globals.update(
         icon=icon, logo=logo, logo_with_name=logo_with_name, image=image, link_rel=link_rel,
         site=site, press=press, nav=NAV, categories=CATEGORIES, posts=posts,
         css_v=file_hash(ROOT / "styles.css"), js_v=file_hash(ROOT / "script.js"),
+        brand_v=brand_v,
         cta_path=CTA_PATH, ed=ed, ed_img=ed_img,
         edit_v=file_hash(ROOT / "assets" / "edit" / "edit.js") + file_hash(ROOT / "assets" / "edit" / "edit.css"),
         edit_repo=EDIT_REPO, edit_branch=EDIT_BRANCH,
@@ -486,7 +492,9 @@ def main():
     # Generate a branded hero card for any page without a custom share_image.
     def page_og(key, page, out_path):
         if page.get("share_image"):
-            return site["url"] + page["share_image"]
+            img_path = local_path(page["share_image"])
+            ver = ("?v=" + file_hash(img_path)) if img_path.exists() else ""
+            return site["url"] + page["share_image"] + ver
         if key == "home" and page.get("hero"):
             hero = page["hero"]
             cutout = local_path(hero["image"]) if hero.get("image") else ROOT / "assets/photos/cutout-1100.webp"

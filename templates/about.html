@@ -95,7 +95,15 @@
     <section class="section" id="press">
       <div class="wrap split">
         <h2 class="split-title"{{ ed('press.title') }}>{{ page.press.title }}</h2>
-        {{ m.tiles(press["items"], true, true, 'items', 'content/press.yml') }}
+        <ul class="tiles tiles-logos">
+          {% for t in press["items"] %}
+          <li class="tile{% if t.get('link') %} has-link{% endif %}">
+            {% if t.get('link') %}<a class="tile-link" href="{{ t.link }}"{{ link_rel(t.link) }} aria-label="{{ t.text }}">{% endif %}
+            <span class="mark">{{ logo(t.logo, true) }}</span>
+            {% if t.get('link') %}</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
       </div>
     </section>
 

@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="{{ description }}">
   <meta name="twitter:image" content="{{ share_image | default(site.url ~ site.share_image, true) }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/publications/feed.xml">
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/icon/icon_orange.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/icon/icon_orange.svg?v={{ brand_v }}">
   <link rel="preload" href="/assets/fonts/hubot-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="edit-repo" content="{{ edit_repo }}">
   <meta name="edit-branch" content="{{ edit_branch }}">
@@ -35,7 +35,7 @@
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="{{ site.name }}, home">
-        <img src="/assets/brand/logo/horizontal_black_orange.svg" alt="{{ site.name }}" width="143" height="30">
+        <img src="/assets/brand/logo/horizontal_black_orange.svg?v={{ brand_v }}" alt="{{ site.name }}" width="141" height="30">
       </a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Primary">
@@ -54,7 +54,7 @@
   <footer class="site-footer">
     <div class="wrap foot">
       <a class="foot-brand" href="/" aria-label="{{ site.name }}, home">
-        <img src="/assets/brand/logo/horizontal_white_orange.svg" alt="{{ site.name }}" width="143" height="30">
+        <img src="/assets/brand/logo/vertical_white_orange.svg?v={{ brand_v }}" alt="{{ site.name }}" width="113" height="72">
       </a>
       <nav class="foot-nav" aria-label="Footer">
         <div class="foot-group">

@@ -161,6 +161,10 @@ def _save_card(canvas, out_dir, slug, fingerprint):
     return "/assets/_og/" + name
 
 
+def _asset_hash(name):
+    return hashlib.sha1((ASSETS_DIR / name).read_bytes()).hexdigest()[:8]
+
+
 def generate_page_card(out_dir, slug, kicker, title, lead, footer_left, footer_right="rotimiawaye.com"):
     """Render an inner-page hero social card matching the live .page-head design."""
     kicker = _clean_text(kicker)
@@ -169,7 +173,8 @@ def generate_page_card(out_dir, slug, kicker, title, lead, footer_left, footer_r
     footer_left = _clean_text(footer_left)
     footer_right = _clean_text(footer_right)
 
-    fingerprint = "v2|page|%s|%s|%s|%s|%s" % (kicker, title, lead, footer_left, footer_right)
+    logo_hash = _asset_hash("logo-og.png")
+    fingerprint = "v3|page|%s|%s|%s|%s|%s|%s" % (logo_hash, kicker, title, lead, footer_left, footer_right)
     canvas = _gradient_bg()
 
     # Orange star on right, echoing .page-star and og-bwpp.jpg
@@ -233,8 +238,9 @@ def generate_home_card(out_dir, hero, cutout_path, footer_right="rotimiawaye.com
     text = _clean_text(hero.get("text", ""))
     note = _clean_text(hero.get("note", ""))
 
+    logo_hash = _asset_hash("logo-og.png")
     cutout_hash = hashlib.sha1(cutout_path.read_bytes()).hexdigest()[:8] if cutout_path.exists() else "none"
-    fingerprint = "v2|home|%s|%s|%s|%s|%s|%s|%s" % (descriptor, top, bottom, subline, text, note, cutout_hash)
+    fingerprint = "v3|home|%s|%s|%s|%s|%s|%s|%s|%s" % (logo_hash, descriptor, top, bottom, subline, text, note, cutout_hash)
 
     canvas = _gradient_bg()
 

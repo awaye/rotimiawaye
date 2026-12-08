@@ -1,13 +1,12 @@
-# Press coverage. Shown as a strip on the home page and as tiles on the About page.
+# Press coverage. Shown as a scrolling strip on the home page and as clickable logos on the About page.
 # Add "link" to make an item clickable.
 label: Featured in
 items:
-  - { logo: elon-university, text: "March 2026. Invited contributing expert, Elon University Imagining the Digital Future Center report on human resilience in the AI age (Chapter 6 featured essay).", link: "https://imaginingthedigitalfuture.org/as-we-say-in-africa-when-two-elephants-fight-the-grass-suffers-as-ai-advances-there-will-be-pushback-pain-and-correction-before-real-stability-emerges/" }
-  - { logo: guardian-ng, text: "23 September 2026. Kini AI targets 1m Nigerians for training by 2030. Coverage of the AI for Africa's Education Summit.", link: "https://guardian.ng/technology/tech/kini-ai-targets-1m-nigerians-for-training-by-2030/" }
-  - { logo: vanguard, text: "21 April 2026. Firm takes AI education to grassroots, targets underserved communities.", link: "https://www.vanguardngr.com/2026/04/firm-takes-ai-education-to-grassroots-targets-underserved-communities/" }
-  - { logo: guardian-ng, text: "21 April 2026. Firm warns of false productivity as Nigerians misuse AI.", link: "https://guardian.ng/technology/tech/firm-warns-of-false-productivity-as-nigerians-misuse-ai/" }
-  - { logo: the-nation, text: "Educationists' calls for the integration of AI in schools.", link: "" }
-  - { logo: techcabal, text: "AI, society, faith and the growing adoption of AI.", link: "" }
-  - { logo: globe-newsprint, text: "Responsible AI use and the future of learning.", link: "" }
-  - { logo: mirror-ng, text: "Following the OAU Education Conference.", link: "" }
-  - { logo: conscience-ng, text: "AI in education and the imperatives of AI adoption.", link: "" }
+  - { logo: elon-university, text: "Elon University Imagining the Digital Future Center report on human resilience in the AI age", link: "https://imaginingthedigitalfuture.org/as-we-say-in-africa-when-two-elephants-fight-the-grass-suffers-as-ai-advances-there-will-be-pushback-pain-and-correction-before-real-stability-emerges/" }
+  - { logo: businessday, text: "BusinessDay profile on turning AI awareness into real use in Nigeria", link: "https://businessday.ng/news/article/how-rotimi-awaye-is-turning-ai-awareness-into-real-use-in-nigeria/" }
+  - { logo: guardian-ng, text: "The Guardian Nigeria on Kini AI targeting 1m Nigerians for training by 2030", link: "https://guardian.ng/technology/tech/kini-ai-targets-1m-nigerians-for-training-by-2030/" }
+  - { logo: techcabal, text: "TechCabal on AI and faith communities", link: "https://techcabal.com/2025/09/05/ai-is-even-closer-to-the-devils-box-but-churches-are-open-to-it/" }
+  - { logo: vanguard, text: "Vanguard on taking AI education to grassroots and underserved communities", link: "https://www.vanguardngr.com/2026/04/firm-takes-ai-education-to-grassroots-targets-underserved-communities/" }
+  - { logo: the-nation, text: "The Nation on integrating AI in schools", link: "https://thenationonlineng.net/educationists-call-for-integration-of-ai-in-schools/" }
+  - { logo: mirror-ng, text: "The Mirror NG on harnessing AI in education at the Ife Education Conference", link: "https://themirroronline.com.ng/harnessing-ai-in-education-expert-rotimi-awaye-urges-educators-to-lead-at-ife-education-conference-3-0/" }
+  - { logo: conscience-ng, text: "The Conscience NG on AI in education", link: "https://theconscienceng.com/of-ai-in-education/" }

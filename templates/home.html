@@ -61,13 +61,26 @@
     <section class="press" aria-labelledby="press-label">
       <div class="wrap press-row">
         <p class="press-label" id="press-label"{{ ed('label', file='content/press.yml') }}>{{ press.label }}</p>
-        <ul class="press-list">
-          {% set seen = [] %}
-          {% for p in press["items"] if p.logo not in seen %}
+        {% set unique_press = [] %}
+        {% set seen = [] %}
+        {% for p in press["items"] if p.logo not in seen %}
           {% set _ = seen.append(p.logo) %}
-          <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }}>{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
-          {% endfor %}
-        </ul>
+          {% set _ = unique_press.append(p) %}
+        {% endfor %}
+        <div class="press-marquee">
+          <div class="press-track">
+            <ul class="press-list">
+              {% for p in unique_press %}
+              <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }}>{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
+              {% endfor %}
+            </ul>
+            <ul class="press-list press-list-dup" aria-hidden="true">
+              {% for p in unique_press %}
+              <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }} tabindex="-1">{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
