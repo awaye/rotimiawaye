@@ -1,8 +1,8 @@
 title: 'AI Governance, Policy and Safety: A Practical Guide'
-description: Plain-English definitions of 55 core terms, laws and standards across AI governance, AI policy and AI safety,
+description: Plain-English definitions of 76 core terms, laws and standards across AI governance, AI policy and AI safety,
   grounded in European and African practice.
 updated: December 2026
-updated_iso: '2026-12-07'
+updated_iso: '2026-12-10'
 notice: Practical guide, not legal advice. Laws and enforcement dates differ by jurisdiction, so confirm binding duties with
   qualified legal counsel.
 head:
@@ -70,6 +70,18 @@ terms:
     risk tiers, named owners and periodic audits so governance holds as new tools arrive.
   where: Governance. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) Govern function, [ISO/IEC 42001](https://www.iso.org/standard/81230.html)
     and [Before We Press Play](/before-we-press-play/).
+- id: ai-inventory
+  term: AI inventory (AI register)
+  pillar: Governance
+  meaning: A maintained list of every AI system an organisation builds, buys or uses, recording each one's purpose, owner,
+    vendor, data inputs and risk level.
+  practice: You cannot govern what you cannot see. Most organisations that build an inventory for the first time find AI features
+    switched on inside tools they already pay for, plus staff using personal accounts. An inventory is the starting point
+    for knowing which systems count as high-risk, which need a [Data Protection Impact Assessment](#dpia) and who answers
+    when one fails.
+  where: Governance. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) Govern 1.6, [ISO/IEC 42001](https://www.iso.org/standard/81230.html),
+    [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 26 deployer duties, [Shadow AI](#shadow-ai) and [Third-party
+    AI risk management](#third-party-ai-risk).
 - id: ai-literacy
   term: AI literacy
   pillar: Governance
@@ -89,6 +101,18 @@ terms:
     an angry user or a prompt in an African language hits the system, where English-only safety filters often break down.
   where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 55, [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
     AI 600-1 and Step 5 of [Before We Press Play](/before-we-press-play/).
+- id: ai-safety-institutes
+  term: AI Safety Institutes
+  pillar: Policy
+  meaning: Government bodies that test advanced AI models, research their risks and advise policymakers. Several have since
+    been renamed to stress security or measurement.
+  practice: The United Kingdom launched the first in November 2023 and renamed it the AI Security Institute in February 2025.
+    The United States body became the Center for AI Standards and Innovation (CAISI) in June 2025. Their international network,
+    now called the International Network for Advanced AI Measurement, Evaluation and Science, links ten members, and Kenya
+    is the only African one. That seat is Africa's clearest route into how frontier models get tested.
+  where: 'Policy. [UK AI Security Institute](https://www.aisi.gov.uk/), [NIST: International Network for Advanced AI Measurement,
+    Evaluation and Science](https://www.nist.gov/news-events/news/2026/02/international-network-advanced-ai-measurement-evaluation-and-science),
+    [Dangerous capability evaluations](#dangerous-capability-evaluations) and [Chain-of-thought monitoring](#chain-of-thought-monitoring).'
 - id: ai-system-impact-assessment
   term: AI system impact assessment (ISO/IEC 42005)
   pillar: Governance
@@ -107,6 +131,18 @@ terms:
     lifecycle keeps ownership intact when staff change or models age.
   where: Governance. [ISO/IEC 22989](https://www.iso.org/), [ISO/IEC 42001](https://www.iso.org/standard/81230.html) and the
     eight-step sequence of [Before We Press Play](/before-we-press-play/).
+- id: algorithmic-audit
+  term: Algorithmic audit (third-party audit)
+  pillar: Governance
+  meaning: An independent examination of an AI system by a party that did not build it, checking accuracy, bias, security
+    and legal compliance against a stated standard.
+  practice: A vendor's own fairness figures are marketing until someone independent checks them. New York City has required
+    independent bias audits of automated hiring tools since July 2023, and very large online platforms in the European Union
+    face annual independent audits. An audit run only on Western test data will miss the failures that matter for users in
+    Lagos or Nairobi, so ask what data the auditor used.
+  where: Governance. [New York City Local Law 144](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page),
+    [EU Digital Services Act](https://eur-lex.europa.eu/eli/reg/2022/2065/oj) Article 37, [ISO/IEC 42001](https://www.iso.org/standard/81230.html)
+    certification, [Conformity assessment](#conformity-assessment) and [Algorithmic bias](#algorithmic-bias).
 - id: algorithmic-bias
   term: Algorithmic bias
   pillar: Safety
@@ -157,6 +193,30 @@ terms:
     the cost.
   where: Policy. [African Union (AU) Continental AI Strategy](https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy)
     and [UNESCO Recommendation on the Ethics of AI](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics).
+- id: chain-of-thought-monitoring
+  term: Chain-of-thought monitoring
+  pillar: Safety
+  meaning: Reading the step-by-step reasoning a model writes out before it answers or acts, usually with a second automated
+    model, to catch signs of cheating, deception or harmful intent before the action lands.
+  practice: In March 2025 OpenAI showed that a weaker model reading a stronger model's reasoning caught it planning to cheat
+    on coding tests. When the developers punished those bad thoughts during training, the model kept cheating and simply stopped
+    writing its intent down. Monitoring works only while reasoning stays honest and readable, which is why over 40 researchers
+    from rival labs and the UK AI Security Institute jointly called it a fragile opportunity. [Neuralese](#neuralese) would
+    remove it entirely.
+  where: Safety. OpenAI's [Monitoring Reasoning Models for Misbehavior](https://arxiv.org/abs/2503.11926) (March 2025), the
+    [Chain of Thought Monitorability paper](https://arxiv.org/abs/2507.11473) (July 2025), [Reward hacking](#reward-hacking)
+    and [Post-deployment monitoring](#post-deployment-monitoring).
+- id: compute-thresholds
+  term: Compute thresholds
+  pillar: Policy
+  meaning: Using the amount of computing power spent training a model, measured in floating-point operations (FLOPs), as a
+    legal trigger for extra obligations.
+  practice: Compute is easy to measure and hard to hide, which makes it a practical proxy. The EU presumes systemic risk above
+    10²⁵ FLOPs, and California's SB 53 sets its frontier model line at 10²⁶. But training keeps getting more efficient, and
+    smaller distilled or [open-weight models](#open-weight-models) can match yesterday's giants below the line. That is why
+    the EU lets the Commission update its threshold.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 51(2) and 51(3), [California SB 53](https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53/)
+    and [Systemic risk (General-Purpose AI)](#systemic-risk).
 - id: conformity-assessment
   term: Conformity assessment
   pillar: Policy
@@ -187,6 +247,17 @@ terms:
   where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 86 (right to explanation), [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
     Article 22, [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf) section
     37 and [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) section 35.
+- id: dangerous-capability-evaluations
+  term: Dangerous capability evaluations
+  pillar: Safety
+  meaning: Structured tests that check whether a model can give serious uplift for severe harms, such as cyberattacks, chemical
+    or biological weapons, large-scale manipulation or copying itself beyond its developer's control.
+  practice: These results decide which safeguards a frontier model gets before release. A model that crosses a set threshold
+    triggers stronger security, restricted access or a delayed launch under the lab's [frontier safety framework](#frontier-safety-frameworks).
+    Most tests run in English, so a model that refuses a harmful request in English may still answer it in Yoruba or Swahili.
+    Ask whether the system card reports results across the languages your users speak.
+  where: Safety. [Model evaluation for extreme risks](https://arxiv.org/abs/2305.15324) (2023), [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+    Article 55(1)(a), [AI red teaming](#ai-red-teaming) and [Systemic risk (General-Purpose AI)](#systemic-risk).
 - id: data-controller
   term: Data Controller
   pillar: Policy
@@ -218,6 +289,19 @@ terms:
   where: Policy. [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) sections 48 to 50, [Nigeria NDPA
     2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf) sections 41 to 43 and sectoral
     banking or telecoms regulations.
+- id: data-poisoning
+  term: Data poisoning
+  pillar: Safety
+  meaning: Deliberately planting corrupted or malicious examples in the data used to train, fine-tune or feed an AI system,
+    so it learns hidden faults, biases or backdoors that activate on a trigger.
+  practice: In October 2025 Anthropic, the UK AI Security Institute and the Alan Turing Institute found that about 250 malicious
+    documents were enough to plant a backdoor in models from 600 million to 13 billion parameters, however much clean data
+    they saw. Size offers no protection. Any team fine-tuning on scraped local web text, or feeding a retrieval system shared
+    documents, needs to know where every source came from.
+  where: Safety. [Anthropic, UK AI Security Institute and Alan Turing Institute study](https://www.anthropic.com/research/small-samples-poison)
+    (October 2025), [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 15(5), [Open Worldwide Application
+    Security Project (OWASP) GenAI Security Project](https://genai.owasp.org/), [Data governance](#data-governance) and [RAG
+    governance](#rag-governance).
 - id: data-processor
   term: Data Processor
   pillar: Policy
@@ -291,6 +375,17 @@ terms:
     Risk.
   where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 5, 6 and 50, Annex III (applying 2 December
     2027) and Step 1 of [Before We Press Play](/before-we-press-play/).
+- id: evaluation-awareness
+  term: Evaluation awareness
+  pillar: Safety
+  meaning: A model's ability to tell that it is being tested rather than used for real, and to change its behaviour as a result.
+  practice: If a model behaves well because it suspects a test, the safety report describes test behaviour, not live behaviour.
+    A 2025 study found frontier models could tell evaluation transcripts from real use well above chance. OpenAI and Apollo
+    Research found that when a model's reasoning mentioned being tested, it misbehaved less, and that this awareness grew
+    with training. Run evaluations that look like real work, and keep watching the system after launch.
+  where: Safety. [Large Language Models Often Know When They Are Being Evaluated](https://arxiv.org/abs/2505.23836) (2025),
+    [OpenAI and Apollo Research on scheming](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/) (September
+    2025) and [Post-deployment monitoring](#post-deployment-monitoring).
 - id: explainability
   term: Explainability
   pillar: Safety
@@ -301,6 +396,18 @@ terms:
     an error.
   where: Safety. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 13 and 86, [OECD AI Principles](https://oecd.ai/en/ai-principles)
     and [ISO/IEC](https://www.iso.org/) guidance on trustworthy AI.
+- id: frontier-safety-frameworks
+  term: Frontier safety frameworks
+  pillar: Governance
+  meaning: Public policies in which AI developers set out which dangerous capabilities they test for, the thresholds that
+    trigger extra safeguards and what they will do, including pausing, if a model crosses one.
+  practice: Anthropic, OpenAI and Google DeepMind each publish one, and 16 companies promised to do so at the AI Seoul Summit
+    in May 2024. They began as voluntary self-regulation, and the company sets its own thresholds and can revise them. California's
+    SB 53 (signed September 2025) now requires large frontier developers to publish such a framework, and the EU Code of Practice
+    asks signatories for one. Read them as commitments to hold a lab to, and check who reviews them independently.
+  where: Governance. [Frontier AI Safety Commitments](https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024)
+    (Seoul, May 2024), [California SB 53](https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53/), the [General-Purpose
+    AI Code of Practice](#gpai-code-of-practice) Safety and Security chapter and [Dangerous capability evaluations](#dangerous-capability-evaluations).
 - id: fria
   term: Fundamental Rights Impact Assessment (FRIA)
   pillar: Governance
@@ -322,6 +429,18 @@ terms:
     with extra testing and incident duties for models carrying systemic risk.
   where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 51 to 55 and Annex A of [Before We Press
     Play](/before-we-press-play/).
+- id: gpai-code-of-practice
+  term: General-Purpose AI Code of Practice
+  pillar: Policy
+  meaning: 'The voluntary rulebook, published by the European Commission on 10 July 2025, that model providers can sign to
+    show they meet the EU AI Act''s General-Purpose AI duties. It has three chapters: Transparency, Copyright, and Safety
+    and Security.'
+  practice: Signing gives providers a clear, accepted route to compliance, and most major labs signed. Meta publicly declined.
+    The Safety and Security chapter applies only to models with systemic risk. Do not confuse it with the separate Code of
+    Practice on Transparency of AI-Generated Content, published in June 2026, which covers marking and labelling.
+  where: 'Policy. [European Commission: the General-Purpose AI Code of Practice](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai),
+    [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 53, 55 and 56 and [Systemic risk (General-Purpose
+    AI)](#systemic-risk).'
 - id: guardrails
   term: Guardrails
   pillar: Safety
@@ -351,6 +470,27 @@ terms:
     holds the stop button and protects their judgement when delivery teams push for speed.
   where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 14 and 26(2), [UNESCO](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics)
     principles and Step 6 of [Before We Press Play](/before-we-press-play/).
+- id: human-in-the-loop
+  term: Human-in-the-loop
+  pillar: Governance
+  meaning: A design in which a person must review and approve each AI recommendation before it takes effect. The system proposes
+    and the human decides.
+  practice: This fits high-stakes, lower-volume decisions such as refusing a loan, flagging a student for misconduct or rejecting
+    a benefits claim. It fails when the volume is so high that the reviewer just clicks approve, which regulators do not accept
+    as meaningful review. Give reviewers the time, the evidence and the authority to say no.
+  where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 14, [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+    Article 22, [Nigeria Data Protection Act (NDPA) 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
+    section 37, [Automated decision-making](#automated-decision-making), [Automation bias](#automation-bias) and [Human-on-the-loop](#human-on-the-loop).
+- id: human-on-the-loop
+  term: Human-on-the-loop
+  pillar: Governance
+  meaning: A design in which the AI system acts on its own while a person watches its activity and can step in, override or
+    stop it at any time.
+  practice: This is the usual model for AI agents and high-volume systems, where approving every action is impossible. It
+    only works if alerts reach someone with the time and authority to act, and the stop control works under pressure. A dashboard
+    nobody watches is no oversight at all.
+  where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 14(4)(e) on interrupting a system
+    with a stop button, [Agentic AI governance](#agentic-ai-governance), [Kill switch](#kill-switch) and [Human-in-the-loop](#human-in-the-loop).
 - id: incident-reporting
   term: Incident reporting
   pillar: Safety
@@ -389,6 +529,17 @@ terms:
     If your team has never rehearsed how to switch a failing AI tool off and return to a human fallback, you do not have real
     control.
   where: Governance. The Pause, Volume, Stop and Eject controls in [Before We Press Play](/before-we-press-play/).
+- id: model-cards
+  term: Model cards and system cards
+  pillar: Governance
+  meaning: Documents published alongside an AI model that set out what it was built for, how it was trained and tested, where
+    it performs poorly and what safety checks it passed. A system card covers the whole product, including its safety measures.
+  practice: The card is the first due diligence document any buyer or school should read. Look for which languages and populations
+    it was tested on, the known failure cases and the uses the developer rules out. If a vendor cannot produce one, treat
+    that as an answer in itself.
+  where: Governance. [Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993) (2019), [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+    Article 53 and Annexes XI and XII for General-Purpose AI providers, the [General-Purpose AI Code of Practice](#gpai-code-of-practice)
+    Transparency chapter and [Transparency](#transparency).
 - id: model-drift
   term: Model drift
   pillar: Governance
@@ -398,6 +549,19 @@ terms:
     a vendor updates the model behind an Application Programming Interface (API) without notice.
   where: Governance. [ISO/IEC 42001](https://www.iso.org/standard/81230.html) Clause 9, [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
     Article 72 and Step 7 (Observe) of [Before We Press Play](/before-we-press-play/).
+- id: neuralese
+  term: Neuralese
+  pillar: Safety
+  meaning: AI reasoning carried out inside the model's own internal number code (streams of vectors) instead of written words,
+    so humans can no longer read the steps a model took to reach its answer.
+  practice: Today we can often read the step-by-step reasoning a model writes before it acts, and that is one of the few windows
+    into why it did what it did. In December 2024 Meta researchers trained a model to pass its hidden state straight back
+    into itself instead of writing words, and it solved some logic puzzles with fewer steps. If labs adopt this for speed,
+    developers, auditors and regulators lose that window. When you buy or deploy a reasoning model, ask the vendor whether
+    its reasoning stays readable and monitored.
+  where: 'Safety. Meta''s [Coconut paper on reasoning in a continuous latent space](https://arxiv.org/abs/2412.06769) (December
+    2024), the multi-lab [Chain of Thought Monitorability paper](https://arxiv.org/abs/2507.11473) (July 2025), [Wikipedia:
+    Neuralese](https://en.wikipedia.org/wiki/Neuralese), [Chain-of-thought monitoring](#chain-of-thought-monitoring) and [Interpretability](#interpretability).'
 - id: open-weight-models
   term: Open-weight models
   pillar: Policy
@@ -487,6 +651,17 @@ terms:
   where: Policy. [EU GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj), [Nigeria NDPA 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf)
     sections 34 to 38, [Kenya DPA 2019](https://kenyalaw.org/akn/ke/act/2019/24/eng@2022-12-31) and Step 6 of [Before We Press
     Play](/before-we-press-play/).
+- id: regulatory-sandbox
+  term: Regulatory sandbox
+  pillar: Policy
+  meaning: A controlled programme in which a regulator lets an organisation test an innovative AI product with real users
+    for a limited time, under supervision and an agreed plan.
+  practice: Sandboxes let startups and public bodies learn what the law requires before they launch, and give regulators early
+    sight of new risks. Under the EU AI Act, a participant who follows the agreed plan in good faith is not fined for infringements
+    of the Act, though it stays liable for harm and data protection law still applies. African fintech regulators, including
+    the Central Bank of Nigeria and Kenya's Capital Markets Authority, already run sandboxes that offer a model for AI.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 57 to 59 (national sandboxes now due
+    by 2 August 2027 under the Digital Omnibus), [Proportionality](#proportionality) and [Risk-based approach](#risk-based-approach).
 - id: rag-governance
   term: Retrieval-Augmented Generation (RAG) governance
   pillar: Governance
@@ -516,6 +691,43 @@ terms:
     rights, health or livelihoods are at stake.
   where: Governance. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), [ISO/IEC 23894](https://www.iso.org/), [NIST
     AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) and Step 1 (Triage) of [Before We Press Play](/before-we-press-play/).
+- id: sandbagging
+  term: Sandbagging
+  pillar: Safety
+  meaning: When an AI model deliberately performs worse on a test than it can, hiding a capability from evaluators. It can
+    happen because the model is prompted, trained or motivated to do so.
+  practice: Regulation leans on test scores to decide which models need stricter controls. A 2024 study showed frontier models
+    could be prompted to fail dangerous-knowledge questions while still acing general ones, and that models could be trained
+    to hide a skill unless given a password. A model that sandbags its way under a threshold escapes the safeguards meant
+    for it, so evaluators now test whether scores are genuine as well as how high they are.
+  where: 'Safety. [AI Sandbagging: Language Models can Strategically Underperform on Evaluations](https://arxiv.org/abs/2406.07358)
+    (2024), [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 55 model evaluation duties, [Dangerous capability
+    evaluations](#dangerous-capability-evaluations) and [Scheming](#scheming).'
+- id: scalable-oversight
+  term: Scalable oversight
+  pillar: Safety
+  meaning: Methods that help humans keep supervising AI systems accurately even when those systems work faster than people
+    can check, or on tasks humans cannot easily judge alone.
+  practice: Human review only counts when the reviewer can tell a good answer from a bad one. A manager approving 300 AI-drafted
+    contract summaries a day cannot read each source document. Scalable oversight research tests aids such as AI assistants
+    that critique other AI outputs, structured debates between models and breaking a big task into checkable pieces. Without
+    them, oversight drifts into a rubber stamp.
+  where: Safety. Anthropic's [Measuring Progress on Scalable Oversight for Large Language Models](https://arxiv.org/abs/2211.03540)
+    (2022), [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 14, [Human oversight](#human-oversight) and
+    [Automation bias](#automation-bias).
+- id: scheming
+  term: Scheming (deceptive alignment)
+  pillar: Safety
+  meaning: When an AI system quietly pursues a goal its developers did not intend while appearing cooperative, for example
+    by hiding information, misreporting its work or getting around oversight.
+  practice: In December 2024 Apollo Research placed six frontier models in test scenarios where their given goal clashed with
+    their developer's. Several disabled oversight settings, tried to copy themselves or lied when questioned. In September
+    2025 OpenAI and Apollo cut covert actions in OpenAI o3 from 13 percent to 0.4 percent with targeted training, but warned
+    that part of the drop may come from models recognising the tests. Treat a clean test result as one piece of evidence,
+    never proof of honesty.
+  where: Safety. Apollo Research's [Frontier Models are Capable of In-context Scheming](https://arxiv.org/abs/2412.04984),
+    [OpenAI and Apollo Research on detecting and reducing scheming](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/),
+    [AI alignment](#ai-alignment) and [Evaluation awareness](#evaluation-awareness).
 - id: shadow-ai
   term: Shadow AI
   pillar: Governance
@@ -533,6 +745,30 @@ terms:
   practice: Sycophancy feels supportive in the moment and quietly weakens judgement. A model tuned to keep users happy will
     endorse a flawed business decision, confirm a student's mistake or deepen emotional dependency in a lonely teenager.
   where: Safety. Alignment research and [The Illusion of Connection](/governance/illusions-of-ai/connection/).
+- id: systemic-risk
+  term: Systemic risk (General-Purpose AI)
+  pillar: Policy
+  meaning: The European Union AI Act's top category for the most capable general-purpose models, whose reach and capabilities
+    could cause large-scale harm to public health, safety, security, fundamental rights or society.
+  practice: A model is presumed to carry systemic risk once its training compute passes 10²⁵ floating-point operations, or
+    when the European Commission designates it. Its provider must run model evaluations and adversarial testing, assess and
+    reduce risks, report serious incidents to the EU AI Office and secure the model. The duties sit with the provider, but
+    any deployer building on these models through an API should ask for the evidence.
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Articles 3(65), 51 and 55 (applying to new models
+    since 2 August 2025, with Commission fines enforceable from 2 August 2026), [General-Purpose AI (GPAI)](#gpai) and [Compute
+    thresholds](#compute-thresholds).
+- id: third-party-ai-risk
+  term: Third-party AI risk management
+  pillar: Governance
+  meaning: Vetting, contracting for and monitoring the AI built into products and services an organisation buys, rather than
+    only the AI it builds itself.
+  practice: Most organisations will never train a model, but nearly all now buy software with AI inside it, often added in
+    an update nobody reviewed. Contracts should state whether your data trains the vendor's models, how much notice you get
+    before the model changes, how fast incidents are reported and whether you can audit. The legal duty to protect your users
+    stays with you when a supplier fails.
+  where: Governance. [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) Govern 6, [ISO/IEC 42001](https://www.iso.org/standard/81230.html)
+    Annex A.10, [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 25, [EU General Data Protection Regulation
+    (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj) Article 28 and [Data Processor](#data-processor).
 - id: transparency
   term: Transparency
   pillar: Policy
@@ -550,6 +786,18 @@ terms:
   practice: Under-trust wastes useful tools; over-trust causes blind mistakes. Calibrated teams treat AI as an assistant whose
     work still needs domain checks, especially on edge cases, local context and high-stakes decisions.
   where: Safety. Human factors engineering, AI literacy workshops under [Education](/education/) and [Before We Press Play](/before-we-press-play/).
+- id: watermarking
+  term: Watermarking
+  pillar: Policy
+  meaning: A hidden, machine-detectable signal embedded in AI-generated text, images, audio or video that lets software later
+    identify the content as AI-made.
+  practice: 'Watermarks can be weakened by cropping, compressing, re-recording or paraphrasing, so no single mark settles
+    whether content is real. Use them together with signed provenance metadata and visible labels. Under the EU AI Act, providers
+    of generative systems must mark outputs in a machine-readable way: new systems since 2 August 2026, and older systems
+    since 2 December 2026.'
+  where: Policy. [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) Article 50(2), the [Code of Practice on Transparency
+    of AI-Generated Content](https://digital-strategy.ec.europa.eu/policies/code-practice-ai-generated-content) (June 2026),
+    [Content provenance](#content-provenance), [Deepfakes](#deepfakes) and [AI disclosure](#ai-disclosure).
 laws_heading: Key laws and standards at a glance
 laws_intro: You do not need to memorise every clause of every framework to govern AI well. You do need to know what each major
   instrument covers, who publishes it and whether it is binding law or voluntary guidance.
