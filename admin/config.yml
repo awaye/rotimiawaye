@@ -2559,6 +2559,55 @@ collections:
         name: text
         widget: text
         required: true
+  - label: Global AI Radar
+    name: radar
+    file: content/pages/radar.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: Transparency and scope notice
+      name: notice
+      widget: text
+      required: true
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
   editor:
     preview: false
 - name: settings

@@ -43,6 +43,7 @@ DIST = ROOT / "dist"
 NAV = [
     ("Governance", "governance"),
     ("Education", "education"),
+    ("Radar", "radar"),
     ("About", "about"),
 ]
 CTA_PATH = "lets-talk"
@@ -77,6 +78,7 @@ PAGES = {
     "illusion-of-reality": ("illusion-essay.html", "governance/illusions-of-ai/reality"),
     "illusion-of-safety": ("illusion-essay.html", "governance/illusions-of-ai/safety"),
     "governance-guide": ("governance-guide.html", "governance/guide"),
+    "radar": ("radar.html", "radar"),
 }
 
 
@@ -333,6 +335,36 @@ def guide_json_ld(page, site):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 
+def radar_json_ld(page, site):
+    page_url = site["url"] + "/radar/"
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "name": page["title"],
+            "description": page.get("description", ""),
+            "url": page_url,
+            "author": {"@type": "Person", "name": site["name"], "url": site["url"] + "/about/"},
+            "publisher": {"@type": "Person", "name": site["name"], "url": site["url"] + "/"},
+        },
+        {
+            "@type": "Dataset",
+            "name": "Global AI Governance Institutions Register (181+ Instruments)",
+            "description": "Searchable global directory of AI governance laws, national strategies, technical standards, AI lab safety frameworks, and education policies compiled by Rotimi Awaye.",
+            "url": page_url + "#directory",
+            "creator": {"@type": "Person", "name": site["name"], "url": site["url"] + "/about/"},
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
+                {"@type": "ListItem", "position": 2, "name": page["title"], "item": page_url},
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
 def post_json_ld(post, site):
     post_url = site["url"] + post["url"]
     date_iso = post["date"].isoformat()
@@ -535,6 +567,9 @@ def main():
 
     # Static files
     shutil.copytree(ROOT / "assets", DIST / "assets", ignore=shutil.ignore_patterns("_img", "_og"))
+    if (CONTENT / "radar-directory.json").exists():
+        (DIST / "assets" / "data").mkdir(parents=True, exist_ok=True)
+        shutil.copy(CONTENT / "radar-directory.json", DIST / "assets" / "data" / "radar-directory.json")
     shutil.copy(ROOT / "styles.css", DIST / "styles.css")
     shutil.copy(ROOT / "script.js", DIST / "script.js")
     if (ROOT / "admin").exists():
@@ -559,6 +594,7 @@ def main():
         icon=icon, logo=logo, logo_with_name=logo_with_name, image=image, link_rel=link_rel,
         site=site, press=press, nav=NAV, categories=CATEGORIES, posts=posts,
         css_v=file_hash(ROOT / "styles.css"), js_v=file_hash(ROOT / "script.js"),
+        radar_js_v=file_hash(ROOT / "assets" / "radar.js") if (ROOT / "assets" / "radar.js").exists() else "0",
         brand_v=brand_v,
         cta_path=CTA_PATH, ed=ed, ed_img=ed_img,
         edit_v=file_hash(ROOT / "assets" / "edit" / "edit.js") + file_hash(ROOT / "assets" / "edit" / "edit.css"),
@@ -644,6 +680,8 @@ def main():
             page_json_ld = about_json_ld(site)
         elif key == "governance-guide":
             page_json_ld = guide_json_ld(page, site)
+        elif key == "radar":
+            page_json_ld = radar_json_ld(page, site)
         else:
             page_json_ld = None
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,

@@ -311,6 +311,12 @@ def pages():
         s("Back link label", "back_label"),
         closing(),
     ]))
+    f.append(file("Global AI Radar", "content/pages/radar.yml", "radar", [
+        *seo(),
+        page_head(),
+        t("Transparency and scope notice", "notice"),
+        closing(),
+    ]))
     return f
 
 
