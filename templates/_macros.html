@@ -6,12 +6,11 @@
     <section class="page-head">
       <div class="wrap">
         {% if crumbs %}<nav class="crumbs" aria-label="Breadcrumb"><ol>{% for label, href in crumbs %}<li>{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>{% endfor %}</ol></nav>{% endif %}
-        <p class="page-num"{{ ed('head.num') }}>{{ head.num }}</p>
+        <p class="page-num"{{ ed('head.num') }}><span class="ami-mark" aria-hidden="true"></span><span>{{ head.num }}</span></p>
         <h1{{ ed('head.title') }}>{{ head.title }}</h1>
         <p class="lead"{{ ed('head.lead') }}>{{ head.lead }}</p>
         {% if head.get('text') %}<p class="page-text"{{ ed('head.text') }}>{{ head.text }}</p>{% endif %}
       </div>
-      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
     </section>
 {% endmacro %}
 
@@ -20,7 +19,7 @@
       <div class="wrap">
         <h2{{ ed('closing.heading') }}>{{ c.heading }}</h2>
         <p class="lead"{{ ed('closing.text') }}>{{ c.text }}</p>
-        <div class="cta-row"><a class="btn btn-spark" href="/{{ cta_path }}/">{{ site.header_button }}</a></div>
+        <div class="cta-row"><a class="btn btn-spark" href="/{{ cta_path }}/">Send me a message</a></div>
       </div>
     </section>
 {% endmacro %}

@@ -3,7 +3,21 @@
 {% block content %}
     {{ m.page_head(page.head) }}
 
+    {% set summit_img = image('/assets/photos/aaes-keynote.webp', (720, 1280)) %}
     <section class="section">
+      <div class="wrap split">
+        <h2 class="split-title">{{ page.summit.title }}</h2>
+        <div class="split-body">
+          <figure class="editorial-photo">
+            <img src="{{ summit_img.src }}" srcset="{{ summit_img.srcset }}" sizes="(max-width: 860px) 92vw, 720px" width="{{ summit_img.width }}" height="{{ summit_img.height }}" alt="Rotimi Awaye speaking at the AI for Africa's Education Summit in Lagos" fetchpriority="high">
+          </figure>
+          <p class="statement">{{ page.summit.text }}</p>
+          {% if page.summit.link %}<p><a class="arrow-link" href="{{ page.summit.link }}"{{ link_rel(page.summit.link) }}>{{ page.summit.link_label }}</a></p>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
       <div class="wrap split">
         <h2 class="split-title">{{ page.thinking.title }}</h2>
         <div class="split-body">
@@ -12,13 +26,6 @@
             <p>{{ page.thinking.quote }}</p>
           </blockquote>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-space">
-      <div class="wrap split">
-        <h2 class="split-title">{{ page.questions.title }}</h2>
-        {{ m.rows(page.questions["items"], true) }}
       </div>
     </section>
 
@@ -43,11 +50,8 @@
 
     <section class="section section-space">
       <div class="wrap split">
-        <h2 class="split-title">{{ page.summit.title }}</h2>
-        <div class="split-body">
-          <p>{{ page.summit.text }}</p>
-          {% if page.summit.link %}<p><a class="arrow-link" href="{{ page.summit.link }}"{{ link_rel(page.summit.link) }}>{{ page.summit.link_label }}</a></p>{% endif %}
-        </div>
+        <h2 class="split-title">{{ page.questions.title }}</h2>
+        {{ m.rows(page.questions["items"], true) }}
       </div>
     </section>
 

@@ -7,11 +7,10 @@
     <section class="page-head post-head">
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/publications/">Publications</a></li><li><span aria-current="page">{{ post.title }}</span></li></ol></nav>
-        <p class="page-num">{% if post.category_label %}{{ post.category_label }} &middot; {% endif %}{{ post.date | datefmt }}</p>
+        <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{% if post.category_label %}{{ post.category_label }} &middot; {% endif %}{{ post.date | datefmt }}</span></p>
         <h1>{{ post.title }}</h1>
         {% if post.summary %}<p class="lead">{{ post.summary }}</p>{% endif %}
       </div>
-      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
     </section>
 
     <article class="section">

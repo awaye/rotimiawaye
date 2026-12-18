@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ description }}">
   {% if noindex | default(false) %}<meta name="robots" content="noindex">{% endif %}
-  <meta name="theme-color" content="#A0D9EF">
+  <meta name="theme-color" content="#090B0E">
   <link rel="canonical" href="{{ url }}">
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ description }}">
@@ -23,6 +23,10 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/publications/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/icon/icon_orange.svg?v={{ brand_v }}">
   <link rel="preload" href="/assets/fonts/hubot-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('rotimi-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <meta name="edit-repo" content="{{ edit_repo }}">
   <meta name="edit-branch" content="{{ edit_branch }}">
   <meta name="edit-v" content="{{ edit_v }}">
@@ -35,9 +39,16 @@
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="{{ site.name }}, home">
-        <img src="/assets/brand/logo/horizontal_black_orange.svg?v={{ brand_v }}" alt="{{ site.name }}" width="141" height="30">
+        <img class="brand-dark" src="/assets/brand/logo/horizontal_sky_blue.svg?v={{ brand_v }}" alt="{{ site.name }}" width="141" height="30">
+        <img class="brand-light" src="/assets/brand/logo/horizontal_black_orange.svg?v={{ brand_v }}" alt="{{ site.name }}" width="141" height="30">
       </a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <div class="header-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
       <nav id="nav" aria-label="Primary">
         {% for label, path in nav %}
         <a href="/{{ path }}/"{% if current == path %} aria-current="page"{% endif %}>{{ label }}</a>
@@ -54,7 +65,7 @@
   <footer class="site-footer">
     <div class="wrap foot">
       <a class="foot-brand" href="/" aria-label="{{ site.name }}, home">
-        <img src="/assets/brand/logo/vertical_white_orange.svg?v={{ brand_v }}" alt="{{ site.name }}" width="113" height="72">
+        <img src="/assets/brand/logo/vertical_sky_blue.svg?v={{ brand_v }}" alt="{{ site.name }}" width="113" height="72">
       </a>
       <nav class="foot-nav" aria-label="Footer">
         <div class="foot-group">

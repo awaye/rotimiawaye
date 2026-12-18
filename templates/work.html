@@ -24,13 +24,6 @@
 
     <section class="section section-space">
       <div class="wrap split">
-        <h2 class="split-title has-badge">{{ m.badge(page.projects.icon) }}{{ page.projects.title }}</h2>
-        {{ m.rows(page.projects["items"], true) }}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.advisory.icon) }}{{ page.advisory.title }}</h2>
         <div class="split-body">
           <p>{{ page.advisory.text }}</p>
@@ -39,7 +32,7 @@
       </div>
     </section>
 
-    <section class="section section-space">
+    <section class="section">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.framework.icon) }}{{ page.framework.title }}</h2>
         <div class="split-body">
@@ -48,20 +41,36 @@
       </div>
     </section>
 
-    <section class="section">
+    {% set benin_img = image('/assets/photos/benin-translator.webp', (720, 1280)) %}
+    {% set room_img = image('/assets/photos/aaes-room.webp', (720, 1280)) %}
+    <section class="section section-space">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.speaking.icon) }}{{ page.speaking.title }}</h2>
         <div class="split-body">
+          <div class="action-grid action-grid-tight">
+            <figure class="editorial-photo">
+              <img src="{{ benin_img.src }}" srcset="{{ benin_img.srcset }}" sizes="(max-width: 860px) 92vw, 380px" width="{{ benin_img.width }}" height="{{ benin_img.height }}" alt="Rotimi Awaye delivering AI training in Cotonou, Benin with a French translator" loading="lazy">
+            </figure>
+            <figure class="editorial-photo">
+              <img src="{{ room_img.src }}" srcset="{{ room_img.srcset }}" sizes="(max-width: 860px) 92vw, 380px" width="{{ room_img.width }}" height="{{ room_img.height }}" alt="Rotimi Awaye addressing a full lecture hall at the AI for Africa's Education Summit" loading="lazy">
+            </figure>
+          </div>
           {{ m.rows(page.speaking["items"], true) }}
         </div>
       </div>
     </section>
 
-
-    <section class="section section-space">
+    <section class="section">
       <div class="wrap split">
         <h2 class="split-title has-badge">{{ m.badge(page.partnerships.icon) }}{{ page.partnerships.title }}</h2>
         {{ m.tiles(page.partnerships.tiles, true) }}
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <h2 class="split-title has-badge">{{ m.badge(page.projects.icon) }}{{ page.projects.title }}</h2>
+        {{ m.rows(page.projects["items"], true) }}
       </div>
     </section>
 

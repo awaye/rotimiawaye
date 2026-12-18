@@ -5,7 +5,7 @@ logos:
   - { slug: perplexity, name: Perplexity, image: /assets/logos/simple/perplexity.svg, scale: 0.85 }
   - { slug: google, name: Google, image: /assets/logos/simple/google.svg, scale: 0.85 }
   - { slug: notebooklm, name: NotebookLM, image: /assets/logos/simple/notebooklm.svg, scale: 0.85 }
-  - { slug: techcabal, name: TechCabal, initials: TC, image: /assets/logos/techcabal.webp, scale: 0.95 }
+  - { slug: techcabal, name: TechCabal, initials: TC, image: /assets/logos/press-mono/techcabal.png, scale: 0.95 }
   - { slug: landmark-africa, name: Landmark Africa, initials: LA }
   - { slug: dubas-pharmacy, name: Dubas Pharmacy, initials: DP }
   - { slug: main-mat, name: Main-Mat, initials: MM }
@@ -21,10 +21,10 @@ logos:
   - { slug: one-million-teachers, name: 1 Million Teachers, initials: 1M }
   - { slug: bluedot, name: BlueDot Impact, initials: BD }
   - { slug: esan, name: ESAN, initials: ES }
-  - { slug: elon-university, name: Elon University, initials: EU, image: /assets/logos/elon-university.png, scale: 1.15 }
-  - { slug: businessday, name: BusinessDay, image: /assets/logos/businessday.png, scale: 0.85 }
-  - { slug: vanguard, name: Vanguard, image: /assets/logos/vanguard.svg, scale: 0.9 }
-  - { slug: guardian-ng, name: The Guardian Nigeria, image: /assets/logos/guardian-ng.png, scale: 0.95 }
-  - { slug: the-nation, name: The Nation, image: /assets/logos/the-nation.png, scale: 0.85 }
-  - { slug: mirror-ng, name: The Mirror NG, image: /assets/logos/mirror-ng.png, scale: 1.2 }
-  - { slug: conscience-ng, name: The Conscience NG, image: /assets/logos/conscience-ng.png, scale: 0.95 }
+  - { slug: elon-university, name: Elon University, initials: EU, image: /assets/logos/press-mono/elon-university.png, scale: 1.15 }
+  - { slug: businessday, name: BusinessDay, image: /assets/logos/press-mono/businessday.png, scale: 0.92 }
+  - { slug: vanguard, name: Vanguard, image: /assets/logos/press-mono/vanguard.svg, scale: 0.92 }
+  - { slug: guardian-ng, name: The Guardian Nigeria, image: /assets/logos/press-mono/guardian-ng.png, scale: 1.0 }
+  - { slug: the-nation, name: The Nation, image: /assets/logos/press-mono/the-nation.png, scale: 0.86 }
+  - { slug: mirror-ng, name: The Mirror NG, image: /assets/logos/press-mono/mirror-ng.png, scale: 0.95 }
+  - { slug: conscience-ng, name: The Conscience NG, image: /assets/logos/press-mono/conscience-ng.png, scale: 0.95 }

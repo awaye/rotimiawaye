@@ -235,7 +235,7 @@ def person_node(site):
         "name": site["name"],
         "url": site["url"] + "/",
         "image": site["url"] + "/assets/photos/og.jpg",
-        "jobTitle": "AI Governance, Safety and Education Specialist",
+        "jobTitle": "AI Education & Governance Practitioner",
         "description": site.get("description", ""),
         "email": "mailto:" + site["email"] if site.get("email") else None,
         "homeLocation": {"@type": "Place", "name": "Gothenburg, Sweden"},
@@ -293,7 +293,7 @@ def guide_json_ld(page, site):
         "@type": "Person",
         "name": site["name"],
         "url": site["url"] + "/about/",
-        "jobTitle": "AI Governance, Safety and Education Specialist",
+        "jobTitle": "AI Education & Governance Practitioner",
         "sameAs": [u for u in [site.get("linkedin"), "https://doi.org/10.5281/zenodo.24854453"] if u],
     }
     graph = [
@@ -380,7 +380,7 @@ def post_json_ld(post, site):
                 "@type": "Person",
                 "name": site["name"],
                 "url": site["url"] + "/about/",
-                "jobTitle": "AI Governance, Safety and Education Specialist",
+                "jobTitle": "AI Education & Governance Practitioner",
             },
             "publisher": {"@type": "Person", "name": site["name"], "url": site["url"] + "/"},
         },
@@ -419,7 +419,7 @@ def icon(name):
 LOGOS = {}
 
 
-def logo(slug, word=False):
+def logo(slug, word=False, eager=False):
     entry = LOGOS.get(slug)
     if entry is None:
         die("unknown logo '%s'. Add it under Logos in the CMS first." % slug)
@@ -429,11 +429,19 @@ def logo(slug, word=False):
         scale = entry.get("scale")
         style = ' style="--s:%s"' % scale if scale else ""
         dims = ' width="%d" height="%d"' % (im["width"], im["height"]) if im["width"] else ""
-        return Markup('<img class="logo-img" src="%s" alt="%s"%s%s loading="lazy">' % (im["src"], name, style, dims))
+        loading = "" if eager else ' loading="lazy"'
+        return Markup('<img class="logo-img" src="%s" alt="%s"%s%s%s>' % (im["src"], name, style, dims, loading))
     if word:
         return Markup('<span class="logo-word">%s</span>' % name)
     ini = htmllib.escape(entry.get("initials") or name[:2].upper())
     return Markup('<span class="logo-mono" aria-hidden="true">%s</span><span class="logo-name">%s</span>' % (ini, name))
+
+
+def logo_name(slug):
+    entry = LOGOS.get(slug)
+    if entry is None:
+        return slug
+    return entry["name"]
 
 
 def logo_with_name(slug):
@@ -587,11 +595,11 @@ def main():
     )
     brand_v = hashlib.sha1(b"".join(
         (ROOT / "assets" / "brand" / p).read_bytes()
-        for p in ("logo/horizontal_black_orange.svg", "logo/vertical_white_orange.svg", "icon/icon_orange.svg")
+        for p in ("logo/horizontal_sky_blue.svg", "logo/horizontal_black_orange.svg", "logo/vertical_sky_blue.svg", "icon/icon_orange.svg")
     )).hexdigest()[:8]
 
     env.globals.update(
-        icon=icon, logo=logo, logo_with_name=logo_with_name, image=image, link_rel=link_rel,
+        icon=icon, logo=logo, logo_name=logo_name, logo_with_name=logo_with_name, image=image, link_rel=link_rel,
         site=site, press=press, nav=NAV, categories=CATEGORIES, posts=posts,
         css_v=file_hash(ROOT / "styles.css"), js_v=file_hash(ROOT / "script.js"),
         radar_js_v=file_hash(ROOT / "assets" / "radar.js") if (ROOT / "assets" / "radar.js").exists() else "0",

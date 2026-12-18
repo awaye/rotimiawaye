@@ -1,23 +1,23 @@
 title: AI Governance and Safety
-description: "AI governance, safety and policy work by Rotimi Awaye, including the Before We Press Play framework and The Illusions of AI series."
+description: "AI governance, safety and policy work by Rotimi Awaye, including Before We Press Play, Elon University contributions and The Illusions of AI."
 category: governance
 head:
   num: "01"
   title: Governance
-  lead: "AI governance, safety and policy, and how institutions adopt AI without handing over responsibility."
-  text: "Most organisations do not fail at AI governance because they dislike rules. They fail because the rules arrive too late, buried in long statutes, after a tool is already live. My work moves those decisions to before launch."
+  lead: "AI governance, safety and policy, built for the people who have to live with the decisions."
+  text: "A rule in a PDF protects nobody. Most organisations meet their AI rules too late, after a tool is already live. My work moves those decisions before launch, and trains the staff who carry them out."
 focus:
   title: Focus areas
   items:
     - { icon: scale, title: AI governance, text: "Who decides how AI is used in schools, organisations and public life, and on what terms." }
     - { icon: shield-check, title: AI safety, text: "Anticipating harm before deployment, including safety in education settings." }
-    - { icon: file-text, title: Policy, text: "AI and digital policy, with a focus on Africa." }
-    - { icon: route, title: Responsible adoption, text: "Institutional readiness, stakeholder engagement and a practical path from pilot to practice." }
+    - { icon: file-text, title: Policy, text: "AI and digital policy across European frameworks and African realities." }
+    - { icon: route, title: Responsible adoption, text: "Institutional readiness, staff training and a working path from pilot to daily practice." }
 framework:
   title: Before We Press Play
   statement: "Before we press play, what could go wrong, what must remain human, and who is responsible?"
-  text: "An 8-step AI decision framework for organisations and product teams. Version 1.0 is published under CC BY 4.0 and archived on Zenodo (DOI 10.5281/zenodo.24854453)."
-  link_label: "Download the free framework"
+  text: "An open 8-step AI decision framework mapping 390 requirements across 11 laws and standards, tested against two real cases (BCM and Quanta AI). Version 1.0 is free under CC BY 4.0 on Zenodo (DOI 10.5281/zenodo.24854453)."
+  link_label: "Get the free framework"
   link: "/before-we-press-play/#download"
   zenodo_label: "Read on Zenodo"
   zenodo_link: "https://doi.org/10.5281/zenodo.24854453"
@@ -27,17 +27,17 @@ illusions:
   title: The Illusions of AI
   link_label: See the whole series
   link: /governance/illusions-of-ai/
-  note: "A series calling out the dangers of AI: what it does to how we learn, how we connect, what we believe is real, and what we assume is safe."
+  note: "Four essays calling out the dangers of AI: what it does to learning, human connection, shared reality, and assumed safety."
   items:
     - { icon: book-open, title: The Illusion of Learning, text: "August 2025. What AI does to learning, drawing on MIT research into AI-assisted cognition.", link: "/governance/illusions-of-ai/learning/" }
     - { icon: messages-square, title: The Illusion of Connection, text: "January 2026. The risk of people replacing real human connection with AI.", link: "/governance/illusions-of-ai/connection/" }
-    - { icon: newspaper, title: The Illusion of Reality, text: "August 2026. Synthetic media, and the false belief that what we see and hear online maps to what is actually happening.", link: "/governance/illusions-of-ai/reality/" }
+    - { icon: newspaper, title: The Illusion of Reality, text: "August 2026. Synthetic media, and the false belief that what we see and hear online maps to what actually happened.", link: "/governance/illusions-of-ai/reality/" }
     - { icon: shield-check, title: The Illusion of Safety, text: "December 2026. The OpenAI and Hugging Face incident, and why safeguards fail when they sit where the risk is not.", link: "/governance/illusions-of-ai/safety/" }
 research:
-  title: "More governance work"
+  title: "Published proof and briefings"
   items:
-    - { icon: book-open, title: "AI Governance, Policy and Safety: A Practical Guide", text: "Plain-English definitions of 76 core terms, laws and standards across European and African practice.", link: "/governance/guide/" }
     - { icon: globe, title: "Elon University: Building a Human Resilience Infrastructure for the AI Age", text: "Invited contributing expert (one of 386 global experts, March 2026). Featured Chapter 6 essay on African realities, AI literacy and protecting human agency.", link: "https://imaginingthedigitalfuture.org/as-we-say-in-africa-when-two-elephants-fight-the-grass-suffers-as-ai-advances-there-will-be-pushback-pain-and-correction-before-real-stability-emerges/" }
+    - { icon: book-open, title: "AI Governance, Policy and Safety: A Practical Guide", text: "Plain-English definitions of 76 core terms, laws and standards across European and African practice.", link: "/governance/guide/" }
     - { icon: presentation, title: The 2026 AI Governance Playbook, text: "A video conversation with Olabimpe Afolabi, Partner at KPMG Nigeria, on practical AI governance for African leaders.", link: "https://www.youtube.com/watch?v=TGoPt5TTjnc" }
     - { icon: landmark, title: AI policy and safety in education, text: "The policy and safety programme at the AI for Africa's Education Summit, Lagos 2026.", link: "/education/" }
   study_label: Study and certification
@@ -53,4 +53,4 @@ bridge:
   link: /education/
 closing:
   heading: "Let's talk."
-  text: "Policy, advisory or research on AI governance and responsible adoption."
+  text: "A governance role, advisory work, research or a talk on AI governance and responsible adoption."

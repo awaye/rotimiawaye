@@ -22,15 +22,6 @@
       </div>
     </section>
 
-    <section class="section section-space">
-      <div class="wrap split">
-        <h2 class="split-title"{{ ed('words.title') }}>{{ page.words.title }}</h2>
-        <div class="split-body">
-          <p class="statement"{{ ed('words.text') }}>{{ page.words.text }}</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section">
       <div class="wrap split">
         <h2 class="split-title"{{ ed('selected.title') }}>{{ page.selected.title }}</h2>
@@ -98,11 +89,15 @@
     <section class="section" id="press">
       <div class="wrap split">
         <h2 class="split-title"{{ ed('press.title') }}>{{ page.press.title }}</h2>
-        <ul class="tiles tiles-logos">
+        <ul class="tiles tiles-wide press-cards">
           {% for t in press["items"] %}
           <li class="tile{% if t.get('link') %} has-link{% endif %}">
-            {% if t.get('link') %}<a class="tile-link" href="{{ t.link }}"{{ link_rel(t.link) }} aria-label="{{ t.text }}">{% endif %}
-            <span class="mark">{{ logo(t.logo, true) }}</span>
+            {% if t.get('link') %}<a class="tile-link" href="{{ t.link }}"{{ link_rel(t.link) }}>{% endif %}
+            <div class="press-card-top">
+              <span class="press-card-logo">{{ logo(t.logo, true) }}</span>
+              {% if t.get('link') %}<span class="press-card-arrow" aria-hidden="true">&nearr;</span>{% endif %}
+            </div>
+            {% if t.get('text') %}<p>{{ t.text }}</p>{% endif %}
             {% if t.get('link') %}</a>{% endif %}
           </li>
           {% endfor %}

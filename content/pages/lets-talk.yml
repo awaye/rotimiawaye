@@ -7,7 +7,7 @@ head:
 ways:
   title: Ways to work with me
   items:
-    - { icon: user, title: Roles, text: "AI governance, policy and AI in education roles, remote or from Gothenburg. I have full right to work in Sweden.", link: "" }
+    - { icon: user, title: Roles, text: "AI governance, policy and AI in education roles, remote or hybrid from Gothenburg, Sweden (EU work eligible).", link: "" }
     - { icon: compass, title: Advisory and consulting, text: "AI adoption and governance for organisations in Africa and Europe: a Before We Press Play review, an EU AI Act readiness check, or a rollout plan your staff can follow.", link: "" }
     - { icon: presentation, title: Training and workshops, text: "AI literacy and governance training for teams, teachers and leaders.", link: "" }
     - { icon: mic, title: Speaking, text: "Conferences, panels and podcasts on AI governance, AI safety and AI in education.", link: "" }

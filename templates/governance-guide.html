@@ -7,13 +7,12 @@
     <section class="page-head guide-head">
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/governance/">Governance</a></li><li><span aria-current="page">Guide</span></li></ol></nav>
-        <p class="page-num">{{ page.head.num }}</p>
+        <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
         <h1>{{ page.head.title }}</h1>
         <p class="lead">{{ page.head.lead }}</p>
         {% if page.head.get('text') %}<p class="page-text guide-sublink">{{ page.head.text | mdi }}</p>{% endif %}
         <p class="guide-notice">{{ page.notice }}</p>
       </div>
-      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
     </section>
 
     <section class="section guide-section" id="terms">

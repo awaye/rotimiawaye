@@ -438,11 +438,11 @@
       return;
     }
 
-    var dirAttr = e.target.closest('#dir-attr-pills .radar-chip');
+    var dirAttr = e.target.closest('#dir-attr-pills .guide-pill, #dir-attr-pills .radar-chip');
     if (dirAttr) {
       state.dirAttr = dirAttr.getAttribute('data-attr') || 'all';
       state.dirLimit = 30;
-      document.querySelectorAll('#dir-attr-pills .radar-chip').forEach(function (b) {
+      document.querySelectorAll('#dir-attr-pills .guide-pill, #dir-attr-pills .radar-chip').forEach(function (b) {
         var act = b === dirAttr;
         b.classList.toggle('active', act);
         b.setAttribute('aria-pressed', String(act));
@@ -482,6 +482,14 @@
     });
   }
 
+  var feedRegionSel = document.getElementById('radar-region-select');
+  if (feedRegionSel) {
+    feedRegionSel.addEventListener('change', function () {
+      state.feedRegion = feedRegionSel.value || 'all';
+      renderFeed();
+    });
+  }
+
   var feedReset = document.getElementById('radar-feed-reset');
   if (feedReset) {
     feedReset.addEventListener('click', function () {
@@ -489,6 +497,7 @@
       state.feedTopic = 'all';
       state.feedRegion = 'all';
       if (feedSearch) feedSearch.value = '';
+      if (feedRegionSel) feedRegionSel.value = 'all';
       document.querySelectorAll('#radar-topic-pills .guide-pill').forEach(function (b) {
         var isAll = b.getAttribute('data-topic') === 'all';
         b.classList.toggle('active', isAll);
@@ -507,6 +516,15 @@
   if (dirSearch) {
     dirSearch.addEventListener('input', function () {
       state.dirQuery = dirSearch.value || '';
+      state.dirLimit = 30;
+      renderDirectory();
+    });
+  }
+
+  var dirGroupSel = document.getElementById('dir-group-select');
+  if (dirGroupSel) {
+    dirGroupSel.addEventListener('change', function () {
+      state.dirGroup = dirGroupSel.value || 'all';
       state.dirLimit = 30;
       renderDirectory();
     });
@@ -538,13 +556,14 @@
       state.dirRegion = 'all';
       state.dirLimit = 30;
       if (dirSearch) dirSearch.value = '';
+      if (dirGroupSel) dirGroupSel.value = 'all';
       if (dirRegionSel) dirRegionSel.value = 'all';
       document.querySelectorAll('#dir-group-pills .guide-pill').forEach(function (b) {
         var isAll = b.getAttribute('data-group') === 'all';
         b.classList.toggle('active', isAll);
         b.setAttribute('aria-pressed', String(isAll));
       });
-      document.querySelectorAll('#dir-attr-pills .radar-chip').forEach(function (b) {
+      document.querySelectorAll('#dir-attr-pills .guide-pill, #dir-attr-pills .radar-chip').forEach(function (b) {
         var isAll = b.getAttribute('data-attr') === 'all';
         b.classList.toggle('active', isAll);
         b.setAttribute('aria-pressed', String(isAll));

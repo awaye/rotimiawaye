@@ -5,25 +5,44 @@
 {% endblock %}
 {% block content %}
     {% set hero = page.hero %}
-    {% set cutout = image(hero.image, (700, 1100)) %}
+    {% set portrait = image(hero.image, (640, 1080)) %}
     <section class="hero">
-      <div class="hero-copy">
-        <h1 class="hero-name"><span{{ ed('hero.name') }}>{{ hero.name }}</span> <span class="hero-descriptor"{{ ed('hero.descriptor') }}>{{ hero.descriptor }}</span></h1>
-        <p class="hero-display"><span{{ ed('hero.headline_top') }}>{{ hero.headline_top }}</span><br><span{{ ed('hero.headline_bottom') }}>{{ hero.headline_bottom }}</span></p>
-        <p class="hero-ask"{{ ed('hero.subline') }}>{{ hero.subline }}</p>
-        <p class="hero-text"{{ ed('hero.text') }}>{{ hero.text }}</p>
-        <div class="cta-row">
-          <a class="btn btn-spark" href="{{ hero.button_link }}"{{ ed('hero.button') }}>{{ hero.button }}</a>
-          {% if hero.secondary_button %}
-          <a class="btn btn-outline" href="{{ hero.secondary_link | default('/' ~ cta_path ~ '/') }}"{{ ed('hero.secondary_button') }}>{{ hero.secondary_button }}</a>
-          {% endif %}
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="ami-mark" aria-hidden="true"></span>
+            <span class="hero-name-text"{{ ed('hero.name') }}>{{ hero.name }}</span>
+            <span class="hero-sep" aria-hidden="true">&middot;</span>
+            <span class="hero-descriptor"{{ ed('hero.descriptor') }}>{{ hero.descriptor }}</span>
+          </p>
+          <h1 class="hero-display"><span{{ ed('hero.headline_top') }}>{{ hero.headline_top }}</span> <span{{ ed('hero.headline_bottom') }}>{{ hero.headline_bottom }}</span></h1>
+          {% if hero.subline %}<p class="hero-ask"{{ ed('hero.subline') }}>{{ hero.subline }}</p>{% endif %}
+          <p class="hero-text"{{ ed('hero.text') }}>{{ hero.text }}</p>
+          <div class="cta-row">
+            <a class="btn btn-spark" href="{{ hero.button_link }}"{{ ed('hero.button') }}>{{ hero.button }}</a>
+            {% if hero.secondary_button %}
+            <a class="btn btn-outline" href="{{ hero.secondary_link | default('/before-we-press-play/') }}"{{ ed('hero.secondary_button') }}>{{ hero.secondary_button }}</a>
+            {% endif %}
+          </div>
+          {% if hero.note %}<p class="hero-note"{{ ed('hero.note') }}>{{ hero.note }}</p>{% endif %}
         </div>
-        {% if hero.note %}<p class="hero-note"{{ ed('hero.note') }}>{{ hero.note }}</p>{% endif %}
-      </div>
 
-      <div class="hero-figure">
-        <img class="hero-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
-        <img class="hero-person" src="{{ cutout.src }}" srcset="{{ cutout.srcset }}" sizes="(max-width: 860px) 80vw, 580px" width="{{ cutout.width }}" height="{{ cutout.height }}" alt="{{ hero.image_alt }}" fetchpriority="high"{{ ed_img('hero.image', 'hero.image_alt') }}>
+        <figure class="hero-portrait">
+          <img src="{{ portrait.src }}" srcset="{{ portrait.srcset }}" sizes="(max-width: 860px) 92vw, 440px" width="{{ portrait.width }}" height="{{ portrait.height }}" alt="{{ hero.image_alt }}" fetchpriority="high"{{ ed_img('hero.image', 'hero.image_alt') }}>
+        </figure>
+      </div>
+    </section>
+
+    <section class="press" aria-labelledby="press-label">
+      <div class="wrap press-row">
+        <p class="press-label" id="press-label"{{ ed('label', file='content/press.yml') }}>{{ press.label }}</p>
+        <ul class="press-list">
+          {% for p in press["items"][:6] %}
+          <li>
+            {% if p.link %}<a class="press-logo-link" href="{{ p.link }}"{{ link_rel(p.link) }} title="{{ p.text }}">{{ logo(p.logo, true, true) }}</a>{% else %}<span class="press-logo-link">{{ logo(p.logo, true, true) }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
       </div>
     </section>
 
@@ -49,6 +68,8 @@
       </div>
     </section>
 
+    {% set aaes_img = image('/assets/photos/aaes-keynote.webp', (720, 1280)) %}
+    {% set benin_img = image('/assets/photos/benin-translator.webp', (720, 1280)) %}
     <section class="section section-space">
       <div class="wrap">
         <h2 class="section-title"{{ ed('proof.title') }}>{{ page.proof.title }}</h2>
@@ -58,31 +79,13 @@
           <li>{{ m.badge(f.icon) }}<strong{{ ed('facts[' ~ i ~ '].value') }}>{{ f.value }}</strong><span{{ ed('facts[' ~ i ~ '].label') }}>{{ f.label }}</span></li>
           {% endfor %}
         </ul>
-      </div>
-    </section>
-
-    <section class="press" aria-labelledby="press-label">
-      <div class="wrap press-row">
-        <p class="press-label" id="press-label"{{ ed('label', file='content/press.yml') }}>{{ press.label }}</p>
-        {% set unique_press = [] %}
-        {% set seen = [] %}
-        {% for p in press["items"] if p.logo not in seen %}
-          {% set _ = seen.append(p.logo) %}
-          {% set _ = unique_press.append(p) %}
-        {% endfor %}
-        <div class="press-marquee">
-          <div class="press-track">
-            <ul class="press-list">
-              {% for p in unique_press %}
-              <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }}>{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
-              {% endfor %}
-            </ul>
-            <ul class="press-list press-list-dup" aria-hidden="true">
-              {% for p in unique_press %}
-              <li>{% if p.link %}<a href="{{ p.link }}"{{ link_rel(p.link) }} tabindex="-1">{{ logo(p.logo, true) }}</a>{% else %}{{ logo(p.logo, true) }}{% endif %}</li>
-              {% endfor %}
-            </ul>
-          </div>
+        <div class="action-grid">
+          <figure class="editorial-photo">
+            <img src="{{ aaes_img.src }}" srcset="{{ aaes_img.srcset }}" sizes="(max-width: 860px) 92vw, 560px" width="{{ aaes_img.width }}" height="{{ aaes_img.height }}" alt="Rotimi Awaye speaking on stage at the AI for Africa's Education Summit in Lagos" loading="lazy">
+          </figure>
+          <figure class="editorial-photo">
+            <img src="{{ benin_img.src }}" srcset="{{ benin_img.srcset }}" sizes="(max-width: 860px) 92vw, 560px" width="{{ benin_img.width }}" height="{{ benin_img.height }}" alt="Rotimi Awaye delivering AI training in Cotonou, Benin alongside a French translator" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
@@ -90,9 +93,11 @@
     {% if posts %}
     <section class="section">
       <div class="wrap">
-        <h2 class="section-title">Latest publications</h2>
+        <div class="sec-bar">
+          <h2 class="section-title">Latest publications</h2>
+          <a class="arrow-link" href="/publications/">All publications</a>
+        </div>
         {{ m.post_list(posts[:3]) }}
-        <p><a class="arrow-link" href="/publications/">All publications</a></p>
       </div>
     </section>
     {% endif %}

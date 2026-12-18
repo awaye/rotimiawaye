@@ -3,7 +3,7 @@
 {% block content %}
     <section class="page-head">
       <div class="wrap">
-        <p class="page-num"{{ ed('head.num') }}>{{ page.head.num }}</p>
+        <p class="page-num"{{ ed('head.num') }}><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
         <h1{{ ed('head.title') }}>{{ page.head.title }}</h1>
         <p class="lead"{{ ed('head.lead') }}>{{ page.head.lead }}</p>
         <p class="meta-strip">
@@ -18,7 +18,6 @@
           <a class="btn btn-outline" href="{{ page.meta.doi_url }}"{{ link_rel(page.meta.doi_url) }}>{{ page.meta.zenodo_cta }}</a>
         </div>
       </div>
-      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
     </section>
 
     <section class="section">

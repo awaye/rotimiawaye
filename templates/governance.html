@@ -32,23 +32,23 @@
 
     <section class="section">
       <div class="wrap split">
-        <div>
-          <h2 class="split-title">{{ page.illusions.title }}</h2>
-          <p class="split-note">{{ page.illusions.note }}</p>
-          {% if page.illusions.get('link') %}<p class="split-note"><a href="{{ page.illusions.link }}">{{ page.illusions.link_label }}</a></p>{% endif %}
-        </div>
-        {{ m.rows(page.illusions["items"], true) }}
-      </div>
-    </section>
-
-    <section class="section section-space">
-      <div class="wrap split">
         <h2 class="split-title">{{ page.research.title }}</h2>
         <div class="split-body">
           {{ m.rows(page.research["items"], true) }}
           <p class="mini-label">{{ page.research.study_label }}</p>
           {{ m.tiles(page.research.study, true) }}
         </div>
+      </div>
+    </section>
+
+    <section class="section section-space">
+      <div class="wrap split">
+        <div>
+          <h2 class="split-title">{{ page.illusions.title }}</h2>
+          <p class="split-note">{{ page.illusions.note }}</p>
+          {% if page.illusions.get('link') %}<p class="split-note"><a href="{{ page.illusions.link }}">{{ page.illusions.link_label }}</a></p>{% endif %}
+        </div>
+        {{ m.rows(page.illusions["items"], true) }}
       </div>
     </section>
 

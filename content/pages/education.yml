@@ -8,7 +8,7 @@ head:
   text: "Teachers usually get the tool before anyone explains the rules. My education work starts there."
 thinking:
   title: My approach
-  quote: "Intelligence is more than the collection of facts or the mastery of modern tools. It is a conscious practice expressed through how we make decisions, how we relate to others, and how we choose to navigate our daily responsibilities."
+  quote: "A student who can get an essay out of ChatGPT has learned a tool. A student who can tell when that essay is wrong has learned to think. Intelligence education teaches the second."
   text: "I call it intelligence education: teaching people to think, decide and learn well alongside AI."
 questions:
   title: What I work on
@@ -27,17 +27,17 @@ project:
   download_link: "/assets/downloads/project-1m-district-iv-report.pdf"
 summit:
   title: "AI for Africa's Education Summit"
-  text: "In 2026 I convened the AI for Africa's Education Summit in Lagos. Educators, school leaders, students, edtech teams and policymakers met to work out how to teach and learn responsibly with AI."
+  text: "In 2026 I convened the AI for Africa's Education Summit in Lagos with UNILAG, Lagos State Education District IV and partner educator groups. Teachers, school leaders, students, edtech teams and policymakers met to work out how to teach and learn responsibly with AI."
   link_label: "Read The Guardian Nigeria's coverage"
   link: "https://guardian.ng/technology/tech/kini-ai-targets-1m-nigerians-for-training-by-2030/"
 training:
   title: Training
-  text: "15+ hands-on workshops, from a beginners' guide to AI to masterclasses on NotebookLM and Perplexity. Built for national youth camps, pre-service teachers, executives, corporate teams and community groups, with facilitator guides so local trainers can run them."
+  text: "I have trained over 1,500 educators, students and professionals through 15+ hands-on workshops, from beginners' AI literacy to masterclasses on NotebookLM and Perplexity. Each workshop includes a facilitator guide so local trainers can run it independently."
 publications:
   title: "Writing on learning"
   items:
     - { icon: audio-lines, title: The AI That Finally Came Full Circle for Learning, text: "What Google's NotebookLM Video Overviews mean for multimodal learning.", link: "" }
-    - { icon: newspaper, title: Kini AI Update, text: "A newsletter on AI adoption, tools and learning for educators and policymakers. More than 150 issues.", link: "" }
+    - { icon: newspaper, title: Kini AI Update, text: "A newsletter on AI adoption, tools and learning for educators and policymakers. Over 150 issues published.", link: "" }
   soon_label: ""
   soon_text: ""
 bridge:
@@ -47,4 +47,4 @@ bridge:
   link: /governance/
 closing:
   heading: "Let's talk."
-  text: "Training for your teachers or staff, a programme partnership, or a talk on AI in education."
+  text: "An AI in education role, staff or teacher training, a programme partnership, or a talk."

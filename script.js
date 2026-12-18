@@ -1,55 +1,66 @@
 (function () {
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('nav');
+  var header = document.querySelector('.site-header');
 
   function setMenu(open) {
+    if (!nav || !btn) return;
     nav.classList.toggle('open', open);
+    if (header) header.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', String(open));
     btn.textContent = open ? 'Close' : 'Menu';
   }
 
-  btn.addEventListener('click', function () {
-    setMenu(btn.getAttribute('aria-expanded') !== 'true');
-  });
-  nav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) setMenu(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
-  });
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      setMenu(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
+  }
 
-  var header = document.querySelector('.site-header');
-  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 24); }
+  // Dark / light theme toggle (defaults to Brand Guide dark mode)
+  var themeBtn = document.getElementById('themeToggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncThemeLabel() {
+    var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', cur === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      themeBtn.setAttribute('title', cur === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute('content', cur === 'dark' ? '#090B0E' : '#FAF9F7');
+    }
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('rotimi-theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+  }
+
+  function onScroll() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 16);
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  // Fade list items in as they scroll into view. Content stays visible without JS.
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.rows > li, .feature-list > li, .plain > li, .values > li, .clients > li');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    targets.forEach(function (el) {
-      el.classList.add('reveal');
-      io.observe(el);
-    });
-  }
-
   // The on-page editor is only fetched for someone who opened a page with ?edit.
-  // Everyone else downloads nothing extra.
   var wantsEdit = false;
   try {
     wantsEdit = /(^|[?&])edit(=|&|$)/.test(location.search) || sessionStorage.getItem('rotimi-edit') === '1';
-  } catch (e) { /* storage blocked: only ?edit works */ wantsEdit = /(^|[?&])edit(=|&|$)/.test(location.search); }
+  } catch (e) { wantsEdit = /(^|[?&])edit(=|&|$)/.test(location.search); }
   if (wantsEdit) {
     var v = document.querySelector('meta[name="edit-v"]');
     var s = document.createElement('script');
@@ -58,6 +69,7 @@
   }
 
   // Interactive search, pillar filter and copy-link buttons on /governance/guide/
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var guideControls = document.querySelector('[data-guide-controls]');
   if (guideControls) {
     var searchInput = document.getElementById('guide-search');

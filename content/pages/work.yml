@@ -1,9 +1,9 @@
 title: Work
-description: "Projects, advisory and case studies by Rotimi Awaye, from the Before We Press Play framework to Kini AI's Project 1 Million."
+description: "Projects, advisory and partnerships by Rotimi Awaye, including Before We Press Play and Kini AI's Project 1 Million."
 head:
   num: "04"
   title: Work
-  lead: "What I have built and done. For ways to work with me, see Let's Talk."
+  lead: "Projects, advisory work and partnerships. To work with me, send me a message."
 project:
   tag: Selected work
   title: "Kini AI's Project 1 Million"
@@ -29,7 +29,7 @@ advisory:
 framework:
   icon: shield-check
   title: Before We Press Play
-  text: "An open 8-step AI decision framework, tested against two real cases (BCM and Quanta AI) and archived on Zenodo."
+  text: "An open 8-step AI decision framework mapping 390 requirements across 11 laws and standards, tested against two real cases (BCM and Quanta AI) and archived on Zenodo."
   link_label: See the framework
   link: /before-we-press-play/
 speaking:
@@ -51,8 +51,7 @@ partnerships:
   tiles:
     - { logo: lagos-state, title: Education District IV pilot, text: "Training teachers, students and administrators on AI adoption in Lagos State schools." }
     - { logo: perplexity, title: AI Business Fellow, text: "One of 1,000 selected globally from about 50,000 applicants, advising on safe and practical enterprise AI use." }
-    - { logo: ai-in-nigeria, title: Community volunteer, text: "Community AI education initiatives, 2024 and 2026." }
     - { logo: ai-fellowship, title: "Chapter Director, Nigeria", text: "Leading the Nigeria chapter of The AI Fellowship, a global community." }
 closing:
   heading: "Let's talk."
-  text: "Advisory, training, speaking or a role."
+  text: "A role, advisory work, training or a talk."

@@ -2,7 +2,7 @@ title: Before We Press Play (v1.0)
 description: "An open 8-step AI adoption and governance framework for organisations and product teams. Free editable toolkit under CC BY 4.0."
 share_image: /assets/photos/og-bwpp.jpg
 head:
-  num: "Framework v1.0 · BWPP-OP1.0:1226"
+  num: "Framework v1.0"
   title: Before We Press Play
   lead: "An open 8-step decision framework for adopting and building AI without losing human agency."
 meta:
@@ -18,8 +18,8 @@ overview:
   statement: "Before we press play, what could go wrong, what must remain human, and who is responsible?"
   paragraphs:
     - "Most organisations do not fail at AI governance because they dislike rules. They fail because the rules arrive too late, buried inside 200-page statutes and disconnected spreadsheets after a tool is already live."
-    - "Before We Press Play sits in front of the laws and standards. It gives operational teams, founders, product leads and public bodies a single working sequence that takes 15 to 20 minutes for a low-risk internal tool and scales cleanly to High-Risk systems when the stakes rise."
-    - "One framework covers two tracks: adopting AI inside your own organisation (Track O), shipping an AI product to external users or clients (Track P), or doing both at once (Track OP)."
+    - "Before We Press Play sits in front of the laws and standards. It gives operational teams, founders, product leads and public bodies a single working sequence that takes 15 to 20 minutes for a low-risk internal tool and grows with the stakes, up to high-risk systems."
+    - "One framework covers two tracks: adopting AI inside your own organisation (Track O), shipping an AI product to external users or clients (Track P), or doing both at once (Track OP). I have tested it against two real cases, BCM and Quanta AI."
   boundary_label: "Boundary and licence."
   boundary_text: "Decision method only, not legal advice, conformity assessment or certification. Licensed under CC BY 4.0. Your completed Decision Records remain your own confidential property."
 steps:
@@ -36,10 +36,10 @@ steps:
 pack:
   title: What is in v1.0
   items:
-    - { icon: book-open, title: "Framework Manual (19 pages)", text: "Concise 8-step operational rules, Track O and Track P tables, plain-English Glossary, and Annexes A to D." }
-    - { icon: file-text, title: "Full Decision Record (5 pages)", text: "Clean, blank fillable template for Limited and High Risk initiatives across organisations, portfolios or products." }
-    - { icon: layers, title: "One-Page Brief (1 page)", text: "Standalone single-page record for simple Minimal-risk tools (15 to 20 minutes) or an executive summary of a Full Decision Record." }
-    - { icon: award, title: "Worked Example (1 page)", text: "Completed Minimal-risk brief for a fictional Swedish firm (KlaraGrid HandbokSearch) showing de-escalation by design, RACI ownership and a concrete kill switch." }
+    - { icon: book-open, title: "Framework Manual (19 pages)", text: "The 8 steps as operational rules, Track O and Track P tables, plain-English Glossary, and Annexes A to D." }
+    - { icon: file-text, title: "Full Decision Record (5 pages)", text: "A blank fillable template for limited-risk and high-risk initiatives across organisations, portfolios or products." }
+    - { icon: layers, title: "One-Page Brief (1 page)", text: "Standalone single-page record for minimal-risk tools (15 to 20 minutes) or an executive summary of a Full Decision Record." }
+    - { icon: award, title: "Worked Example (1 page)", text: "Completed minimal-risk brief for a fictional Swedish firm (KlaraGrid HandbokSearch) showing de-escalation by design, RACI ownership and a concrete kill switch." }
 standards:
   title: Built to work across borders
   statement: "390 requirements mapped across 11 laws and standards."
@@ -52,7 +52,7 @@ standards:
 download:
   title: Download the editable toolkit
   side_note: "Prefer the open-access PDF archive with no form? Download directly on Zenodo using DOI 10.5281/zenodo.24854453."
-  intro: "Enter your details below to unlock immediate download of the editable Word (.docx) templates, full v1.0 ZIP bundle, and PDF copies."
+  intro: "Enter your details to download the editable Word (.docx) templates, the full v1.0 ZIP bundle and PDF copies straight away."
   name_label: "Your name"
   email_label: "Work or personal email"
   org_label: "Organisation"
@@ -64,7 +64,7 @@ download:
     - "Education or public sector"
   updates_label: "Send me v1.1 updates and upcoming worked examples (optional; unsubscribe anytime)."
   privacy_note: "Your details are used only to send the toolkit and any updates you choose. Never sold. [Privacy notice](/privacy/)"
-  button: "Unlock editable toolkit"
+  button: "Get the editable toolkit"
 citation:
   title: Cite or adapt
   text: "Awaye, R. (2026). Before We Press Play (v1.0): An 8-Step AI Adoption and Governance Decision Framework (BWPP-OP1.0:1226). Zenodo. https://doi.org/10.5281/zenodo.24854453"

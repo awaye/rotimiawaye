@@ -7,7 +7,7 @@
     <section class="page-head guide-head radar-head">
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Radar</span></li></ol></nav>
-        <p class="page-num">{{ page.head.num }}</p>
+        <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
         <h1>{{ page.head.title }}</h1>
         <p class="lead">{{ page.head.lead }}</p>
         <p class="guide-notice">{{ page.notice }}</p>
@@ -21,7 +21,6 @@
           </button>
         </div>
       </div>
-      <img class="page-star" src="/assets/brand/graphic/star-orange.svg" alt="" width="223" height="228">
     </section>
 
     <!-- TAB 1: DAILY FEED & VIDEOS -->
@@ -30,32 +29,31 @@
         <div id="radar-video-zone" hidden></div>
 
         <div class="guide-controls radar-controls">
-          <div class="guide-toolbar">
+          <div class="radar-bar">
             <div class="guide-search-wrap">
               <label class="sr-only" for="radar-search">Search updates, countries, laws or sources</label>
-              <input id="radar-search" class="guide-search" type="search" placeholder="Search updates, countries, laws or sources..." autocomplete="off">
+              <input id="radar-search" class="guide-search" type="search" placeholder="Search updates, laws or sources..." autocomplete="off">
             </div>
             <div class="guide-pills" role="group" aria-label="Filter by topic" id="radar-topic-pills">
               <button type="button" class="guide-pill active" data-topic="all" aria-pressed="true">All</button>
-              <button type="button" class="guide-pill" data-topic="AI Governance" aria-pressed="false">AI Governance</button>
-              <button type="button" class="guide-pill" data-topic="AI in Education" aria-pressed="false">AI in Education</button>
-              <button type="button" class="guide-pill" data-topic="AI Safety" aria-pressed="false">AI Safety</button>
-              <button type="button" class="guide-pill" data-topic="AI Policy" aria-pressed="false">AI Policy</button>
+              <button type="button" class="guide-pill" data-topic="AI Governance" aria-pressed="false">Governance</button>
+              <button type="button" class="guide-pill" data-topic="AI in Education" aria-pressed="false">Education</button>
+              <button type="button" class="guide-pill" data-topic="AI Safety" aria-pressed="false">Safety</button>
+              <button type="button" class="guide-pill" data-topic="AI Policy" aria-pressed="false">Policy</button>
             </div>
+            <label class="sr-only" for="radar-region-select">Filter by region</label>
+            <select id="radar-region-select" class="radar-select">
+              <option value="all">All regions</option>
+              <option value="Global">Global</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+              <option value="Africa">Africa</option>
+              <option value="Asia-Pacific">Asia-Pacific</option>
+            </select>
           </div>
-          <div class="guide-subbar radar-subbar">
-            <div class="radar-region-pills" role="group" aria-label="Filter by region" id="radar-region-pills">
-              <button type="button" class="radar-chip active" data-region="all" aria-pressed="true">All regions</button>
-              <button type="button" class="radar-chip" data-region="Global" aria-pressed="false">Global</button>
-              <button type="button" class="radar-chip" data-region="Europe" aria-pressed="false">Europe</button>
-              <button type="button" class="radar-chip" data-region="North America" aria-pressed="false">North America</button>
-              <button type="button" class="radar-chip" data-region="Africa" aria-pressed="false">Africa</button>
-              <button type="button" class="radar-chip" data-region="Asia-Pacific" aria-pressed="false">Asia-Pacific</button>
-            </div>
-            <div class="guide-meta-bar">
-              <span class="guide-count" id="radar-feed-count" aria-live="polite">Loading curated updates...</span>
-              <span class="radar-updated" id="radar-updated"></span>
-            </div>
+          <div class="radar-status-row">
+            <span class="guide-count" id="radar-feed-count" aria-live="polite">Loading curated updates...</span>
+            <span class="radar-updated" id="radar-updated"></span>
           </div>
         </div>
 
@@ -82,45 +80,41 @@
     <section class="section guide-section radar-panel" id="panel-directory" role="tabpanel" aria-labelledby="tab-directory" hidden>
       <div class="wrap">
         <div class="radar-dir-intro">
-          <p>Compiled from the Institutions Register behind <a href="/before-we-press-play/">Before We Press Play</a> and <a href="/publications/what-181-ai-frameworks-agree-on/">What 181 AI governance frameworks actually agree on</a>. Every entry maps principles, concrete duties, legal force, lifecycle coverage and whose voice is missing.</p>
+          <p>Compiled from the Institutions Register behind <a href="/before-we-press-play/">Before We Press Play</a> and <a href="/publications/what-181-ai-frameworks-agree-on/">What 181 AI governance frameworks actually agree on</a>.</p>
         </div>
 
         <div class="guide-controls radar-controls">
-          <div class="guide-toolbar">
+          <div class="radar-bar">
             <div class="guide-search-wrap">
               <label class="sr-only" for="dir-search">Search 181+ policies, laws, standards or institutions</label>
-              <input id="dir-search" class="guide-search" type="search" placeholder="Search laws, standards, countries, bodies or principles..." autocomplete="off">
+              <input id="dir-search" class="guide-search" type="search" placeholder="Search laws, standards or bodies..." autocomplete="off">
             </div>
-            <div class="guide-pills" role="group" aria-label="Filter by group" id="dir-group-pills">
-              <button type="button" class="guide-pill active" data-group="all" aria-pressed="true">All</button>
-              <button type="button" class="guide-pill" data-group="Global bodies" aria-pressed="false">Global bodies</button>
-              <button type="button" class="guide-pill" data-group="Regional &amp; national" aria-pressed="false">Regional &amp; national</button>
-              <button type="button" class="guide-pill" data-group="Standards &amp; labs" aria-pressed="false">Standards &amp; labs</button>
-              <button type="button" class="guide-pill" data-group="Civil society &amp; faith" aria-pressed="false">Civil society &amp; faith</button>
+            <div class="guide-pills" role="group" aria-label="Quick filters" id="dir-attr-pills">
+              <button type="button" class="guide-pill active" data-attr="all" aria-pressed="true">All</button>
+              <button type="button" class="guide-pill" data-attr="Binding" aria-pressed="false">Binding law</button>
+              <button type="button" class="guide-pill" data-attr="education" aria-pressed="false">Education</button>
             </div>
+            <label class="sr-only" for="dir-group-select">Filter by category</label>
+            <select id="dir-group-select" class="radar-select">
+              <option value="all">All categories</option>
+              <option value="Global bodies">Global bodies</option>
+              <option value="Regional & national">Regional &amp; national</option>
+              <option value="Standards & labs">Standards &amp; labs</option>
+              <option value="Civil society & faith">Civil society &amp; faith</option>
+            </select>
+            <label class="sr-only" for="dir-region-select">Filter by region</label>
+            <select id="dir-region-select" class="radar-select">
+              <option value="all">All regions</option>
+              <option value="Global">Global</option>
+              <option value="Europe">Europe</option>
+              <option value="Africa">Africa</option>
+              <option value="North America">North America</option>
+              <option value="Asia-Pacific">Asia-Pacific</option>
+              <option value="Latin America">Latin America</option>
+            </select>
           </div>
-
-          <div class="guide-subbar radar-subbar">
-            <div class="radar-region-pills" role="group" aria-label="Quick attribute filters" id="dir-attr-pills">
-              <button type="button" class="radar-chip active" data-attr="all" aria-pressed="true">All types</button>
-              <button type="button" class="radar-chip" data-attr="Binding" aria-pressed="false">Binding law</button>
-              <button type="button" class="radar-chip" data-attr="Voluntary" aria-pressed="false">Voluntary</button>
-              <button type="button" class="radar-chip" data-attr="education" aria-pressed="false">AI in Education</button>
-              <button type="button" class="radar-chip" data-attr="FULL" aria-pressed="false">Full analysis (103+)</button>
-            </div>
-            <div class="radar-dir-right">
-              <label class="sr-only" for="dir-region-select">Filter by region</label>
-              <select id="dir-region-select" class="radar-select">
-                <option value="all">All regions</option>
-                <option value="Global">Global</option>
-                <option value="Europe">Europe</option>
-                <option value="Africa">Africa</option>
-                <option value="North America">North America</option>
-                <option value="Asia-Pacific">Asia-Pacific</option>
-                <option value="Latin America">Latin America</option>
-              </select>
-              <span class="guide-count" id="dir-count" aria-live="polite">Loading directory...</span>
-            </div>
+          <div class="radar-status-row">
+            <span class="guide-count" id="dir-count" aria-live="polite">Loading directory...</span>
           </div>
         </div>
 
