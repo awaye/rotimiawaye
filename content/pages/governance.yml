@@ -5,7 +5,7 @@ head:
   num: "01"
   title: Governance
   lead: "AI governance, safety and policy, built for the people who have to live with the decisions."
-  text: "A rule in a PDF protects nobody. Most organisations meet their AI rules too late, after a tool is already live. My work moves those decisions before launch, and trains the staff who carry them out."
+  text: "A rule in a PDF protects nobody. I move AI decisions before launch, and train the staff who carry them out."
 focus:
   title: Focus areas
   items:
@@ -16,7 +16,7 @@ focus:
 framework:
   title: Before We Press Play
   statement: "Before we press play, what could go wrong, what must remain human, and who is responsible?"
-  text: "An open 8-step AI decision framework mapping 390 requirements across 11 laws and standards, tested against two real cases (BCM and Quanta AI). Version 1.0 is free under CC BY 4.0 on Zenodo (DOI 10.5281/zenodo.24854453)."
+  text: "An open 8-step framework mapping 390 requirements across 11 laws and standards, tested on BCM and Quanta AI. Free under CC BY 4.0 on Zenodo."
   link_label: "Get the free framework"
   link: "/before-we-press-play/#download"
   zenodo_label: "Read on Zenodo"

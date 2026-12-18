@@ -6,7 +6,7 @@ hero:
   headline_top: "AI governance is an"
   headline_bottom: "education problem."
   subline: ""
-  text: "A rule in a PDF protects nobody. I turn the EU AI Act and ISO 42001 into practical decisions and training teams actually use, across Europe and Africa."
+  text: "A rule in a PDF protects nobody. I turn the EU AI Act and ISO 42001 into decisions and training teams actually use, across Europe and Africa."
   button: "Send me a message"
   button_link: /lets-talk/
   secondary_button: "Before We Press Play"
@@ -16,10 +16,10 @@ hero:
   image_alt: "Rotimi Awaye in a navy blazer and white shirt against a dark studio backdrop"
 intro:
   title: Two halves of the same gap
-  statement: "AI reaches people long before anyone explains the rules. I work on the decisions institutions make before launch, and the judgement staff need once a tool is live, bringing an African lens most policy rooms still miss."
+  statement: "AI reaches people long before anyone explains the rules. I work on both sides: pre-launch governance and staff training, bringing an African lens most policy rooms miss."
 lanes:
-  - { icon: scale, tag: Governance, name: "AI governance, safety and policy", text: "EU AI Act and ISO 42001 translated into pre-launch decisions. Home of Before We Press Play and The Illusions of AI.", link: /governance/ }
-  - { icon: graduation-cap, tag: Education, name: "AI literacy and AI in education", text: "Training teachers, students and professionals to use AI with judgement. Home of Kini AI's Project 1 Million.", link: /education/ }
+  - { icon: scale, tag: Governance, name: "AI governance, safety and policy", text: "EU AI Act and ISO 42001 turned into pre-launch decisions. Home of Before We Press Play and The Illusions of AI.", link: /governance/ }
+  - { icon: graduation-cap, tag: Education, name: "AI literacy and AI in education", text: "Training teachers, students and staff to use AI with judgement. Home of Kini AI's Project 1 Million.", link: /education/ }
 proof:
   title: The work so far
 facts:
@@ -27,9 +27,22 @@ facts:
   - { icon: globe, value: "1 of 386", label: "invited global experts in Elon University's 2026 human resilience report" }
   - { icon: clock, value: "15+", label: "years running education and leadership programmes across 10 countries" }
   - { icon: award, value: "Top 1,000", label: "of about 50,000 applicants, Perplexity AI Business Fellow" }
+testimonials:
+  title: From the room
+  summary: "Rated 4.5 out of 5 across 50 workshop feedback forms. Every respondent said they would recommend the training."
+  items:
+    - quote: "Mr Rotimi's emphasis on using AI tools as a learning partner, instead of leaving the entire writing process to the AI."
+      role: "Assistant Speech Therapist"
+      org: "Special Needs Education"
+    - quote: "The practical examples being shared made the concepts easy to understand and apply, showing me exactly how I could use them in real situations."
+      role: "Brand Designer"
+      org: "Growthhub Communications"
+    - quote: "We also need our own intelligence to help the system to work. If you don't give it the right instruction, it's going to just work anyhow."
+      role: "Secondary School Teacher"
+      org: "Lagos State Education District IV"
 about:
   title: "About me, briefly"
-  text: "I am Rotimi, co-founder and CEO of [Kini AI](https://www.kini-ai.com), based in Gothenburg, Sweden. I partner with organisations, schools and policy teams across Europe and Africa."
+  text: "I am Rotimi, co-founder and CEO of [Kini AI](https://www.kini-ai.com) in Gothenburg, Sweden. I work with organisations, schools and policy teams across Europe and Africa."
   link_label: More about me
 closing:
   heading: "Let's talk."

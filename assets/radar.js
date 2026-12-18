@@ -11,6 +11,7 @@
     feedTopic: 'all',
     feedRegion: 'all',
     feedQuery: '',
+    feedLimit: 12,
     dirGroup: 'all',
     dirAttr: 'all',
     dirRegion: 'all',
@@ -158,17 +159,16 @@
     var updatedEl = document.getElementById('radar-updated');
     var emptyEl = document.getElementById('radar-feed-empty');
     var emptyMsg = document.getElementById('radar-feed-empty-msg');
-    var tabCount = document.getElementById('feed-tab-count');
+    var moreWrap = document.getElementById('radar-feed-more-wrap');
 
-    if (tabCount) tabCount.textContent = items.length ? String(items.length) : '';
     if (updatedEl) {
       updatedEl.textContent = state.newsData.updated_at ? 'Updated ' + formatShortDate(state.newsData.updated_at) : '';
     }
 
     if (!items.length) {
       feedList.innerHTML = '';
-      if (countEl) countEl.textContent = '0 published updates yet';
-      if (emptyMsg) emptyMsg.textContent = 'The first hand-reviewed updates will appear here shortly. Meanwhile, browse the 181-instrument Policy Directory.';
+      if (moreWrap) moreWrap.hidden = true;
+      if (emptyMsg) emptyMsg.textContent = 'Hand-reviewed updates will appear here shortly. Meanwhile, browse the 181-instrument Policy Directory.';
       if (emptyEl) emptyEl.hidden = false;
       var resetBtn = document.getElementById('radar-feed-reset');
       if (resetBtn) resetBtn.hidden = true;
@@ -186,25 +186,25 @@
       return topicOk && regionOk && qOk;
     });
 
-    if (countEl) {
-      countEl.textContent = 'Showing ' + filtered.length + ' of ' + items.length + (items.length === 1 ? ' update' : ' updates');
-    }
-
     var resetBtnEl = document.getElementById('radar-feed-reset');
     if (resetBtnEl) resetBtnEl.hidden = false;
 
     if (!filtered.length) {
       feedList.innerHTML = '';
+      if (moreWrap) moreWrap.hidden = true;
       if (emptyMsg) emptyMsg.textContent = 'No matching updates found.';
       if (emptyEl) emptyEl.hidden = false;
       return;
     }
     if (emptyEl) emptyEl.hidden = true;
 
-    // Group by published_date descending (FutureTools-style day headings)
+    var shown = filtered.slice(0, state.feedLimit);
+    if (moreWrap) moreWrap.hidden = filtered.length <= state.feedLimit;
+
+    // Group by published_date descending
     var groups = [];
     var byDate = {};
-    filtered.forEach(function (it) {
+    shown.forEach(function (it) {
       var dk = it.published_date || 'Recent';
       if (!byDate[dk]) {
         byDate[dk] = [];
@@ -490,12 +490,21 @@
     });
   }
 
+  var feedMore = document.getElementById('radar-feed-more');
+  if (feedMore) {
+    feedMore.addEventListener('click', function () {
+      state.feedLimit += 12;
+      renderFeed();
+    });
+  }
+
   var feedReset = document.getElementById('radar-feed-reset');
   if (feedReset) {
     feedReset.addEventListener('click', function () {
       state.feedQuery = '';
       state.feedTopic = 'all';
       state.feedRegion = 'all';
+      state.feedLimit = 12;
       if (feedSearch) feedSearch.value = '';
       if (feedRegionSel) feedRegionSel.value = 'all';
       document.querySelectorAll('#radar-topic-pills .guide-pill').forEach(function (b) {

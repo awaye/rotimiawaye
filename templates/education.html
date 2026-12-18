@@ -4,13 +4,19 @@
     {{ m.page_head(page.head) }}
 
     {% set summit_img = image('/assets/photos/aaes-keynote.webp', (720, 1280)) %}
+    {% set crowd_img = image('/assets/photos/aaes-unipod-crowd.webp', (720, 1280)) %}
     <section class="section">
       <div class="wrap split">
         <h2 class="split-title">{{ page.summit.title }}</h2>
         <div class="split-body">
-          <figure class="editorial-photo">
-            <img src="{{ summit_img.src }}" srcset="{{ summit_img.srcset }}" sizes="(max-width: 860px) 92vw, 720px" width="{{ summit_img.width }}" height="{{ summit_img.height }}" alt="Rotimi Awaye speaking at the AI for Africa's Education Summit in Lagos" fetchpriority="high">
-          </figure>
+          <div class="action-grid action-grid-tight">
+            <figure class="editorial-photo">
+              <img src="{{ summit_img.src }}" srcset="{{ summit_img.srcset }}" sizes="(max-width: 860px) 92vw, 390px" width="{{ summit_img.width }}" height="{{ summit_img.height }}" alt="Rotimi Awaye speaking at the AI for Africa's Education Summit in Lagos" fetchpriority="high">
+            </figure>
+            <figure class="editorial-photo">
+              <img src="{{ crowd_img.src }}" srcset="{{ crowd_img.srcset }}" sizes="(max-width: 860px) 92vw, 390px" width="{{ crowd_img.width }}" height="{{ crowd_img.height }}" alt="Rotimi Awaye with secondary school students and youth participants inside the AI UniPod at the University of Lagos" fetchpriority="high">
+            </figure>
+          </div>
           <p class="statement">{{ page.summit.text }}</p>
           {% if page.summit.link %}<p><a class="arrow-link" href="{{ page.summit.link }}"{{ link_rel(page.summit.link) }}>{{ page.summit.link_label }}</a></p>{% endif %}
         </div>
@@ -55,10 +61,14 @@
       </div>
     </section>
 
+    {% set hall_img = image('/assets/photos/aaes-room.webp', (720, 1280)) %}
     <section class="section">
       <div class="wrap split">
         <h2 class="split-title">{{ page.training.title }}</h2>
         <div class="split-body">
+          <figure class="editorial-photo">
+            <img src="{{ hall_img.src }}" srcset="{{ hall_img.srcset }}" sizes="(max-width: 860px) 92vw, 720px" width="{{ hall_img.width }}" height="{{ hall_img.height }}" alt="Rotimi Awaye addressing students and teachers in a full lecture hall at the University of Lagos" loading="lazy">
+          </figure>
           <p>{{ page.training.text }}</p>
         </div>
       </div>

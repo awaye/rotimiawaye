@@ -27,12 +27,12 @@ project:
   download_link: "/assets/downloads/project-1m-district-iv-report.pdf"
 summit:
   title: "AI for Africa's Education Summit"
-  text: "In 2026 I convened the AI for Africa's Education Summit in Lagos with UNILAG, Lagos State Education District IV and partner educator groups. Teachers, school leaders, students, edtech teams and policymakers met to work out how to teach and learn responsibly with AI."
+  text: "In 2026 I convened the AI for Africa's Education Summit in Lagos with UNILAG and Lagos State Education District IV, bringing teachers, students and policymakers into the same room."
   link_label: "Read The Guardian Nigeria's coverage"
   link: "https://guardian.ng/technology/tech/kini-ai-targets-1m-nigerians-for-training-by-2030/"
 training:
   title: Training
-  text: "I have trained over 1,500 educators, students and professionals through 15+ hands-on workshops, from beginners' AI literacy to masterclasses on NotebookLM and Perplexity. Each workshop includes a facilitator guide so local trainers can run it independently."
+  text: "Over 1,500 teachers, students and professionals trained across 15+ hands-on workshops. Every workshop includes a facilitator guide so local trainers can run it without me."
 publications:
   title: "Writing on learning"
   items:

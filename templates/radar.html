@@ -10,11 +10,10 @@
         <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
         <h1>{{ page.head.title }}</h1>
         <p class="lead">{{ page.head.lead }}</p>
-        <p class="guide-notice">{{ page.notice }}</p>
 
         <div class="radar-tabs" role="tablist" aria-label="Radar sections">
           <button type="button" class="radar-tab active" role="tab" id="tab-feed" aria-selected="true" aria-controls="panel-feed" data-radar-tab="feed">
-            Daily Feed &amp; Videos <span class="radar-tab-count" id="feed-tab-count"></span>
+            Daily Feed &amp; Videos
           </button>
           <button type="button" class="radar-tab" role="tab" id="tab-directory" aria-selected="false" aria-controls="panel-directory" data-radar-tab="directory">
             Policy Directory <span class="radar-tab-count" id="dir-tab-count">181</span>
@@ -27,6 +26,14 @@
     <section class="section guide-section radar-panel" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed">
       <div class="wrap">
         <div id="radar-video-zone" hidden></div>
+
+        <div class="radar-feed-header">
+          <div>
+            <p class="radar-eyebrow">Daily feed</p>
+            <h2>Latest updates</h2>
+          </div>
+          <span class="radar-updated" id="radar-updated"></span>
+        </div>
 
         <div class="guide-controls radar-controls">
           <div class="radar-bar">
@@ -51,14 +58,14 @@
               <option value="Asia-Pacific">Asia-Pacific</option>
             </select>
           </div>
-          <div class="radar-status-row">
-            <span class="guide-count" id="radar-feed-count" aria-live="polite">Loading curated updates...</span>
-            <span class="radar-updated" id="radar-updated"></span>
-          </div>
         </div>
 
         <div id="radar-feed-list" class="radar-feed-list">
           <div class="radar-loading">Loading latest updates...</div>
+        </div>
+
+        <div class="radar-more-wrap" id="radar-feed-more-wrap" hidden>
+          <button type="button" class="btn btn-outline" id="radar-feed-more">Load older updates</button>
         </div>
 
         <div class="guide-empty" id="radar-feed-empty" hidden>
@@ -69,7 +76,7 @@
         <div class="radar-crosslink">
           <div>
             <h2>Looking for a specific law, standard or policy?</h2>
-            <p class="muted">Browse the searchable 181-instrument global register, or check plain-English definitions in the <a href="/governance/guide/">AI Governance Guide</a>.</p>
+            <p class="muted">Browse the 181-instrument global register, or check plain-English definitions in the <a href="/governance/guide/">AI Governance Guide</a>.</p>
           </div>
           <button type="button" class="btn btn-outline" data-radar-tab="directory">Open Policy Directory &rarr;</button>
         </div>
@@ -86,7 +93,7 @@
         <div class="guide-controls radar-controls">
           <div class="radar-bar">
             <div class="guide-search-wrap">
-              <label class="sr-only" for="dir-search">Search 181+ policies, laws, standards or institutions</label>
+              <label class="sr-only" for="dir-search">Search laws, standards or bodies</label>
               <input id="dir-search" class="guide-search" type="search" placeholder="Search laws, standards or bodies..." autocomplete="off">
             </div>
             <div class="guide-pills" role="group" aria-label="Quick filters" id="dir-attr-pills">
@@ -130,10 +137,11 @@
         </div>
 
         <details class="radar-cautions">
-          <summary>Methodology, snapshot date and cautions</summary>
+          <summary>Methodology, review process and cautions</summary>
           <div class="radar-cautions-body">
+            <p><strong>Daily Feed review:</strong> Every update in the Daily Feed is hand-reviewed before publication.</p>
             <p><strong>Baseline snapshot:</strong> 181 instruments compiled on 12 November 2026 across four research passes (28 global bodies, 64 regional and national instruments, 56 standards bodies and AI labs, and 33 civil society and faith texts; 103 full analyses and 78 short entries), plus newer policies added periodically.</p>
-            <p><strong>Known limits:</strong> Paid standards (such as ISO/IEC and IEEE texts) rest on official catalogue abstracts and public previews. Laws and national strategies change over time, so always verify current enforcement status via the official source link. This directory is an educational and practitioner reference, not legal advice.</p>
+            <p><strong>Known limits:</strong> Paid standards (such as ISO/IEC and IEEE texts) rest on official catalogue abstracts and public previews. Laws and national strategies change over time, so verify current enforcement status via the official source link. For research and education, not legal advice.</p>
             <p><strong>Looking for Africa's AI ecosystem map?</strong> Visit <a href="https://kini-ai.com/africas-ai-compass" target="_blank" rel="noopener">Africa's AI Compass on Kini AI</a>.</p>
           </div>
         </details>

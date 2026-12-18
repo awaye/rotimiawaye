@@ -70,6 +70,7 @@
 
     {% set aaes_img = image('/assets/photos/aaes-keynote.webp', (720, 1280)) %}
     {% set benin_img = image('/assets/photos/benin-translator.webp', (720, 1280)) %}
+    {% set crowd_img = image('/assets/photos/aaes-unipod-crowd.webp', (720, 1280)) %}
     <section class="section section-space">
       <div class="wrap">
         <h2 class="section-title"{{ ed('proof.title') }}>{{ page.proof.title }}</h2>
@@ -79,12 +80,15 @@
           <li>{{ m.badge(f.icon) }}<strong{{ ed('facts[' ~ i ~ '].value') }}>{{ f.value }}</strong><span{{ ed('facts[' ~ i ~ '].label') }}>{{ f.label }}</span></li>
           {% endfor %}
         </ul>
-        <div class="action-grid">
+        <div class="action-grid action-grid-3">
           <figure class="editorial-photo">
-            <img src="{{ aaes_img.src }}" srcset="{{ aaes_img.srcset }}" sizes="(max-width: 860px) 92vw, 560px" width="{{ aaes_img.width }}" height="{{ aaes_img.height }}" alt="Rotimi Awaye speaking on stage at the AI for Africa's Education Summit in Lagos" loading="lazy">
+            <img src="{{ aaes_img.src }}" srcset="{{ aaes_img.srcset }}" sizes="(max-width: 860px) 92vw, 390px" width="{{ aaes_img.width }}" height="{{ aaes_img.height }}" alt="Rotimi Awaye speaking on stage at the AI for Africa's Education Summit in Lagos" loading="lazy">
           </figure>
           <figure class="editorial-photo">
-            <img src="{{ benin_img.src }}" srcset="{{ benin_img.srcset }}" sizes="(max-width: 860px) 92vw, 560px" width="{{ benin_img.width }}" height="{{ benin_img.height }}" alt="Rotimi Awaye delivering AI training in Cotonou, Benin alongside a French translator" loading="lazy">
+            <img src="{{ benin_img.src }}" srcset="{{ benin_img.srcset }}" sizes="(max-width: 860px) 92vw, 390px" width="{{ benin_img.width }}" height="{{ benin_img.height }}" alt="Rotimi Awaye delivering AI training in Cotonou, Benin alongside a French translator" loading="lazy">
+          </figure>
+          <figure class="editorial-photo">
+            <img src="{{ crowd_img.src }}" srcset="{{ crowd_img.srcset }}" sizes="(max-width: 860px) 92vw, 390px" width="{{ crowd_img.width }}" height="{{ crowd_img.height }}" alt="Rotimi Awaye with secondary school students and youth participants inside the AI UniPod at the University of Lagos" loading="lazy">
           </figure>
         </div>
       </div>
@@ -102,7 +106,26 @@
     </section>
     {% endif %}
 
+    {% if page.get('testimonials') %}
     <section class="section section-space">
+      <div class="wrap">
+        <div class="sec-bar">
+          <h2 class="section-title">{{ page.testimonials.title }}</h2>
+          <p class="testi-summary">{{ page.testimonials.summary }}</p>
+        </div>
+        <ul class="testimonials">
+          {% for t in page.testimonials["items"] %}
+          <li class="testimonial-card">
+            <blockquote><p>&ldquo;{{ t.quote }}&rdquo;</p></blockquote>
+            <p class="testimonial-meta"><strong>{{ t.role }}</strong><span>{{ t.org }}</span></p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="section">
       <div class="wrap split">
         <h2 class="split-title"{{ ed('about.title') }}>{{ page.about.title }}</h2>
         <div class="split-body">

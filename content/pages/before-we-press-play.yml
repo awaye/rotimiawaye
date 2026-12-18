@@ -17,9 +17,9 @@ overview:
   title: Core question
   statement: "Before we press play, what could go wrong, what must remain human, and who is responsible?"
   paragraphs:
-    - "Most organisations do not fail at AI governance because they dislike rules. They fail because the rules arrive too late, buried inside 200-page statutes and disconnected spreadsheets after a tool is already live."
-    - "Before We Press Play sits in front of the laws and standards. It gives operational teams, founders, product leads and public bodies a single working sequence that takes 15 to 20 minutes for a low-risk internal tool and grows with the stakes, up to high-risk systems."
-    - "One framework covers two tracks: adopting AI inside your own organisation (Track O), shipping an AI product to external users or clients (Track P), or doing both at once (Track OP). I have tested it against two real cases, BCM and Quanta AI."
+    - "Most teams meet AI rules too late, buried inside 200-page statutes after a tool is already live."
+    - "Before We Press Play sits in front of the laws. It takes 15 to 20 minutes for a low-risk internal tool and scales up to high-risk systems."
+    - "One sequence covers internal adoption (Track O), AI products (Track P), or both (Track OP). Tested on two real cases, BCM and Quanta AI."
   boundary_label: "Boundary and licence."
   boundary_text: "Decision method only, not legal advice, conformity assessment or certification. Licensed under CC BY 4.0. Your completed Decision Records remain your own confidential property."
 steps:
