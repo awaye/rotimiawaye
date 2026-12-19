@@ -1,7 +1,8 @@
 (function () {
+  var overviewPanel = document.querySelector('[data-radar-overview="true"]');
   var feedList = document.getElementById('radar-feed-list');
   var vidLib = document.getElementById('radar-video-library');
-  if (!feedList && !vidLib) return;
+  if (!overviewPanel && !feedList && !vidLib) return;
 
   var state = {
     tab: 'feed',
@@ -81,6 +82,43 @@
     return 'topic-gov';
   }
 
+  function renderVideoCard(v) {
+    return '<article class="radar-video-card">' +
+      '<div class="radar-video-player" data-yt-id="' + esc(v.youtube_id) + '" data-yt-title="' + esc(v.title) + '">' +
+        '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(v.title) + '">' +
+          '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy">' +
+          '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="radar-video-card-body">' +
+        '<div class="radar-story-meta">' +
+          '<span class="pillar-tag ' + topicClass(v.topic) + '">' + esc(v.topic || 'AI Governance') + '</span>' +
+          (v.channel ? '<span class="radar-source">' + esc(v.channel) + '</span>' : '') +
+          (v.published_date ? '<span class="radar-region-tag">' + esc(formatShortDate(v.published_date)) + '</span>' : '') +
+        '</div>' +
+        '<h3><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></h3>' +
+        (v.summary ? '<p class="radar-summary">' + esc(v.summary) + '</p>' : '') +
+        '<a class="radar-read-link" href="' + esc(v.url) + '" target="_blank" rel="noopener">Watch on YouTube \u2197</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderStoryCard(it, showDate) {
+    var outUrl = it.url || '#';
+    return '<article class="radar-story">' +
+      '<div class="radar-story-meta">' +
+        '<span class="pillar-tag ' + topicClass(it.topic) + '">' + esc(it.topic || 'AI Governance') + '</span>' +
+        '<span class="radar-region-tag">' + esc(it.region || 'Global') + '</span>' +
+        (it.source ? '<span class="radar-source">' + esc(it.source) + '</span>' : '') +
+        (showDate && it.published_date ? '<span class="radar-region-tag">' + esc(formatShortDate(it.published_date)) + '</span>' : '') +
+      '</div>' +
+      '<h3><a href="' + esc(outUrl) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></h3>' +
+      (it.summary ? '<p class="radar-summary">' + esc(it.summary) + '</p>' : '') +
+      (it.take ? '<p class="radar-take"><strong>Rotimi\u2019s take:</strong> ' + esc(it.take) + '</p>' : '') +
+      '<a class="radar-read-link" href="' + esc(outUrl) + '" target="_blank" rel="noopener">Read at ' + esc(it.source || 'source') + ' \u2197</a>' +
+    '</article>';
+  }
+
   function setTab(nextTab, pushHash) {
     state.tab = nextTab === 'directory' ? 'directory' : 'feed';
     var isDir = state.tab === 'directory';
@@ -107,123 +145,98 @@
     }
   }
 
-  function renderVideos() {
-    var zone = document.getElementById('radar-video-zone');
-    if (!zone) return;
+  function renderOverview() {
+    if (!overviewPanel) return;
+    var briefsBox = document.getElementById('radar-overview-briefs');
+    var videosWrap = document.getElementById('radar-overview-videos-wrap');
+    var videosBox = document.getElementById('radar-overview-videos');
+    var items = state.newsData.items || [];
     var videos = state.newsData.videos || [];
-    if (!videos.length) {
-      zone.hidden = true;
-      zone.innerHTML = '';
-      return;
+
+    if (briefsBox) {
+      if (!items.length) {
+        briefsBox.innerHTML = '<div class="radar-loading">Hand-reviewed briefs will appear here shortly.</div>';
+      } else {
+        briefsBox.innerHTML = items.slice(0, 4).map(function (it) {
+          return renderStoryCard(it, true);
+        }).join('');
+      }
     }
 
-    var featured = videos.find(function (v) { return v.featured; }) || videos[0];
-    var others = videos.filter(function (v) { return v.id !== featured.id; }).slice(0, 3);
-
-    var html = '<div class="radar-video-band">' +
-      '<div class="radar-video-featured">' +
-        '<div class="radar-video-player" data-yt-id="' + esc(featured.youtube_id) + '" data-yt-title="' + esc(featured.title) + '">' +
-          '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(featured.title) + '">' +
-            '<img src="https://i.ytimg.com/vi/' + esc(featured.youtube_id) + '/hqdefault.jpg" alt="' + esc(featured.title) + '" loading="eager">' +
-            '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
-          '</button>' +
-        '</div>' +
-        '<div class="radar-video-copy">' +
-          '<p class="radar-eyebrow">Latest video briefing</p>' +
-          '<h2>' + esc(featured.title) + '</h2>' +
-          (featured.summary ? '<p class="muted">' + esc(featured.summary) + '</p>' : '') +
-          '<div class="radar-video-meta">' +
-            '<span class="pillar-tag ' + topicClass(featured.topic) + '">' + esc(featured.topic || 'AI Governance') + '</span>' +
-            (featured.published_date ? '<span>' + esc(formatShortDate(featured.published_date)) + '</span>' : '') +
-            '<a class="arrow-link" href="' + esc(featured.url) + '" target="_blank" rel="noopener">Watch on YouTube</a>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
-    if (others.length) {
-      html += '<div class="radar-video-strip">' + others.map(function (v) {
-        return '<a class="radar-video-mini" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
-          '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/mqdefault.jpg" alt="" loading="lazy">' +
-          '<div>' +
-            '<span class="radar-mini-date">' + esc(formatShortDate(v.published_date)) + (v.channel ? ' \u00b7 ' + esc(v.channel) : '') + '</span>' +
-            '<strong>' + esc(v.title) + '</strong>' +
-          '</div>' +
-        '</a>';
-      }).join('') + '</div>';
+    if (videosWrap && videosBox) {
+      if (!videos.length) {
+        videosWrap.hidden = true;
+        videosBox.innerHTML = '';
+      } else {
+        videosBox.innerHTML = videos.slice(0, 3).map(renderVideoCard).join('');
+        videosWrap.hidden = false;
+      }
     }
-
-    if (videos.length > 4) {
-      html += '<div class="radar-video-band-foot">' +
-        '<a class="arrow-link" href="/radar/videos/">Browse all ' + videos.length + ' curated videos</a>' +
-      '</div>';
-    }
-
-    html += '</div>';
-    zone.innerHTML = html;
-    zone.hidden = false;
   }
 
   function renderVideoLibrary() {
     var grid = document.getElementById('vidlib-grid');
     if (!grid) return;
     var featuredZone = document.getElementById('radar-vidlib-featured');
-    var countEl = document.getElementById('radar-vidlib-count');
     var emptyEl = document.getElementById('vidlib-empty');
     var emptyMsg = document.getElementById('vidlib-empty-msg');
     var moreWrap = document.getElementById('vidlib-more-wrap');
-    var moreBtn = document.getElementById('vidlib-more');
     var videos = state.newsData.videos || [];
 
     if (!videos.length) {
       grid.innerHTML = '';
       if (featuredZone) { featuredZone.hidden = true; featuredZone.innerHTML = ''; }
       if (moreWrap) moreWrap.hidden = true;
-      if (countEl) countEl.textContent = '';
-      if (emptyMsg) emptyMsg.textContent = 'Curated videos will appear here shortly.';
+      if (emptyMsg) emptyMsg.textContent = 'Video briefings will appear here shortly.';
       if (emptyEl) emptyEl.hidden = false;
       return;
     }
 
+    var q = state.vidQuery.trim().toLowerCase();
+    var isFiltering = state.vidTopic !== 'all' || !!q;
     var featured = videos.find(function (v) { return v.featured; }) || videos[0];
+
     if (featuredZone) {
-      featuredZone.innerHTML = '<div class="radar-video-band">' +
-        '<div class="radar-video-featured">' +
-          '<div class="radar-video-player" data-yt-id="' + esc(featured.youtube_id) + '" data-yt-title="' + esc(featured.title) + '">' +
-            '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(featured.title) + '">' +
-              '<img src="https://i.ytimg.com/vi/' + esc(featured.youtube_id) + '/hqdefault.jpg" alt="' + esc(featured.title) + '" loading="eager">' +
-              '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
-            '</button>' +
-          '</div>' +
-          '<div class="radar-video-copy">' +
-            '<p class="radar-eyebrow">Featured briefing</p>' +
-            '<h2>' + esc(featured.title) + '</h2>' +
-            (featured.summary ? '<p class="muted">' + esc(featured.summary) + '</p>' : '') +
-            '<div class="radar-video-meta">' +
-              '<span class="pillar-tag ' + topicClass(featured.topic) + '">' + esc(featured.topic || 'AI Governance') + '</span>' +
-              (featured.channel ? '<span>' + esc(featured.channel) + '</span>' : '') +
-              (featured.published_date ? '<span>' + esc(formatShortDate(featured.published_date)) + '</span>' : '') +
-              '<a class="arrow-link" href="' + esc(featured.url) + '" target="_blank" rel="noopener">Watch on YouTube</a>' +
+      if (isFiltering) {
+        featuredZone.hidden = true;
+        featuredZone.innerHTML = '';
+      } else {
+        featuredZone.innerHTML = '<div class="radar-video-band">' +
+          '<div class="radar-video-featured">' +
+            '<div class="radar-video-player" data-yt-id="' + esc(featured.youtube_id) + '" data-yt-title="' + esc(featured.title) + '">' +
+              '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(featured.title) + '">' +
+                '<img src="https://i.ytimg.com/vi/' + esc(featured.youtube_id) + '/hqdefault.jpg" alt="' + esc(featured.title) + '" loading="eager">' +
+                '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="radar-video-copy">' +
+              '<p class="radar-eyebrow">Featured briefing</p>' +
+              '<h2>' + esc(featured.title) + '</h2>' +
+              (featured.summary ? '<p class="muted">' + esc(featured.summary) + '</p>' : '') +
+              '<div class="radar-video-meta">' +
+                '<span class="pillar-tag ' + topicClass(featured.topic) + '">' + esc(featured.topic || 'AI Governance') + '</span>' +
+                (featured.channel ? '<span>' + esc(featured.channel) + '</span>' : '') +
+                (featured.published_date ? '<span>' + esc(formatShortDate(featured.published_date)) + '</span>' : '') +
+                '<a class="arrow-link" href="' + esc(featured.url) + '" target="_blank" rel="noopener">Watch on YouTube</a>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-        '</div>' +
-      '</div>';
-      featuredZone.hidden = false;
+        '</div>';
+        featuredZone.hidden = false;
+      }
     }
 
-    var q = state.vidQuery.trim().toLowerCase();
-    var filtered = videos.filter(function (v) {
+    var pool = isFiltering
+      ? videos
+      : videos.filter(function (v) { return v.id !== featured.id; });
+
+    var filtered = pool.filter(function (v) {
       var topicOk = state.vidTopic === 'all' || v.topic === state.vidTopic;
       var qOk = !q || (
         (v.title || '') + ' ' + (v.summary || '') + ' ' + (v.channel || '') + ' ' + (v.topic || '')
       ).toLowerCase().indexOf(q) !== -1;
       return topicOk && qOk;
     });
-
-    if (countEl) {
-      countEl.textContent = filtered.length === videos.length
-        ? videos.length + ' curated videos'
-        : 'Showing ' + filtered.length + ' of ' + videos.length + ' videos';
-    }
 
     if (!filtered.length) {
       grid.innerHTML = '';
@@ -235,40 +248,16 @@
     if (emptyEl) emptyEl.hidden = true;
 
     var shown = filtered.slice(0, state.vidLimit);
-    grid.innerHTML = shown.map(function (v) {
-      return '<article class="radar-video-card">' +
-        '<div class="radar-video-player" data-yt-id="' + esc(v.youtube_id) + '" data-yt-title="' + esc(v.title) + '">' +
-          '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(v.title) + '">' +
-            '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy">' +
-            '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
-          '</button>' +
-        '</div>' +
-        '<div class="radar-video-card-body">' +
-          '<div class="radar-story-meta">' +
-            '<span class="pillar-tag ' + topicClass(v.topic) + '">' + esc(v.topic || 'AI Governance') + '</span>' +
-            (v.channel ? '<span class="radar-source">' + esc(v.channel) + '</span>' : '') +
-            (v.published_date ? '<span class="radar-region-tag">' + esc(formatShortDate(v.published_date)) + '</span>' : '') +
-          '</div>' +
-          '<h3><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></h3>' +
-          (v.summary ? '<p class="radar-summary">' + esc(v.summary) + '</p>' : '') +
-          '<a class="radar-read-link" href="' + esc(v.url) + '" target="_blank" rel="noopener">Watch on YouTube \u2197</a>' +
-        '</div>' +
-      '</article>';
-    }).join('');
+    grid.innerHTML = shown.map(renderVideoCard).join('');
 
-    if (moreWrap && moreBtn) {
-      var remaining = filtered.length - shown.length;
-      moreWrap.hidden = remaining <= 0;
-      if (remaining > 0) {
-        moreBtn.textContent = 'Load older videos (' + remaining + ' more)';
-      }
+    if (moreWrap) {
+      moreWrap.hidden = filtered.length <= shown.length;
     }
   }
 
   function renderFeed() {
     if (!feedList) return;
     var items = state.newsData.items || [];
-    var countEl = document.getElementById('radar-feed-count');
     var updatedEl = document.getElementById('radar-updated');
     var emptyEl = document.getElementById('radar-feed-empty');
     var emptyMsg = document.getElementById('radar-feed-empty-msg');
@@ -281,7 +270,7 @@
     if (!items.length) {
       feedList.innerHTML = '';
       if (moreWrap) moreWrap.hidden = true;
-      if (emptyMsg) emptyMsg.textContent = 'Hand-reviewed updates will appear here shortly. Meanwhile, browse the 181-instrument Policy Directory.';
+      if (emptyMsg) emptyMsg.textContent = 'Hand-reviewed briefs will appear here shortly.';
       if (emptyEl) emptyEl.hidden = false;
       var resetBtn = document.getElementById('radar-feed-reset');
       if (resetBtn) resetBtn.hidden = true;
@@ -305,7 +294,7 @@
     if (!filtered.length) {
       feedList.innerHTML = '';
       if (moreWrap) moreWrap.hidden = true;
-      if (emptyMsg) emptyMsg.textContent = 'No matching updates found.';
+      if (emptyMsg) emptyMsg.textContent = 'No matching briefs found.';
       if (emptyEl) emptyEl.hidden = false;
       return;
     }
@@ -314,7 +303,6 @@
     var shown = filtered.slice(0, state.feedLimit);
     if (moreWrap) moreWrap.hidden = filtered.length <= state.feedLimit;
 
-    // Group by published_date descending
     var groups = [];
     var byDate = {};
     shown.forEach(function (it) {
@@ -331,18 +319,7 @@
       return '<div class="radar-day-group">' +
         '<h2 class="radar-day-heading">' + esc(formatDayHeading(dk)) + '</h2>' +
         '<div class="radar-day-items">' + dayItems.map(function (it) {
-          var outUrl = it.url || '#';
-          return '<article class="radar-story">' +
-            '<div class="radar-story-meta">' +
-              '<span class="pillar-tag ' + topicClass(it.topic) + '">' + esc(it.topic || 'AI Governance') + '</span>' +
-              '<span class="radar-region-tag">' + esc(it.region || 'Global') + '</span>' +
-              (it.source ? '<span class="radar-source">' + esc(it.source) + '</span>' : '') +
-            '</div>' +
-            '<h3><a href="' + esc(outUrl) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></h3>' +
-            (it.summary ? '<p class="radar-summary">' + esc(it.summary) + '</p>' : '') +
-            (it.take ? '<p class="radar-take"><strong>Rotimi\u2019s take:</strong> ' + esc(it.take) + '</p>' : '') +
-            '<a class="radar-read-link" href="' + esc(outUrl) + '" target="_blank" rel="noopener">Read at ' + esc(it.source || 'source') + ' \u2197</a>' +
-          '</article>';
+          return renderStoryCard(it, false);
         }).join('') + '</div>' +
       '</div>';
     }).join('');
@@ -357,15 +334,11 @@
 
   function renderDirectory() {
     var listEl = document.getElementById('dir-list');
-    var countEl = document.getElementById('dir-count');
     var emptyEl = document.getElementById('dir-empty');
     var moreWrap = document.getElementById('dir-more-wrap');
-    var moreBtn = document.getElementById('dir-load-more');
-    var tabCount = document.getElementById('dir-tab-count');
     if (!listEl) return;
 
     var all = allDirectoryEntries();
-    if (tabCount && all.length) tabCount.textContent = String(all.length);
 
     var q = state.dirQuery.trim().toLowerCase();
     var filtered = all.filter(function (e) {
@@ -385,10 +358,6 @@
 
       return groupOk && regionOk && attrOk && qOk;
     });
-
-    if (countEl) {
-      countEl.textContent = 'Showing ' + filtered.length + ' of ' + all.length + ' instruments';
-    }
 
     if (!filtered.length) {
       listEl.innerHTML = '';
@@ -419,7 +388,7 @@
         '<p class="radar-dir-sub">' + esc(e.group) + (e.institution ? ' \u00b7 ' + esc(e.institution) : '') + '</p>' +
         (e.standout ? '<p class="radar-dir-standout">' + esc(e.standout) + '</p>' : '') +
         '<details class="radar-dir-details">' +
-          '<summary>View 6-point analysis' + (e.status ? ' \u00b7 ' + esc(e.status.split('.')[0]) : '') + '</summary>' +
+          '<summary>View analysis' + (e.status ? ' \u00b7 ' + esc(e.status.split('.')[0]) : '') + '</summary>' +
           '<dl class="term-body radar-dir-dl">' +
             (e.instruments ? '<div class="term-row"><dt>Instrument</dt><dd>' + esc(e.instruments) + '</dd></div>' : '') +
             (e.status ? '<div class="term-row"><dt>Status</dt><dd>' + esc(e.status) + '</dd></div>' : '') +
@@ -434,12 +403,8 @@
       '</article>';
     }).join('');
 
-    if (moreWrap && moreBtn) {
-      var remaining = filtered.length - slice.length;
-      moreWrap.hidden = remaining <= 0;
-      if (remaining > 0) {
-        moreBtn.textContent = 'Show more (' + remaining + ' remaining)';
-      }
+    if (moreWrap) {
+      moreWrap.hidden = filtered.length <= slice.length;
     }
   }
 
@@ -449,13 +414,12 @@
       return;
     }
     var listEl = document.getElementById('dir-list');
-    if (listEl) listEl.innerHTML = '<div class="radar-loading">Loading 181 instruments...</div>';
+    if (listEl) listEl.innerHTML = '<div class="radar-loading">Loading policies...</div>';
     fetch('/assets/data/radar-directory.json')
       .then(function (r) { return r.json(); })
       .then(function (data) {
         state.dirBaseline = data.entries || [];
         state.dirLoaded = true;
-        // If URL has a deep hash to a specific reg-XXX entry, increase limit so it is visible
         if (location.hash && location.hash.indexOf('#reg-') === 0) {
           state.dirLimit = 500;
         }
@@ -466,7 +430,7 @@
         }
       })
       .catch(function () {
-        if (listEl) listEl.innerHTML = '<div class="radar-loading">Could not load directory data. Please refresh.</div>';
+        if (listEl) listEl.innerHTML = '<div class="radar-loading">Could not load policy directory. Please refresh.</div>';
       });
   }
 
@@ -476,18 +440,14 @@
       .then(function (data) {
         if (data) state.newsData = data;
         state.newsLoaded = true;
-        renderVideos();
+        renderOverview();
         renderVideoLibrary();
         renderFeed();
         if (state.dirLoaded) renderDirectory();
-        else if (data && data.directory_additions && data.directory_additions.length) {
-          var tc = document.getElementById('dir-tab-count');
-          if (tc) tc.textContent = String(181 + data.directory_additions.length);
-        }
       })
       .catch(function () {
         state.newsLoaded = true;
-        renderVideos();
+        renderOverview();
         renderVideoLibrary();
         renderFeed();
       });
@@ -538,31 +498,6 @@
         b.setAttribute('aria-pressed', String(act));
       });
       renderFeed();
-      return;
-    }
-
-    var regBtn = e.target.closest('#radar-region-pills .radar-chip');
-    if (regBtn) {
-      state.feedRegion = regBtn.getAttribute('data-region') || 'all';
-      document.querySelectorAll('#radar-region-pills .radar-chip').forEach(function (b) {
-        var act = b === regBtn;
-        b.classList.toggle('active', act);
-        b.setAttribute('aria-pressed', String(act));
-      });
-      renderFeed();
-      return;
-    }
-
-    var dirGrp = e.target.closest('#dir-group-pills .guide-pill');
-    if (dirGrp) {
-      state.dirGroup = dirGrp.getAttribute('data-group') || 'all';
-      state.dirLimit = 30;
-      document.querySelectorAll('#dir-group-pills .guide-pill').forEach(function (b) {
-        var act = b === dirGrp;
-        b.classList.toggle('active', act);
-        b.setAttribute('aria-pressed', String(act));
-      });
-      renderDirectory();
       return;
     }
 
@@ -640,12 +575,40 @@
         b.classList.toggle('active', isAll);
         b.setAttribute('aria-pressed', String(isAll));
       });
-      document.querySelectorAll('#radar-region-pills .radar-chip').forEach(function (b) {
-        var isAll = b.getAttribute('data-region') === 'all';
+      renderFeed();
+    });
+  }
+
+  var vidSearch = document.getElementById('vidlib-search');
+  if (vidSearch) {
+    vidSearch.addEventListener('input', function () {
+      state.vidQuery = vidSearch.value || '';
+      state.vidLimit = 12;
+      renderVideoLibrary();
+    });
+  }
+
+  var vidMore = document.getElementById('vidlib-more');
+  if (vidMore) {
+    vidMore.addEventListener('click', function () {
+      state.vidLimit += 12;
+      renderVideoLibrary();
+    });
+  }
+
+  var vidReset = document.getElementById('vidlib-reset');
+  if (vidReset) {
+    vidReset.addEventListener('click', function () {
+      state.vidQuery = '';
+      state.vidTopic = 'all';
+      state.vidLimit = 12;
+      if (vidSearch) vidSearch.value = '';
+      document.querySelectorAll('#vidlib-topic-pills .guide-pill').forEach(function (b) {
+        var isAll = b.getAttribute('data-topic') === 'all';
         b.classList.toggle('active', isAll);
         b.setAttribute('aria-pressed', String(isAll));
       });
-      renderFeed();
+      renderVideoLibrary();
     });
   }
 
@@ -695,11 +658,6 @@
       if (dirSearch) dirSearch.value = '';
       if (dirGroupSel) dirGroupSel.value = 'all';
       if (dirRegionSel) dirRegionSel.value = 'all';
-      document.querySelectorAll('#dir-group-pills .guide-pill').forEach(function (b) {
-        var isAll = b.getAttribute('data-group') === 'all';
-        b.classList.toggle('active', isAll);
-        b.setAttribute('aria-pressed', String(isAll));
-      });
       document.querySelectorAll('#dir-attr-pills .guide-pill, #dir-attr-pills .radar-chip').forEach(function (b) {
         var isAll = b.getAttribute('data-attr') === 'all';
         b.classList.toggle('active', isAll);
@@ -709,41 +667,7 @@
     });
   }
 
-  var vidSearch = document.getElementById('vidlib-search');
-  if (vidSearch) {
-    vidSearch.addEventListener('input', function () {
-      state.vidQuery = vidSearch.value || '';
-      state.vidLimit = 12;
-      renderVideoLibrary();
-    });
-  }
-
-  var vidMore = document.getElementById('vidlib-more');
-  if (vidMore) {
-    vidMore.addEventListener('click', function () {
-      state.vidLimit += 12;
-      renderVideoLibrary();
-    });
-  }
-
-  var vidReset = document.getElementById('vidlib-reset');
-  if (vidReset) {
-    vidReset.addEventListener('click', function () {
-      state.vidQuery = '';
-      state.vidTopic = 'all';
-      state.vidLimit = 12;
-      if (vidSearch) vidSearch.value = '';
-      document.querySelectorAll('#vidlib-topic-pills .guide-pill').forEach(function (b) {
-        var isAll = b.getAttribute('data-topic') === 'all';
-        b.classList.toggle('active', isAll);
-        b.setAttribute('aria-pressed', String(isAll));
-      });
-      renderVideoLibrary();
-    });
-  }
-
-  // Respect initial hash (#directory or #reg-XXX)
-  if (feedList) {
+  if (overviewPanel) {
     if (location.hash === '#directory' || (location.hash && location.hash.indexOf('#reg-') === 0)) {
       setTab('directory', false);
     } else {

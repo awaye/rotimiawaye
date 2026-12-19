@@ -1,8 +1,8 @@
-title: Video Library
-description: "Hand-picked YouTube talks, briefings and explainers on AI governance, safety, policy and education curated by Rotimi Awaye."
+title: Video Briefings
+description: "Hand-picked talks, briefings and explainers on AI governance, safety, policy and education curated by Rotimi Awaye."
 head:
-  num: "Global AI Radar · Video Archive"
-  title: Video Library
+  num: "Global AI Radar · Videos"
+  title: Video Briefings
   lead: "Hand-picked talks, briefings, and explainers on AI governance, safety, policy, and education."
 closing:
   heading: "Let's talk."

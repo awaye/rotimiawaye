@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block head_extra %}
+{% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+    <section class="page-head guide-head radar-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/radar/">Radar</a></li><li><span aria-current="page">Briefs</span></li></ol></nav>
+        <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
+        <h1>{{ page.head.title }}</h1>
+        <p class="lead">{{ page.head.lead }}</p>
+
+        <nav class="radar-tabs" aria-label="Radar sections">
+          <a class="radar-tab active" href="/radar/" aria-current="page">Briefs</a>
+          <a class="radar-tab" href="/radar/#directory">Policies</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section guide-section radar-panel" id="radar-briefs-archive">
+      <div class="wrap">
+        <div class="radar-feed-header">
+          <div>
+            <p class="radar-eyebrow">Archive</p>
+            <h2>All briefs</h2>
+          </div>
+          <span class="radar-updated" id="radar-updated"></span>
+        </div>
+
+        <div class="guide-controls radar-controls">
+          <div class="radar-bar">
+            <div class="guide-search-wrap">
+              <label class="sr-only" for="radar-search">Search briefs, countries, laws or sources</label>
+              <input id="radar-search" class="guide-search" type="search" placeholder="Search briefs, laws or sources..." autocomplete="off">
+            </div>
+            <div class="guide-pills" role="group" aria-label="Filter by topic" id="radar-topic-pills">
+              <button type="button" class="guide-pill active" data-topic="all" aria-pressed="true">All</button>
+              <button type="button" class="guide-pill" data-topic="AI Governance" aria-pressed="false">Governance</button>
+              <button type="button" class="guide-pill" data-topic="AI in Education" aria-pressed="false">Education</button>
+              <button type="button" class="guide-pill" data-topic="AI Safety" aria-pressed="false">Safety</button>
+              <button type="button" class="guide-pill" data-topic="AI Policy" aria-pressed="false">Policy</button>
+            </div>
+            <label class="sr-only" for="radar-region-select">Filter by region</label>
+            <select id="radar-region-select" class="radar-select">
+              <option value="all">All regions</option>
+              <option value="Global">Global</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+              <option value="Africa">Africa</option>
+              <option value="Asia-Pacific">Asia-Pacific</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="radar-feed-list" class="radar-feed-list">
+          <div class="radar-loading">Loading briefs...</div>
+        </div>
+
+        <div class="radar-more-wrap" id="radar-feed-more-wrap" hidden>
+          <button type="button" class="btn btn-outline" id="radar-feed-more">Load older briefs</button>
+        </div>
+
+        <div class="guide-empty" id="radar-feed-empty" hidden>
+          <p id="radar-feed-empty-msg">No matching briefs found.</p>
+          <button type="button" class="btn btn-outline" id="radar-feed-reset">Reset filters</button>
+        </div>
+
+        <div class="radar-crosslink">
+          <div>
+            <h2>Watch curated video briefings</h2>
+            <p class="muted">Hand-picked talks, briefings, and explainers on AI governance, safety, and education.</p>
+          </div>
+          <a class="btn btn-outline" href="/radar/videos/">See video briefings &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+    <script src="/assets/radar.js?v={{ radar_js_v }}" defer></script>
+{% endblock %}

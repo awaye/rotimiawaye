@@ -16,7 +16,7 @@ hero:
   image_alt: "Rotimi Awaye in a navy blazer and white shirt against a dark studio backdrop"
 intro:
   title: Two halves of the same gap
-  statement: "AI reaches people long before anyone explains the rules. I work on both sides: pre-launch governance and staff training, bringing an African lens most policy rooms miss."
+  statement: "AI reaches people long before anyone explains the rules. I work on both sides: pre-launch governance and practical staff training."
 lanes:
   - { icon: scale, tag: Governance, name: "AI governance, safety and policy", text: "EU AI Act and ISO 42001 turned into pre-launch decisions. Home of Before We Press Play and The Illusions of AI.", link: /governance/ }
   - { icon: graduation-cap, tag: Education, name: "AI literacy and AI in education", text: "Training teachers, students and staff to use AI with judgement. Home of Kini AI's Project 1 Million.", link: /education/ }
@@ -26,7 +26,7 @@ facts:
   - { icon: users, value: "1,500+", label: "educators, students and professionals trained in practical AI" }
   - { icon: globe, value: "1 of 386", label: "invited global experts in Elon University's 2026 human resilience report" }
   - { icon: clock, value: "15+", label: "years running education and leadership programmes across 10 countries" }
-  - { icon: award, value: "Top 1,000", label: "of about 50,000 applicants, Perplexity AI Business Fellow" }
+  - { icon: layers, value: "8 sectors", label: "organisations advised across corporate, creative, healthcare, tech and public teams" }
 testimonials:
   title: From the room
   summary: "Rated 4.5 out of 5 across 50 workshop feedback forms. Every respondent said they would recommend the training."
@@ -35,9 +35,9 @@ testimonials:
       name: "Billie Akatugba"
       role: "Brand Designer"
       org: "Growthhub Communications"
-    - quote: "Come ready to learn about the use of AI in your respective fields explained simply."
-      name: "Shalom"
-      role: "Architecture Administration"
+    - quote: "Very meaningful and practical sessions with the team."
+      name: "Françoise Ade Bantu"
+      role: "Principal Architect"
       org: "Francoise Akinosho Architecture"
     - quote: "The insight that AI doesn't replace the work I need to do for research. Kini AI workshop sessions are engaging and enlightening. Resource persons are vast and very knowledgeable."
       name: "Samson Ajibesin"

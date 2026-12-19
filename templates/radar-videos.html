@@ -6,15 +6,14 @@
 {% block content %}
     <section class="page-head guide-head radar-head">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/radar/">Radar</a></li><li><span aria-current="page">Video Library</span></li></ol></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/radar/">Radar</a></li><li><span aria-current="page">Videos</span></li></ol></nav>
         <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
         <h1>{{ page.head.title }}</h1>
         <p class="lead">{{ page.head.lead }}</p>
 
         <nav class="radar-tabs" aria-label="Radar sections">
-          <a class="radar-tab" href="/radar/">Daily Feed</a>
-          <a class="radar-tab active" href="/radar/videos/" aria-current="page">Video Library</a>
-          <a class="radar-tab" href="/radar/#directory">Policy Directory <span class="radar-tab-count" id="dir-tab-count">181</span></a>
+          <a class="radar-tab active" href="/radar/">Briefs</a>
+          <a class="radar-tab" href="/radar/#directory">Policies</a>
         </nav>
       </div>
     </section>
@@ -25,10 +24,9 @@
 
         <div class="radar-feed-header">
           <div>
-            <p class="radar-eyebrow">Curated archive</p>
-            <h2>All curated videos</h2>
+            <p class="radar-eyebrow">Archive</p>
+            <h2>More video briefings</h2>
           </div>
-          <span class="radar-updated" id="radar-vidlib-count" aria-live="polite"></span>
         </div>
 
         <div class="guide-controls radar-controls">
@@ -48,7 +46,7 @@
         </div>
 
         <div id="vidlib-grid" class="radar-video-grid">
-          <div class="radar-loading">Loading curated videos...</div>
+          <div class="radar-loading">Loading video briefings...</div>
         </div>
 
         <div class="radar-more-wrap" id="vidlib-more-wrap" hidden>
@@ -62,10 +60,10 @@
 
         <div class="radar-crosslink">
           <div>
-            <h2>Read the daily AI news briefing</h2>
-            <p class="muted">Hand-reviewed global updates across Europe, Africa, North America, and Asia-Pacific, plus the 181-instrument Policy Directory.</p>
+            <h2>Read the written AI briefs</h2>
+            <p class="muted">Hand-reviewed global updates across governance, safety, policy, and education.</p>
           </div>
-          <a class="btn btn-outline" href="/radar/">Open Daily Feed &rarr;</a>
+          <a class="btn btn-outline" href="/radar/briefs/">See all briefs &rarr;</a>
         </div>
       </div>
     </section>
