@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block head_extra %}
+{% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+    <section class="page-head guide-head radar-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/radar/">Radar</a></li><li><span aria-current="page">Video Library</span></li></ol></nav>
+        <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
+        <h1>{{ page.head.title }}</h1>
+        <p class="lead">{{ page.head.lead }}</p>
+
+        <nav class="radar-tabs" aria-label="Radar sections">
+          <a class="radar-tab" href="/radar/">Daily Feed</a>
+          <a class="radar-tab active" href="/radar/videos/" aria-current="page">Video Library</a>
+          <a class="radar-tab" href="/radar/#directory">Policy Directory <span class="radar-tab-count" id="dir-tab-count">181</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section guide-section radar-panel" id="radar-video-library">
+      <div class="wrap">
+        <div id="radar-vidlib-featured" hidden></div>
+
+        <div class="radar-feed-header">
+          <div>
+            <p class="radar-eyebrow">Curated archive</p>
+            <h2>All curated videos</h2>
+          </div>
+          <span class="radar-updated" id="radar-vidlib-count" aria-live="polite"></span>
+        </div>
+
+        <div class="guide-controls radar-controls">
+          <div class="radar-bar">
+            <div class="guide-search-wrap">
+              <label class="sr-only" for="vidlib-search">Search videos, speakers or channels</label>
+              <input id="vidlib-search" class="guide-search" type="search" placeholder="Search videos, speakers or channels..." autocomplete="off">
+            </div>
+            <div class="guide-pills" role="group" aria-label="Filter videos by topic" id="vidlib-topic-pills">
+              <button type="button" class="guide-pill active" data-topic="all" aria-pressed="true">All</button>
+              <button type="button" class="guide-pill" data-topic="AI Governance" aria-pressed="false">Governance</button>
+              <button type="button" class="guide-pill" data-topic="AI in Education" aria-pressed="false">Education</button>
+              <button type="button" class="guide-pill" data-topic="AI Safety" aria-pressed="false">Safety</button>
+              <button type="button" class="guide-pill" data-topic="AI Policy" aria-pressed="false">Policy</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="vidlib-grid" class="radar-video-grid">
+          <div class="radar-loading">Loading curated videos...</div>
+        </div>
+
+        <div class="radar-more-wrap" id="vidlib-more-wrap" hidden>
+          <button type="button" class="btn btn-outline" id="vidlib-more">Load older videos</button>
+        </div>
+
+        <div class="guide-empty" id="vidlib-empty" hidden>
+          <p id="vidlib-empty-msg">No matching videos found.</p>
+          <button type="button" class="btn btn-outline" id="vidlib-reset">Reset filters</button>
+        </div>
+
+        <div class="radar-crosslink">
+          <div>
+            <h2>Read the daily AI news briefing</h2>
+            <p class="muted">Hand-reviewed global updates across Europe, Africa, North America, and Asia-Pacific, plus the 181-instrument Policy Directory.</p>
+          </div>
+          <a class="btn btn-outline" href="/radar/">Open Daily Feed &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+    <script src="/assets/radar.js?v={{ radar_js_v }}" defer></script>
+{% endblock %}

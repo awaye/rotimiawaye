@@ -117,7 +117,7 @@
           {% for t in page.testimonials["items"] %}
           <li class="testimonial-card">
             <blockquote><p>&ldquo;{{ t.quote }}&rdquo;</p></blockquote>
-            <p class="testimonial-meta"><strong>{{ t.role }}</strong><span>{{ t.org }}</span></p>
+            <p class="testimonial-meta">{% if t.get('name') %}<strong>{{ t.name }}</strong><span>{{ t.role }}, {{ t.org }}</span>{% else %}<strong>{{ t.role }}</strong><span>{{ t.org }}</span>{% endif %}</p>
           </li>
           {% endfor %}
         </ul>

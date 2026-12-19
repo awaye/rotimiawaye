@@ -79,6 +79,7 @@ PAGES = {
     "illusion-of-safety": ("illusion-essay.html", "governance/illusions-of-ai/safety"),
     "governance-guide": ("governance-guide.html", "governance/guide"),
     "radar": ("radar.html", "radar"),
+    "radar-videos": ("radar-videos.html", "radar/videos"),
 }
 
 
@@ -359,6 +360,29 @@ def radar_json_ld(page, site):
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
                 {"@type": "ListItem", "position": 2, "name": page["title"], "item": page_url},
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+def radar_videos_json_ld(page, site):
+    page_url = site["url"] + "/radar/videos/"
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "name": page["title"],
+            "description": page.get("description", ""),
+            "url": page_url,
+            "author": {"@type": "Person", "name": site["name"], "url": site["url"] + "/about/"},
+            "publisher": {"@type": "Person", "name": site["name"], "url": site["url"] + "/"},
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Global AI Radar", "item": site["url"] + "/radar/"},
+                {"@type": "ListItem", "position": 3, "name": "Video Library", "item": page_url},
             ],
         },
     ]
@@ -690,6 +714,8 @@ def main():
             page_json_ld = guide_json_ld(page, site)
         elif key == "radar":
             page_json_ld = radar_json_ld(page, site)
+        elif key == "radar-videos":
+            page_json_ld = radar_videos_json_ld(page, site)
         else:
             page_json_ld = None
         render(template, page_file(out_path), current=out_path.split("/")[0], page=page, page_title=full_title,
@@ -742,7 +768,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/publications/</link>'
         "<description>%s</description>%s</channel></rss>" % (xml_escape(site["name"]), site["url"], xml_escape(publications.get("description", "")), "".join(feed_items)),
         encoding="utf-8")
-    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/before-we-press-play/", "/governance/guide/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/publications/", "/governance/illusions-of-ai/"] + ["/governance/illusions-of-ai/%s/" % s for s in ("learning", "connection", "reality", "safety")] + [p["url"] for p in posts]
+    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/radar/videos/", "/before-we-press-play/", "/governance/guide/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/publications/", "/governance/illusions-of-ai/"] + ["/governance/illusions-of-ai/%s/" % s for s in ("learning", "connection", "reality", "safety")] + [p["url"] for p in posts]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
         % "".join("<url><loc>%s%s</loc></url>" % (site["url"], u) for u in urls), encoding="utf-8")

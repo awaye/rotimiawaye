@@ -1,6 +1,7 @@
 (function () {
   var feedList = document.getElementById('radar-feed-list');
-  if (!feedList) return;
+  var vidLib = document.getElementById('radar-video-library');
+  if (!feedList && !vidLib) return;
 
   var state = {
     tab: 'feed',
@@ -12,6 +13,9 @@
     feedRegion: 'all',
     feedQuery: '',
     feedLimit: 12,
+    vidTopic: 'all',
+    vidQuery: '',
+    vidLimit: 12,
     dirGroup: 'all',
     dirAttr: 'all',
     dirRegion: 'all',
@@ -141,11 +145,17 @@
         return '<a class="radar-video-mini" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
           '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/mqdefault.jpg" alt="" loading="lazy">' +
           '<div>' +
-            '<span class="radar-mini-date">' + esc(formatShortDate(v.published_date)) + '</span>' +
+            '<span class="radar-mini-date">' + esc(formatShortDate(v.published_date)) + (v.channel ? ' \u00b7 ' + esc(v.channel) : '') + '</span>' +
             '<strong>' + esc(v.title) + '</strong>' +
           '</div>' +
         '</a>';
       }).join('') + '</div>';
+    }
+
+    if (videos.length > 4) {
+      html += '<div class="radar-video-band-foot">' +
+        '<a class="arrow-link" href="/radar/videos/">Browse all ' + videos.length + ' curated videos</a>' +
+      '</div>';
     }
 
     html += '</div>';
@@ -153,7 +163,110 @@
     zone.hidden = false;
   }
 
+  function renderVideoLibrary() {
+    var grid = document.getElementById('vidlib-grid');
+    if (!grid) return;
+    var featuredZone = document.getElementById('radar-vidlib-featured');
+    var countEl = document.getElementById('radar-vidlib-count');
+    var emptyEl = document.getElementById('vidlib-empty');
+    var emptyMsg = document.getElementById('vidlib-empty-msg');
+    var moreWrap = document.getElementById('vidlib-more-wrap');
+    var moreBtn = document.getElementById('vidlib-more');
+    var videos = state.newsData.videos || [];
+
+    if (!videos.length) {
+      grid.innerHTML = '';
+      if (featuredZone) { featuredZone.hidden = true; featuredZone.innerHTML = ''; }
+      if (moreWrap) moreWrap.hidden = true;
+      if (countEl) countEl.textContent = '';
+      if (emptyMsg) emptyMsg.textContent = 'Curated videos will appear here shortly.';
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+
+    var featured = videos.find(function (v) { return v.featured; }) || videos[0];
+    if (featuredZone) {
+      featuredZone.innerHTML = '<div class="radar-video-band">' +
+        '<div class="radar-video-featured">' +
+          '<div class="radar-video-player" data-yt-id="' + esc(featured.youtube_id) + '" data-yt-title="' + esc(featured.title) + '">' +
+            '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(featured.title) + '">' +
+              '<img src="https://i.ytimg.com/vi/' + esc(featured.youtube_id) + '/hqdefault.jpg" alt="' + esc(featured.title) + '" loading="eager">' +
+              '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="radar-video-copy">' +
+            '<p class="radar-eyebrow">Featured briefing</p>' +
+            '<h2>' + esc(featured.title) + '</h2>' +
+            (featured.summary ? '<p class="muted">' + esc(featured.summary) + '</p>' : '') +
+            '<div class="radar-video-meta">' +
+              '<span class="pillar-tag ' + topicClass(featured.topic) + '">' + esc(featured.topic || 'AI Governance') + '</span>' +
+              (featured.channel ? '<span>' + esc(featured.channel) + '</span>' : '') +
+              (featured.published_date ? '<span>' + esc(formatShortDate(featured.published_date)) + '</span>' : '') +
+              '<a class="arrow-link" href="' + esc(featured.url) + '" target="_blank" rel="noopener">Watch on YouTube</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+      featuredZone.hidden = false;
+    }
+
+    var q = state.vidQuery.trim().toLowerCase();
+    var filtered = videos.filter(function (v) {
+      var topicOk = state.vidTopic === 'all' || v.topic === state.vidTopic;
+      var qOk = !q || (
+        (v.title || '') + ' ' + (v.summary || '') + ' ' + (v.channel || '') + ' ' + (v.topic || '')
+      ).toLowerCase().indexOf(q) !== -1;
+      return topicOk && qOk;
+    });
+
+    if (countEl) {
+      countEl.textContent = filtered.length === videos.length
+        ? videos.length + ' curated videos'
+        : 'Showing ' + filtered.length + ' of ' + videos.length + ' videos';
+    }
+
+    if (!filtered.length) {
+      grid.innerHTML = '';
+      if (moreWrap) moreWrap.hidden = true;
+      if (emptyMsg) emptyMsg.textContent = 'No matching videos found.';
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+
+    var shown = filtered.slice(0, state.vidLimit);
+    grid.innerHTML = shown.map(function (v) {
+      return '<article class="radar-video-card">' +
+        '<div class="radar-video-player" data-yt-id="' + esc(v.youtube_id) + '" data-yt-title="' + esc(v.title) + '">' +
+          '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(v.title) + '">' +
+            '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy">' +
+            '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="radar-video-card-body">' +
+          '<div class="radar-story-meta">' +
+            '<span class="pillar-tag ' + topicClass(v.topic) + '">' + esc(v.topic || 'AI Governance') + '</span>' +
+            (v.channel ? '<span class="radar-source">' + esc(v.channel) + '</span>' : '') +
+            (v.published_date ? '<span class="radar-region-tag">' + esc(formatShortDate(v.published_date)) + '</span>' : '') +
+          '</div>' +
+          '<h3><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></h3>' +
+          (v.summary ? '<p class="radar-summary">' + esc(v.summary) + '</p>' : '') +
+          '<a class="radar-read-link" href="' + esc(v.url) + '" target="_blank" rel="noopener">Watch on YouTube \u2197</a>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    if (moreWrap && moreBtn) {
+      var remaining = filtered.length - shown.length;
+      moreWrap.hidden = remaining <= 0;
+      if (remaining > 0) {
+        moreBtn.textContent = 'Load older videos (' + remaining + ' more)';
+      }
+    }
+  }
+
   function renderFeed() {
+    if (!feedList) return;
     var items = state.newsData.items || [];
     var countEl = document.getElementById('radar-feed-count');
     var updatedEl = document.getElementById('radar-updated');
@@ -364,6 +477,7 @@
         if (data) state.newsData = data;
         state.newsLoaded = true;
         renderVideos();
+        renderVideoLibrary();
         renderFeed();
         if (state.dirLoaded) renderDirectory();
         else if (data && data.directory_additions && data.directory_additions.length) {
@@ -374,6 +488,7 @@
       .catch(function () {
         state.newsLoaded = true;
         renderVideos();
+        renderVideoLibrary();
         renderFeed();
       });
   }
@@ -398,6 +513,19 @@
       if (yid) {
         wrap.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yid) + '?autoplay=1&rel=0" title="' + esc(ytitle) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
       }
+      return;
+    }
+
+    var vidTopicBtn = e.target.closest('#vidlib-topic-pills .guide-pill');
+    if (vidTopicBtn) {
+      state.vidTopic = vidTopicBtn.getAttribute('data-topic') || 'all';
+      state.vidLimit = 12;
+      document.querySelectorAll('#vidlib-topic-pills .guide-pill').forEach(function (b) {
+        var act = b === vidTopicBtn;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      renderVideoLibrary();
       return;
     }
 
@@ -581,11 +709,46 @@
     });
   }
 
+  var vidSearch = document.getElementById('vidlib-search');
+  if (vidSearch) {
+    vidSearch.addEventListener('input', function () {
+      state.vidQuery = vidSearch.value || '';
+      state.vidLimit = 12;
+      renderVideoLibrary();
+    });
+  }
+
+  var vidMore = document.getElementById('vidlib-more');
+  if (vidMore) {
+    vidMore.addEventListener('click', function () {
+      state.vidLimit += 12;
+      renderVideoLibrary();
+    });
+  }
+
+  var vidReset = document.getElementById('vidlib-reset');
+  if (vidReset) {
+    vidReset.addEventListener('click', function () {
+      state.vidQuery = '';
+      state.vidTopic = 'all';
+      state.vidLimit = 12;
+      if (vidSearch) vidSearch.value = '';
+      document.querySelectorAll('#vidlib-topic-pills .guide-pill').forEach(function (b) {
+        var isAll = b.getAttribute('data-topic') === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
+      renderVideoLibrary();
+    });
+  }
+
   // Respect initial hash (#directory or #reg-XXX)
-  if (location.hash === '#directory' || (location.hash && location.hash.indexOf('#reg-') === 0)) {
-    setTab('directory', false);
-  } else {
-    setTab('feed', false);
+  if (feedList) {
+    if (location.hash === '#directory' || (location.hash && location.hash.indexOf('#reg-') === 0)) {
+      setTab('directory', false);
+    } else {
+      setTab('feed', false);
+    }
   }
   loadLiveNews();
 })();

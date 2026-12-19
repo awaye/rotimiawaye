@@ -1,12 +1,12 @@
 title: "Rotimi Awaye | AI Education and Governance Practitioner"
-description: "AI governance is an education problem. Rotimi Awaye turns the EU AI Act and ISO 42001 into practical decisions and training teams actually use, across Europe and Africa."
+description: "AI governance is an education problem. Rotimi Awaye trains organisations, teams, and schools to explore AI with confidence, turning abstract rules into everyday judgement."
 hero:
   name: Rotimi Awaye
   descriptor: "AI Education & Governance Practitioner"
   headline_top: "AI governance is an"
   headline_bottom: "education problem."
   subline: ""
-  text: "A rule in a PDF protects nobody. I turn the EU AI Act and ISO 42001 into decisions and training teams actually use, across Europe and Africa."
+  text: "Nobody reads a long AI policy document when it feels like a burden. I train organisations, teams, and schools to explore AI with confidence, turning abstract rules into everyday judgement."
   button: "Send me a message"
   button_link: /lets-talk/
   secondary_button: "Before We Press Play"
@@ -31,18 +31,25 @@ testimonials:
   title: From the room
   summary: "Rated 4.5 out of 5 across 50 workshop feedback forms. Every respondent said they would recommend the training."
   items:
-    - quote: "Mr Rotimi's emphasis on using AI tools as a learning partner, instead of leaving the entire writing process to the AI."
-      role: "Assistant Speech Therapist"
-      org: "Special Needs Education"
     - quote: "The practical examples being shared made the concepts easy to understand and apply, showing me exactly how I could use them in real situations."
+      name: "Billie Akatugba"
       role: "Brand Designer"
       org: "Growthhub Communications"
-    - quote: "We also need our own intelligence to help the system to work. If you don't give it the right instruction, it's going to just work anyhow."
-      role: "Secondary School Teacher"
-      org: "Lagos State Education District IV"
+    - quote: "Come ready to learn about the use of AI in your respective fields explained simply."
+      name: "Shalom"
+      role: "Architecture Administration"
+      org: "Francoise Akinosho Architecture"
+    - quote: "The insight that AI doesn't replace the work I need to do for research. Kini AI workshop sessions are engaging and enlightening. Resource persons are vast and very knowledgeable."
+      name: "Samson Ajibesin"
+      role: "IT Officer"
+      org: "Banking"
+    - quote: "Mr Rotimi's emphasis on using AI tools as a learning partner, instead of leaving the entire writing process to the AI."
+      name: "Sarah Biokpo-George"
+      role: "Assistant Speech Therapist"
+      org: "Special Needs Education"
 about:
   title: "About me, briefly"
-  text: "I am Rotimi, co-founder and CEO of [Kini AI](https://www.kini-ai.com) in Gothenburg, Sweden. I work with organisations, schools and policy teams across Europe and Africa."
+  text: "I am Rotimi, co-founder and CEO of [Kini AI](https://www.kini-ai.com), based in Gothenburg, Sweden. I work with organisations, teams, schools, and policy groups worldwide."
   link_label: More about me
 closing:
   heading: "Let's talk."

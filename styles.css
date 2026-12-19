@@ -423,7 +423,7 @@ body:not(.home) .site-header {
 }
 .testimonials {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 .testimonial-card {
@@ -853,11 +853,12 @@ body:not(.home) .site-header {
 }
 .radar-tab {
   font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; color: var(--ink-soft);
-  background: transparent; border: 0; border-radius: 999px;
+  background: transparent; border: 0; border-radius: 999px; text-decoration: none;
   padding: 10px 20px; min-height: 42px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
 }
-.radar-tab:hover { color: var(--ink); }
+.radar-tab:hover { color: var(--ink); text-decoration: none; }
 .radar-tab.active { background: var(--spark); color: var(--cta-ink); }
+.radar-tab.active:hover { color: var(--cta-ink); text-decoration: none; }
 .radar-tab-count { font-size: 0.8rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
 .radar-tab-count:empty { display: none; }
 .radar-panel[hidden] { display: none; }
@@ -886,6 +887,41 @@ body:not(.home) .site-header {
 .radar-video-mini img { width: 88px; height: 50px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
 .radar-video-mini strong { display: block; font-size: 0.9rem; line-height: 1.3; color: var(--ink); }
 .radar-mini-date { display: block; font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 2px; }
+.radar-video-band-foot { margin-top: 18px; display: flex; justify-content: flex-end; }
+
+.radar-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.radar-video-card {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.radar-video-card .radar-video-player {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+}
+.radar-video-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.radar-video-card-body h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.32;
+}
+.radar-video-card-body h3 a { color: var(--ink); text-decoration: none; }
+.radar-video-card-body h3 a:hover { color: var(--blue); text-decoration: underline; }
+.radar-video-card-body .radar-read-link { margin-top: auto; padding-top: 4px; }
 
 .radar-feed-header {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px;
@@ -1009,7 +1045,7 @@ body:not(.home) .site-header {
   .split-body .feature-list a { grid-template-columns: minmax(0, 1fr) 1.5rem; }
   .split-body .feature-desc { grid-column: 1 / -1; }
   .split-body .feature-arrow { grid-row: 2; grid-column: 2; }
-  .radar-video-featured, .radar-video-strip, .action-grid, .action-grid-3, .testimonials { grid-template-columns: 1fr; }
+  .radar-video-featured, .radar-video-strip, .radar-video-grid, .action-grid, .action-grid-3, .testimonials { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
