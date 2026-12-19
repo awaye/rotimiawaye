@@ -403,6 +403,15 @@ collections:
         widget: string
         required: false
         hint: Optional. A web address, or a page such as /work/.
+      - label: External page label
+        name: site_label
+        widget: string
+        required: false
+      - label: External page link
+        name: site_link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
     - label: Summit
       name: summit
       widget: object
@@ -934,6 +943,15 @@ collections:
         required: false
       - label: Download file link
         name: download_link
+        widget: string
+        required: false
+        hint: Optional. A web address, or a page such as /work/.
+      - label: External page label
+        name: site_label
+        widget: string
+        required: false
+      - label: External page link
+        name: site_link
         widget: string
         required: false
         hint: Optional. A web address, or a page such as /work/.

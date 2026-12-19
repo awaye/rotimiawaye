@@ -17,14 +17,16 @@ questions:
     - { icon: graduation-cap, title: AI in education, text: "Classroom practice, assessment, and the school policies that decide how AI is used." }
     - { icon: user, title: Human agency, text: "Decisions, responsibility and judgement when AI is in the room." }
 project:
-  tag: "Kini AI"
-  title: "Kini AI's Project 1 Million"
-  statement: "One million AI literate people across Africa, starting with teachers, because one teacher reaches hundreds of students."
-  text: "The first pilot, with Lagos State Education District IV, trained 77 teachers and surveyed 300 SS2 students across six public secondary schools, achieving a 100 percent completion rate."
+  tag: "Kini AI · 2026 to 2030"
+  title: "Kini AI Project 1 Million"
+  statement: "Equipping 1,000,000 people and organisations across Africa by 2030 with practical AI training and readiness tools across three clusters: Learning and Next Generation, Enterprise and Economic Empowerment, and Public Systems and Inclusive Access."
+  text: "Built on Kini Academy, hands-on workshops, Pathfinder, and Before We Press Play. The completed Lagos State Education District IV pilot trained 77 teachers and surveyed 300 SS2 students across six public secondary schools with 100 percent completion and teacher AI confidence rising from 3.7 to 4.5 out of 5."
   link_label: "Read the District IV report"
   link: "/publications/lagos-district-iv-ai-literacy-pilot-report/"
   download_label: "Download full PDF (10.8 MB)"
   download_link: "/assets/downloads/project-1m-district-iv-report.pdf"
+  site_label: "Visit Kini AI Project 1 Million"
+  site_link: "https://kini-ai.com/project1m/"
 summit:
   title: "AI for Africa's Education Summit"
   text: "In 2026 I convened the AI for Africa's Education Summit in Lagos with UNILAG and Lagos State Education District IV, bringing teachers, students and policymakers into the same room."

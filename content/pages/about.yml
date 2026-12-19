@@ -17,7 +17,7 @@ selected:
   title: Selected work
   items:
     - { icon: shield-check, title: Before We Press Play, text: "Open 8-step AI decision framework mapping 390 requirements across 11 laws and standards, free under CC BY 4.0.", link: /before-we-press-play/ }
-    - { icon: layers, title: "Kini AI's Project 1 Million", text: "Started with a Lagos State pilot that trained 77 teachers and surveyed 300 students.", link: /education/ }
+    - { icon: layers, title: "Kini AI Project 1 Million", text: "Pan-African 2030 mission equipping 1,000,000 people and organisations with practical AI training and readiness tools, backed by 1,500+ trained and a Lagos State pilot of 77 teachers and 300 students.", link: /education/ }
     - { icon: compass, title: AI adoption advisory, text: "AI strategy and training across media, healthcare, education, technology, e-commerce, entertainment and professional services.", link: /work/ }
   link_label: See all my work
   link: /work/

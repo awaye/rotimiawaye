@@ -18,6 +18,9 @@
             {% endif %}
           </div>
           {% endif %}
+          {% if page.project.get('site_link') %}
+          <p style="margin-top: 16px;"><a class="arrow-link" href="{{ page.project.site_link }}" target="_blank" rel="noopener">{{ page.project.site_label }}</a></p>
+          {% endif %}
         </div>
       </div>
     </section>

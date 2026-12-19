@@ -5,14 +5,16 @@ head:
   title: Work
   lead: "Projects, advisory work and partnerships. To work with me, send me a message."
 project:
-  tag: Selected work
-  title: "Kini AI's Project 1 Million"
-  statement: "Kini AI's programme to make one million people across Africa AI literate, starting with teachers."
-  text: "Its first pilot, with Lagos State Education District IV, trained 77 teachers and surveyed 300 SS2 students across six public secondary schools."
+  tag: "Selected work · 2026 to 2030"
+  title: "Kini AI Project 1 Million"
+  statement: "Kini AI's pan-African mission to equip 1,000,000 people and organisations by 2030 with practical AI training and readiness tools across three clusters: Learning and Next Generation, Enterprise and Economic Empowerment, and Public Systems and Inclusive Access."
+  text: "Pairs Kini Academy, hands-on workshops, and Pathfinder under Before We Press Play. Backed by 1,500+ learners trained to date (rated 4.5 out of 5 across 50 feedback forms) and the completed Lagos State Education District IV pilot of 77 teachers and 300 SS2 students."
   link_label: "Read the District IV report"
   link: "/publications/lagos-district-iv-ai-literacy-pilot-report/"
   download_label: "Download full PDF (10.8 MB)"
   download_link: "/assets/downloads/project-1m-district-iv-report.pdf"
+  site_label: "Visit Kini AI Project 1 Million"
+  site_link: "https://kini-ai.com/project1m/"
 advisory:
   icon: compass
   title: Advisory
