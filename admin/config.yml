@@ -2653,6 +2653,25 @@ collections:
       name: linkedin
       widget: string
       required: false
+    - label: Instagram address
+      name: instagram
+      widget: string
+      required: false
+    - label: YouTube address
+      name: youtube
+      widget: string
+      required: false
+      hint: Leave blank until your first audio/video episode is live
+    - label: Threads address
+      name: threads
+      widget: string
+      required: false
+      hint: Used in search-engine structured data
+    - label: GitHub address
+      name: github
+      widget: string
+      required: false
+      hint: Used in search-engine structured data
   - label: Logos
     name: logos
     file: content/logos.yml

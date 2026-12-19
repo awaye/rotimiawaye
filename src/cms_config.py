@@ -330,6 +330,10 @@ def settings():
             s("Navigation button label", "header_button"),
             s("Footer note", "footer_note", "Optional. Shown after the copyright line.", required=False),
             s("LinkedIn address", "linkedin", required=False),
+            s("Instagram address", "instagram", required=False),
+            s("YouTube address", "youtube", "Leave blank until your first audio/video episode is live", required=False),
+            s("Threads address", "threads", "Used in search-engine structured data", required=False),
+            s("GitHub address", "github", "Used in search-engine structured data", required=False),
         ]),
         file("Logos", "content/logos.yml", "logos", [
             lst("Logos", "logos", [

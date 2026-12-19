@@ -5,18 +5,17 @@ logos:
   - { slug: google, name: Google, image: /assets/logos/simple/google.svg, scale: 0.85 }
   - { slug: notebooklm, name: NotebookLM, image: /assets/logos/simple/notebooklm.svg, scale: 0.85 }
   - { slug: techcabal, name: TechCabal, initials: TC, image: /assets/logos/press-mono/techcabal.png, scale: 1.32 }
-  - { slug: landmark-africa, name: Landmark Africa, initials: LA }
   - { slug: dubas-pharmacy, name: Dubas Pharmacy, initials: DP }
   - { slug: main-mat, name: Main-Mat, initials: MM }
-  - { slug: ade-bantu, name: Ade Bantu, initials: AB }
+  - { slug: ade-bantu, name: Ade Bantu, initials: AB, image: /assets/logos/official/ade-bantu.png, scale: 0.85 }
   - { slug: gktm, name: GKTM, initials: GK }
-  - { slug: growthhub, name: GrowthHub, initials: GH }
+  - { slug: growthhub, name: GrowthHub, initials: GH, image: /assets/logos/official/growthhub.svg, scale: 0.78 }
   - { slug: eco-freak, name: ECO Freak Movement, initials: EF }
-  - { slug: lagos-state, name: Lagos State Government, initials: LS }
+  - { slug: lagos-state, name: Lagos State Government, initials: LS, image: /assets/logos/official/lagos-state.png, scale: 1.45, color: true, with_name: true }
   - { slug: ai-in-nigeria, name: AI in Nigeria, initials: AN }
   - { slug: ai-fellowship, name: The AI Fellowship, initials: AF, image: /assets/logos/official/taif.png, scale: 0.95 }
   - { slug: oxford-said, name: University of Oxford, initials: OX, image: /assets/logos/official/oxford-uni.svg, scale: 1.15 }
-  - { slug: smart-africa, name: Smart Africa Digital Academy, initials: SA }
+  - { slug: smart-africa, name: Smart Africa Digital Academy, initials: SA, image: /assets/logos/official/smart-africa.png, scale: 1.25 }
   - { slug: one-million-teachers, name: 1 Million Teachers, initials: 1M }
   - { slug: bluedot, name: BlueDot Impact, initials: BD, image: /assets/logos/official/bluedot.svg, scale: 0.95 }
   - { slug: esan, name: ESAN, initials: ES }

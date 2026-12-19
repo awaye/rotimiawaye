@@ -19,7 +19,6 @@ advisory:
   text: "AI adoption strategy for organisations, from needs assessment to a three-phase pilot (introductory workshop, hands-on labs, trainer-of-trainers) and evaluation."
   clients:
     - { logo: techcabal, note: Media and tech }
-    - { logo: landmark-africa, note: Real estate }
     - { logo: dubas-pharmacy, note: Healthcare }
     - { logo: main-mat, note: E-commerce }
     - { logo: ade-bantu, note: Entertainment }

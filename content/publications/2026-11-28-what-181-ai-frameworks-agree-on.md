@@ -1,8 +1,8 @@
 ---
-title: "What 181 AI Governance Frameworks Actually Agree On, and What They Miss"
+title: "What Global AI Governance Frameworks Actually Agree On, and What They Miss"
 date: 2026-11-28
 category: governance
-summary: "Findings from coding 181 global, regional, standards and civil society AI governance instruments: the four-part binding legal floor, the 9 percent shutdown blind spot, and how Africa and Europe frame AI differently."
+summary: "Findings from coding global, regional, standards and civil society AI governance instruments: the four-part binding legal floor, the 9 percent shutdown blind spot, and how Africa and Europe frame AI differently."
 draft: false
 ---
 
@@ -10,7 +10,7 @@ When I built [Before We Press Play](/before-we-press-play/), I did not want to g
 
 The register spans four groups: global bodies (28 entries, including the [United Nations Educational, Scientific and Cultural Organization (UNESCO)](https://www.unesco.org/en/artificial-intelligence/recommendation-ethics) and the [Organisation for Economic Co-operation and Development (OECD)](https://oecd.ai/en/ai-principles)), regional and national frameworks (64 entries, including the [European Union (EU) AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), the [African Union (AU) Continental AI Strategy](https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy), Nigeria and Kenya), standards bodies and AI laboratories (56 entries, including the [International Organization for Standardization (ISO)](https://www.iso.org/standard/81230.html) and the [National Institute of Standards and Technology (NIST)](https://www.nist.gov/itl/ai-risk-management-framework)), and civil society and faith institutions (33 entries).
 
-Every full entry (103 in total, including 31 binding legal instruments) was scored against 16 recurring principles and 18 concrete operational actions. Two cautions apply: the coding works from structured summaries rather than full legal texts, and frequency measures how often an idea appears rather than how strictly it is enforced. Even with those limits, four clear patterns stand out.
+Every full entry (103 in total, including 31 binding legal instruments) was scored against 16 recurring principles and 18 concrete operational actions. Two cautions apply: core binding laws and licensed ISO/IEC standards are drawn from full original texts in my research archive and coded into structured fields so instruments can be compared side by side, and frequency measures how often an idea appears rather than how strictly it is enforced. Even with those limits, four clear patterns stand out.
 
 ## The principles have barely moved since 2019
 

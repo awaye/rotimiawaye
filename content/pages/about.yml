@@ -12,13 +12,13 @@ bio:
   paragraphs:
     - "I help organisations adopt AI safely by turning the EU AI Act and ISO 42001 into practical decisions and staff training."
     - "I co-founded [Kini AI](https://www.kini-ai.com) to lead Project 1 Million across Africa, convened the AI for Africa's Education Summit in Lagos, and authored [Before We Press Play](/before-we-press-play/)."
-    - "Before AI, I spent 15 years running education and leadership programmes across 10 countries. I have trained over 1,500 people in practical AI, and I am a Perplexity AI Business Fellow and Google Certified Educator."
+    - "Before AI, I spent 15 years running education and leadership programmes across 10 countries. I have trained over 1,500 people in practical AI, and I am a Perplexity AI Business Fellow, Google Certified Educator (Level 2), and Google for Education Trainer."
 selected:
   title: Selected work
   items:
     - { icon: shield-check, title: Before We Press Play, text: "Open 8-step AI decision framework mapping 390 requirements across 11 laws and standards, free under CC BY 4.0.", link: /before-we-press-play/ }
     - { icon: layers, title: "Kini AI's Project 1 Million", text: "Started with a Lagos State pilot that trained 77 teachers and surveyed 300 students.", link: /education/ }
-    - { icon: compass, title: AI adoption advisory, text: "AI strategy and training across media, healthcare, education, technology, real estate and professional services.", link: /work/ }
+    - { icon: compass, title: AI adoption advisory, text: "AI strategy and training across media, healthcare, education, technology, e-commerce, entertainment and professional services.", link: /work/ }
   link_label: See all my work
   link: /work/
 background:
@@ -46,7 +46,7 @@ recognition:
     - { logo: elon-university, title: Contributing expert, text: "Elon University Imagining the Digital Future Center, report on human resilience, March 2026." }
     - { logo: oxford-said, title: AI and Digital Transformation in Government, text: "University of Oxford Saïd Business School, with UNESCO. September 2026." }
     - { logo: kini-ai, title: "Top AI company, InnovateAI 2026", text: "Named by AI in Nigeria." }
-    - { logo: google, title: Google Certified Educator, text: "2025." }
+    - { logo: google, title: "Google Certified Educator (Level 2) & Trainer", text: "Google for Education Level 2 and Trainer Skills Assessment, 2026." }
 affiliations:
   title: Affiliations
   items:

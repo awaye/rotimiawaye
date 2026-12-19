@@ -224,6 +224,10 @@ def plain_text(md_str):
 def person_node(site):
     same_as = [
         site.get("linkedin"),
+        site.get("instagram"),
+        site.get("threads"),
+        site.get("youtube"),
+        site.get("github"),
         "https://www.kini-ai.com",
         "https://doi.org/10.5281/zenodo.24854453",
         "https://imaginingthedigitalfuture.org/as-we-say-in-africa-when-two-elephants-fight-the-grass-suffers-as-ai-advances-there-will-be-pushback-pain-and-correction-before-real-stability-emerges/",
@@ -296,7 +300,7 @@ def guide_json_ld(page, site):
         "name": site["name"],
         "url": site["url"] + "/about/",
         "jobTitle": "AI Education & Governance Practitioner",
-        "sameAs": [u for u in [site.get("linkedin"), "https://doi.org/10.5281/zenodo.24854453"] if u],
+        "sameAs": [u for u in [site.get("linkedin"), site.get("instagram"), "https://doi.org/10.5281/zenodo.24854453"] if u],
     }
     graph = [
         {
@@ -455,7 +459,11 @@ def logo(slug, word=False, eager=False):
         style = ' style="--s:%s"' % scale if scale else ""
         dims = ' width="%d" height="%d"' % (im["width"], im["height"]) if im["width"] else ""
         loading = "" if eager else ' loading="lazy"'
-        return Markup('<img class="logo-img" src="%s" alt="%s"%s%s%s>' % (im["src"], name, style, dims, loading))
+        cls = "logo-img logo-color" if entry.get("color") else "logo-img"
+        img_tag = '<img class="%s" src="%s" alt="%s"%s%s%s>' % (cls, im["src"], name, style, dims, loading)
+        if entry.get("with_name"):
+            return Markup('%s<span class="logo-name">%s</span>' % (img_tag, name))
+        return Markup(img_tag)
     if word:
         return Markup('<span class="logo-word">%s</span>' % name)
     ini = htmllib.escape(entry.get("initials") or name[:2].upper())

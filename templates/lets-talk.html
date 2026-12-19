@@ -16,6 +16,12 @@
         <div>
           <h2 class="split-title">{{ page.side.title }}</h2>
           <p class="split-note">{{ page.side.note }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+          {% if site.linkedin or site.instagram or site.youtube %}
+          <div class="follow-block">
+            <p class="follow-label">Follow</p>
+            {{ m.social_icons(site) }}
+          </div>
+          {% endif %}
         </div>
 
         <form class="form" name="enquiry" method="POST" action="/api/submit">

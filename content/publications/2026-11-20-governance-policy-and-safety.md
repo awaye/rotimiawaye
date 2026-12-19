@@ -42,6 +42,6 @@ If the answer to all four is yes, governance, policy and safety have actually me
 ## Where to go next
 
 - Look up any term, law or standard in my [AI Governance, Policy and Safety Guide](/governance/guide/).
-- See what 181 global frameworks actually require in [What 181 AI Governance Frameworks Actually Agree On, and What They Miss](/publications/what-181-ai-frameworks-agree-on/).
+- See what global frameworks actually require in [What Global AI Governance Frameworks Actually Agree On, and What They Miss](/publications/what-181-ai-frameworks-agree-on/).
 - Put all three layers into one eight-step decision sequence with [Before We Press Play](/before-we-press-play/).
 - Looking for advisory support or staff training? Get in touch on [Let's Talk](/lets-talk/).

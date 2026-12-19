@@ -251,7 +251,43 @@ body:not(.home) .site-header {
 }
 .foot a:hover { color: var(--blue); text-decoration: underline; text-decoration-color: var(--spark); text-underline-offset: 4px; }
 .foot p { margin: 0; }
+.foot-right { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .foot-mail a { font-weight: 500; color: #A0D9EF; }
+.social-icons { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.social-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.social-icon svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.social-icon:hover, .social-icon:focus-visible {
+  color: var(--blue);
+  border-color: var(--spark);
+  background: var(--surface-2);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.site-footer .social-icon {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #E8ECF2;
+}
+.site-footer .social-icon:hover, .site-footer .social-icon:focus-visible {
+  color: #A0D9EF;
+  border-color: var(--spark);
+  background: rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+}
+.follow-block { margin-top: 28px; }
+.follow-label {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-mute); margin: 0 0 12px;
+}
 .foot-copy {
   grid-column: 1 / -1; padding-top: 28px; margin-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.10);
@@ -675,6 +711,10 @@ body:not(.home) .site-header {
 [data-theme="dark"] .tile:hover .logo-img { opacity: 1; }
 [data-theme="light"] .logo-img { filter: brightness(0); opacity: 0.82; }
 [data-theme="light"] .tile:hover .logo-img { opacity: 1; }
+[data-theme="dark"] .logo-img.logo-color,
+[data-theme="light"] .logo-img.logo-color { filter: none; opacity: 0.95; }
+[data-theme="dark"] .tile:hover .logo-img.logo-color,
+[data-theme="light"] .tile:hover .logo-img.logo-color { opacity: 1; }
 .logo-mono {
   width: 38px; height: 38px; border-radius: 10px;
   background: var(--blue-soft); color: var(--blue);
