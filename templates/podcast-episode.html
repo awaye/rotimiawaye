@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block head_extra %}
+{% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+    <section class="page-head post-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/podcast/">Podcast</a></li><li><span aria-current="page">Episode {{ ep.episode_number }}</span></li></ol></nav>
+        <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>Episode {{ ep.episode_number }} &middot; {{ ep.date | datefmt }}{% if ep.duration %} &middot; {{ ep.duration }}{% endif %}</span></p>
+        <h1>{{ ep.title }}</h1>
+        {% if ep.summary %}<p class="lead">{{ ep.summary }}</p>{% endif %}
+        <div class="podcast-links">
+          {% if ep.spotify_episode_url %}<a class="btn btn-spark" href="{{ ep.spotify_episode_url }}" rel="noopener">Listen on Spotify</a>{% endif %}
+          {% if ep.apple_url %}<a class="btn btn-ghost" href="{{ ep.apple_url }}" rel="noopener">Apple Podcasts</a>{% endif %}
+          {% if ep.youtube_url %}<a class="btn btn-ghost" href="{{ ep.youtube_url }}" rel="noopener">Watch on YouTube</a>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    <article class="section">
+      <div class="wrap article">
+        {% if ep.spotify_embed_id %}
+        <div class="podcast-player">
+          <iframe src="https://open.spotify.com/embed/episode/{{ ep.spotify_embed_id }}?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="{{ ep.title }} on Spotify"></iframe>
+        </div>
+        {% endif %}
+        <div class="article-body">
+          {{ ep.body }}
+        </div>
+        <p class="article-back"><a class="arrow-link" href="/podcast/">All podcast episodes</a></p>
+      </div>
+    </article>
+
+    {{ m.closing(podcast_closing) }}
+{% endblock %}

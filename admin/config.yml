@@ -73,6 +73,99 @@ collections:
   - label: Post
     name: body
     widget: markdown
+- name: podcast
+  label: Podcast episodes
+  label_singular: Episode
+  folder: content/podcast
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+  summary: 'Ep {{episode_number}}: {{title}} ({{date}})'
+  sortable_fields:
+  - date
+  - episode_number
+  - title
+  editor:
+    preview: false
+  fields:
+  - label: Title
+    name: title
+    widget: string
+    required: true
+  - label: Episode number
+    name: episode_number
+    widget: number
+    value_type: int
+    default: 1
+  - label: Season number
+    name: season_number
+    widget: number
+    value_type: int
+    default: 1
+    required: false
+  - label: Date
+    name: date
+    widget: datetime
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+    default: '{{now}}'
+    required: false
+  - label: Duration (MM:SS)
+    name: duration
+    widget: string
+    required: false
+  - label: ISO duration (e.g. PT14M49S)
+    name: duration_iso
+    widget: string
+    required: false
+  - label: Category
+    name: category
+    widget: select
+    options:
+    - label: Governance
+      value: governance
+    - label: Education
+      value: education
+    required: false
+  - label: Summary
+    name: summary
+    widget: text
+    required: true
+    hint: One or two sentences for episode lists and link previews.
+  - label: Spotify episode URL
+    name: spotify_episode_url
+    widget: string
+    required: false
+  - label: Spotify embed ID
+    name: spotify_embed_id
+    widget: string
+    required: false
+  - label: Apple Podcasts URL
+    name: apple_url
+    widget: string
+    required: false
+  - label: YouTube URL
+    name: youtube_url
+    widget: string
+    required: false
+  - label: YouTube video ID
+    name: youtube_id
+    widget: string
+    required: false
+  - label: Social preview image (1200x630)
+    name: share_image
+    widget: image
+    required: false
+  - label: Draft
+    name: draft
+    widget: boolean
+    default: false
+    required: false
+  - label: Show notes and transcript
+    name: body
+    widget: markdown
 - name: pages
   label: Pages
   files:
@@ -2181,6 +2274,80 @@ collections:
         widget: text
         required: true
     - label: Text when there are no publications yet
+      name: empty_text
+      widget: string
+      required: true
+    - label: Closing banner (black, at the bottom)
+      name: closing
+      widget: object
+      collapsed: false
+      fields:
+      - label: Heading
+        name: heading
+        widget: string
+        required: true
+      - label: Text
+        name: text
+        widget: text
+        required: true
+  - label: Podcast page (list)
+    name: podcast_page
+    file: content/pages/podcast.yml
+    fields:
+    - label: Page title
+      name: title
+      widget: string
+      required: true
+      hint: Shown in the browser tab and in search results
+    - label: Description
+      name: description
+      widget: text
+      required: true
+      hint: One or two sentences for search results and link previews
+    - label: Page heading
+      name: head
+      widget: object
+      collapsed: false
+      fields:
+      - label: Small label
+        name: num
+        widget: string
+        required: true
+        hint: The small number or word above the title
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Intro line
+        name: lead
+        widget: text
+        required: true
+    - label: Show cover art
+      name: cover
+      widget: image
+      required: false
+      hint: Square podcast artwork.
+    - label: Cover art description
+      name: cover_alt
+      widget: string
+      required: false
+    - label: Spotify show URL
+      name: spotify_show_url
+      widget: string
+      required: false
+    - label: Apple Podcasts URL
+      name: apple_show_url
+      widget: string
+      required: false
+    - label: YouTube playlist URL
+      name: youtube_playlist_url
+      widget: string
+      required: false
+    - label: RSS feed URL
+      name: rss_url
+      widget: string
+      required: false
+    - label: Text when there are no episodes yet
       name: empty_text
       widget: string
       required: true

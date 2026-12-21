@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block head_extra %}
+{% if json_ld %}<script type="application/ld+json">{{ json_ld | safe }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+    <section class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Podcast</span></li></ol></nav>
+        <div class="podcast-hero">
+          <div class="podcast-hero-copy">
+            <p class="page-num"><span class="ami-mark" aria-hidden="true"></span><span>{{ page.head.num }}</span></p>
+            <h1>{{ page.head.title }}</h1>
+            <p class="lead">{{ page.head.lead }}</p>
+            <div class="podcast-links">
+              {% if page.spotify_show_url %}<a class="btn btn-spark" href="{{ page.spotify_show_url }}" rel="noopener">Spotify</a>{% endif %}
+              {% if page.apple_show_url %}<a class="btn btn-ghost" href="{{ page.apple_show_url }}" rel="noopener">Apple Podcasts</a>{% endif %}
+              {% if page.youtube_playlist_url %}<a class="btn btn-ghost" href="{{ page.youtube_playlist_url }}" rel="noopener">YouTube</a>{% endif %}
+              {% if page.rss_url %}<a class="btn btn-ghost" href="{{ page.rss_url }}" rel="noopener">RSS Feed</a>{% endif %}
+            </div>
+          </div>
+          {% if show_cover %}
+          <figure class="podcast-cover">
+            <img src="{{ show_cover.src }}" srcset="{{ show_cover.srcset }}" sizes="(max-width: 760px) 220px, 280px" width="{{ show_cover.width }}" height="{{ show_cover.height }}" alt="{{ page.cover_alt }}">
+          </figure>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        {% if episodes %}
+        <div class="episode-list">
+          {% for ep in episodes %}
+          <article class="episode-card">
+            <p class="episode-meta">Episode {{ ep.episode_number }} &middot; {{ ep.date | datefmt }}{% if ep.duration %} &middot; {{ ep.duration }}{% endif %}</p>
+            <h2><a href="{{ ep.url }}">{{ ep.title }}</a></h2>
+            {% if ep.summary %}<p>{{ ep.summary }}</p>{% endif %}
+            <p class="episode-actions">
+              <a class="arrow-link" href="{{ ep.url }}">Listen and read transcript</a>
+            </p>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        {{ m.soon("Coming soon.", page.empty_text) }}
+        {% endif %}
+      </div>
+    </section>
+
+    {{ m.closing(page.closing) }}
+{% endblock %}

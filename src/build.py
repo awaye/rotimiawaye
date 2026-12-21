@@ -425,6 +425,75 @@ def post_json_ld(post, site):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 
+def podcast_series_json_ld(page, episodes, site):
+    page_url = site["url"] + "/podcast/"
+    same_as = [u for u in [page.get("spotify_show_url"), page.get("apple_show_url"), page.get("youtube_playlist_url")] if u]
+    series = {
+        "@type": "PodcastSeries",
+        "@id": page_url + "#series",
+        "name": page["title"],
+        "description": page.get("description", ""),
+        "url": page_url,
+        "webFeed": page.get("rss_url", ""),
+        "image": site["url"] + page.get("cover", ""),
+        "inLanguage": "en",
+        "author": {"@type": "Person", "name": site["name"], "url": site["url"] + "/about/"},
+        "sameAs": same_as,
+    }
+    graph = [
+        series,
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Podcast", "item": page_url},
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
+def podcast_episode_json_ld(ep, podcast_page, site):
+    ep_url = site["url"] + ep["url"]
+    date_iso = ep["date"].isoformat()
+    episode_node = {
+        "@type": "PodcastEpisode",
+        "name": ep["title"],
+        "description": ep.get("summary", ""),
+        "url": ep_url,
+        "datePublished": date_iso,
+        "episodeNumber": ep.get("episode_number", 1),
+        "timeRequired": ep.get("duration_iso", ""),
+        "inLanguage": "en",
+        "partOfSeries": {
+            "@type": "PodcastSeries",
+            "@id": site["url"] + "/podcast/#series",
+            "name": podcast_page["title"],
+            "url": site["url"] + "/podcast/",
+        },
+        "author": {
+            "@type": "Person",
+            "name": site["name"],
+            "url": site["url"] + "/about/",
+            "jobTitle": "AI Education & Governance Practitioner",
+        },
+    }
+    if ep.get("spotify_episode_url"):
+        episode_node["sameAs"] = [u for u in [ep.get("spotify_episode_url"), ep.get("youtube_url"), ep.get("apple_url")] if u]
+    graph = [
+        episode_node,
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": site["url"] + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Podcast", "item": site["url"] + "/podcast/"},
+                {"@type": "ListItem", "position": 3, "name": ep["title"], "item": ep_url},
+            ],
+        },
+    ]
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+
+
 def md_inline(text):
     out = str(md_block(text)).strip()
     m = re.match(r"^<p>(.*)</p>$", out, re.S)
@@ -582,6 +651,48 @@ def load_posts(today=None):
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
     return posts, scheduled_urls
+
+
+def load_episodes(today=None):
+    if today is None:
+        today = today_local()
+    episodes = []
+    pod_dir = CONTENT / "podcast"
+    if not pod_dir.exists():
+        return episodes
+    for path in sorted(pod_dir.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
+        if not m:
+            die("%s needs front matter between --- lines." % path.name)
+        meta = yaml.safe_load(m.group(1)) or {}
+        if meta.get("draft"):
+            continue
+        slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
+        ep_date = to_date(meta.get("date") or today)
+        if ep_date > today:
+            continue
+        episodes.append({
+            "slug": slug,
+            "title": meta.get("title") or slug.replace("-", " ").title(),
+            "episode_number": meta.get("episode_number", 1),
+            "season_number": meta.get("season_number", 1),
+            "date": ep_date,
+            "duration": meta.get("duration") or "",
+            "duration_iso": meta.get("duration_iso") or "",
+            "category": meta.get("category") or "",
+            "summary": meta.get("summary") or "",
+            "spotify_episode_url": meta.get("spotify_episode_url") or "",
+            "spotify_embed_id": meta.get("spotify_embed_id") or "",
+            "apple_url": meta.get("apple_url") or "",
+            "youtube_url": meta.get("youtube_url") or "",
+            "youtube_id": meta.get("youtube_id") or "",
+            "share_image": meta.get("share_image") or "",
+            "body": md_block(m.group(2)),
+            "url": "/podcast/%s/" % slug,
+        })
+    episodes.sort(key=lambda e: (e["date"], e["episode_number"]), reverse=True)
+    return episodes
 
 
 # ---------- build ----------
@@ -765,6 +876,42 @@ def main():
                json_ld=post_json_ld(p, site))
     built.append("publications (%d posts)" % len(posts))
 
+    # Podcast (/podcast/ hub + episode pages)
+    episodes = load_episodes(today)
+    podcast_yml = CONTENT / "pages" / "podcast.yml"
+    if podcast_yml.exists():
+        podcast_page = load_yaml(podcast_yml)
+        find_nulls(podcast_page, "content/pages/podcast.yml")
+        env.globals["podcast_closing"] = podcast_page["closing"]
+        show_cover = image(podcast_page["cover"], (480, 960)) if podcast_page.get("cover") else None
+        podcast_share = page_og("podcast", podcast_page, "podcast")
+        render("podcast-index.html", "podcast/index.html", current="podcast", page=podcast_page,
+               show_cover=show_cover, episodes=episodes,
+               page_title="%s | Podcast | %s" % (podcast_page["title"], site["name"]),
+               description=podcast_page.get("description", ""), url=site["url"] + "/podcast/",
+               share_image=podcast_share, body_class="",
+               json_ld=podcast_series_json_ld(podcast_page, episodes, site))
+        for ep in episodes:
+            if ep["share_image"]:
+                ep_img = local_path(ep["share_image"])
+                ver = ("?v=" + file_hash(ep_img)) if ep_img.exists() else ""
+                ep_share = site["url"] + ep["share_image"] + ver
+            else:
+                ep_share = site["url"] + og_gen.generate_page_card(
+                    OG_DIR, "podcast-" + ep["slug"],
+                    kicker="The AI Agenda · Ep %s" % ep["episode_number"],
+                    title=ep["title"],
+                    lead=ep["summary"] or podcast_page.get("description", ""),
+                    footer_left="/podcast/",
+                    footer_right="rotimiawaye.com",
+                )
+            render("podcast-episode.html", "podcast/%s/index.html" % ep["slug"], current="podcast",
+                   ep=ep, page_title="%s | %s" % (ep["title"], site["name"]),
+                   description=ep["summary"] or podcast_page.get("description", ""),
+                   url=site["url"] + ep["url"], share_image=ep_share, body_class="post",
+                   json_ld=podcast_episode_json_ld(ep, podcast_page, site))
+        built.append("podcast (%d episodes)" % len(episodes))
+
     # 404, feed, sitemap, robots
     render("404.html", "404.html", current="", page_title="Page not found | " + site["name"], description="",
            url=site["url"] + "/", share_image=home_share, body_class="")
@@ -779,7 +926,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s</title><link>%s/publications/</link>'
         "<description>%s</description>%s</channel></rss>" % (xml_escape(site["name"]), site["url"], xml_escape(publications.get("description", "")), "".join(feed_items)),
         encoding="utf-8")
-    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/radar/briefs/", "/radar/videos/", "/before-we-press-play/", "/governance/guide/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/publications/", "/governance/illusions-of-ai/"] + ["/governance/illusions-of-ai/%s/" % s for s in ("learning", "connection", "reality", "safety")] + [p["url"] for p in posts]
+    urls = ["/"] + ["/%s/" % p for _, p in NAV] + ["/radar/briefs/", "/radar/videos/", "/before-we-press-play/", "/governance/guide/", "/work/", "/faith-leadership/", "/%s/" % CTA_PATH, "/privacy/", "/publications/", "/podcast/", "/governance/illusions-of-ai/"] + ["/governance/illusions-of-ai/%s/" % s for s in ("learning", "connection", "reality", "safety")] + [p["url"] for p in posts] + [e["url"] for e in episodes]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>'
         % "".join("<url><loc>%s%s</loc></url>" % (site["url"], u) for u in urls), encoding="utf-8")

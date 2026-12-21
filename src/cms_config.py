@@ -275,6 +275,17 @@ def pages():
         page_head(), s("Link label", "back_label")]))
     f.append(file("Publications page (list)", "content/pages/publications.yml", "publications_page", seo() + [
         page_head(), s("Text when there are no publications yet", "empty_text"), closing()]))
+    f.append(file("Podcast page (list)", "content/pages/podcast.yml", "podcast_page", seo() + [
+        page_head(),
+        img("Show cover art", "cover", "Square podcast artwork.", required=False),
+        s("Cover art description", "cover_alt", required=False),
+        s("Spotify show URL", "spotify_show_url", required=False),
+        s("Apple Podcasts URL", "apple_show_url", required=False),
+        s("YouTube playlist URL", "youtube_playlist_url", required=False),
+        s("RSS feed URL", "rss_url", required=False),
+        s("Text when there are no episodes yet", "empty_text"),
+        closing(),
+    ]))
     f.append(file("Before We Press Play (v1.0)", "content/pages/before-we-press-play.yml", "before_we_press_play", seo() + [
         page_head(),
         obj("Version and DOI strip", "meta", [
@@ -381,6 +392,32 @@ def config():
                     {"label": "Draft", "name": "draft", "widget": "boolean", "default": False, "required": False,
                      "hint": "Switch on to keep the post hidden from the website while you work on it."},
                     {"label": "Post", "name": "body", "widget": "markdown"},
+                ],
+            },
+            {
+                "name": "podcast", "label": "Podcast episodes", "label_singular": "Episode", "folder": "content/podcast",
+                "create": True, "extension": "md", "format": "frontmatter",
+                "slug": "{{year}}-{{month}}-{{day}}-{{slug}}", "summary": "Ep {{episode_number}}: {{title}} ({{date}})",
+                "sortable_fields": ["date", "episode_number", "title"], "editor": {"preview": False},
+                "fields": [
+                    s("Title", "title"),
+                    {"label": "Episode number", "name": "episode_number", "widget": "number", "value_type": "int", "default": 1},
+                    {"label": "Season number", "name": "season_number", "widget": "number", "value_type": "int", "default": 1, "required": False},
+                    {"label": "Date", "name": "date", "widget": "datetime", "date_format": "YYYY-MM-DD", "time_format": False, "format": "YYYY-MM-DD",
+                     "default": "{{now}}", "required": False},
+                    s("Duration (MM:SS)", "duration", required=False),
+                    s("ISO duration (e.g. PT14M49S)", "duration_iso", required=False),
+                    {"label": "Category", "name": "category", "widget": "select",
+                     "options": [{"label": a, "value": b} for a, b in CATEGORIES], "required": False},
+                    t("Summary", "summary", "One or two sentences for episode lists and link previews."),
+                    s("Spotify episode URL", "spotify_episode_url", required=False),
+                    s("Spotify embed ID", "spotify_embed_id", required=False),
+                    s("Apple Podcasts URL", "apple_url", required=False),
+                    s("YouTube URL", "youtube_url", required=False),
+                    s("YouTube video ID", "youtube_id", required=False),
+                    img("Social preview image (1200x630)", "share_image", required=False),
+                    {"label": "Draft", "name": "draft", "widget": "boolean", "default": False, "required": False},
+                    {"label": "Show notes and transcript", "name": "body", "widget": "markdown"},
                 ],
             },
             {"name": "pages", "label": "Pages", "files": pages(), "editor": {"preview": False}},

@@ -1,0 +1,16 @@
+title: The AI Agenda with Rotimi
+description: "Practical AI governance, safety, and AI in education from an African and European practitioner lens. Hosted by Rotimi Awaye."
+head:
+  num: Podcast
+  title: The AI Agenda with Rotimi
+  lead: "Practical AI governance, safety, and AI in education from an African and European practitioner lens. I read the news, write my opinion, and speak about what matters."
+cover: /assets/podcast/tag-cover-3000.jpg
+cover_alt: "The AI Agenda with Rotimi podcast cover art featuring Rotimi Awaye"
+spotify_show_url: https://open.spotify.com/show/4oeUf4ADcdHdWDFPS6UUU2
+apple_show_url: https://podcasts.apple.com/us/podcast/the-ai-agenda-with-rotimi/id6850059199
+youtube_playlist_url: https://www.youtube.com/playlist?list=PLPPf0vbtoWYU
+rss_url: https://anchor.fm/s/11bb1be3c/podcast/rss
+empty_text: "New episodes will appear here soon."
+closing:
+  heading: "Let's talk."
+  text: "Speaking, advisory, podcast guesting, or AI governance training."
