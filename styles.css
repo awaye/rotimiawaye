@@ -916,10 +916,40 @@ body:not(.home) .site-header {
   background: var(--spark); color: var(--cta-ink); display: grid; place-items: center;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
+.radar-yt-dur {
+  position: absolute; right: 10px; bottom: 10px;
+  background: rgba(11, 11, 11, 0.88); color: #fff;
+  font-size: 0.76rem; font-weight: 700; line-height: 1;
+  padding: 4px 8px; border-radius: 6px; font-variant-numeric: tabular-nums;
+}
 .radar-eyebrow { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 10px; }
 .radar-eyebrow::before { content: ""; width: 8px; height: 14px; background: var(--spark); transform: skewX(-28deg); border-radius: 1px; }
-.radar-video-copy h2 { font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.85rem); line-height: 1.18; margin-bottom: 12px; }
+.radar-video-copy h2, .radar-video-copy h3 { font-size: clamp(1.35rem, 1.05rem + 0.9vw, 1.85rem); line-height: 1.18; margin-bottom: 12px; }
+.radar-video-copy h2 a, .radar-video-copy h3 a { color: var(--ink); text-decoration: none; }
+.radar-video-copy h2 a:hover, .radar-video-copy h3 a:hover { color: var(--blue); text-decoration: underline; text-decoration-color: var(--spark); }
 .radar-video-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 16px; font-size: var(--fs-small); color: var(--ink-muted); }
+
+.radar-brief-featured {
+  margin-bottom: 28px;
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--spark);
+  border-radius: 16px;
+}
+.radar-brief-featured h3 {
+  font-size: clamp(1.3rem, 1.08rem + 0.75vw, 1.7rem);
+  line-height: 1.22;
+  margin-bottom: 12px;
+  max-width: 58ch;
+}
+.radar-brief-featured h3 a { color: var(--ink); text-decoration: none; }
+.radar-brief-featured h3 a:hover { color: var(--blue); text-decoration: underline; text-decoration-color: var(--spark); }
+.radar-pinned-tag {
+  background: var(--spark-soft);
+  color: var(--spark);
+  border-color: rgba(255, 146, 72, 0.35);
+}
 
 .radar-video-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
 .radar-video-mini { display: flex; gap: 12px; align-items: center; text-decoration: none; padding: 10px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface-2); }

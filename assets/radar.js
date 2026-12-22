@@ -83,15 +83,17 @@
   }
 
   function renderVideoCard(v) {
-    return '<article class="radar-video-card">' +
+    return '<article class="radar-video-card' + (v.featured ? ' is-pinned' : '') + '">' +
       '<div class="radar-video-player" data-yt-id="' + esc(v.youtube_id) + '" data-yt-title="' + esc(v.title) + '">' +
         '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(v.title) + '">' +
           '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy">' +
           '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
+          (v.duration ? '<span class="radar-yt-dur">' + esc(v.duration) + '</span>' : '') +
         '</button>' +
       '</div>' +
       '<div class="radar-video-card-body">' +
         '<div class="radar-story-meta">' +
+          (v.featured ? '<span class="pillar-tag radar-pinned-tag">Pinned</span>' : '') +
           '<span class="pillar-tag ' + topicClass(v.topic) + '">' + esc(v.topic || 'AI Governance') + '</span>' +
           (v.channel ? '<span class="radar-source">' + esc(v.channel) + '</span>' : '') +
           (v.published_date ? '<span class="radar-region-tag">' + esc(formatShortDate(v.published_date)) + '</span>' : '') +
@@ -103,10 +105,54 @@
     '</article>';
   }
 
-  function renderStoryCard(it, showDate) {
+  function renderFeaturedVideo(v, label, headingTag) {
+    var tag = headingTag || 'h2';
+    return '<div class="radar-video-band">' +
+      '<div class="radar-video-featured">' +
+        '<div class="radar-video-player" data-yt-id="' + esc(v.youtube_id) + '" data-yt-title="' + esc(v.title) + '">' +
+          '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(v.title) + '">' +
+            '<img src="https://i.ytimg.com/vi/' + esc(v.youtube_id) + '/hqdefault.jpg" alt="' + esc(v.title) + '" loading="eager">' +
+            '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
+            (v.duration ? '<span class="radar-yt-dur">' + esc(v.duration) + '</span>' : '') +
+          '</button>' +
+        '</div>' +
+        '<div class="radar-video-copy">' +
+          '<p class="radar-eyebrow">' + esc(label || 'Pinned briefing') + '</p>' +
+          '<' + tag + '><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a></' + tag + '>' +
+          (v.summary ? '<p class="muted">' + esc(v.summary) + '</p>' : '') +
+          '<div class="radar-video-meta">' +
+            '<span class="pillar-tag ' + topicClass(v.topic) + '">' + esc(v.topic || 'AI Governance') + '</span>' +
+            (v.channel ? '<span>' + esc(v.channel) + '</span>' : '') +
+            (v.published_date ? '<span>' + esc(formatShortDate(v.published_date)) + '</span>' : '') +
+            '<a class="arrow-link" href="' + esc(v.url) + '" target="_blank" rel="noopener">Watch on YouTube</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderFeaturedBrief(it) {
     var outUrl = it.url || '#';
-    return '<article class="radar-story">' +
+    return '<article class="radar-brief-featured">' +
+      '<p class="radar-eyebrow">Pinned brief</p>' +
       '<div class="radar-story-meta">' +
+        '<span class="pillar-tag ' + topicClass(it.topic) + '">' + esc(it.topic || 'AI Governance') + '</span>' +
+        '<span class="radar-region-tag">' + esc(it.region || 'Global') + '</span>' +
+        (it.source ? '<span class="radar-source">' + esc(it.source) + '</span>' : '') +
+        (it.published_date ? '<span class="radar-region-tag">' + esc(formatShortDate(it.published_date)) + '</span>' : '') +
+      '</div>' +
+      '<h3><a href="' + esc(outUrl) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></h3>' +
+      (it.summary ? '<p class="radar-summary">' + esc(it.summary) + '</p>' : '') +
+      (it.take ? '<p class="radar-take"><strong>Rotimi\u2019s take:</strong> ' + esc(it.take) + '</p>' : '') +
+      '<a class="radar-read-link" href="' + esc(outUrl) + '" target="_blank" rel="noopener">Read at ' + esc(it.source || 'source') + ' \u2197</a>' +
+    '</article>';
+  }
+
+  function renderStoryCard(it, showDate, showPinnedBadge) {
+    var outUrl = it.url || '#';
+    return '<article class="radar-story' + (showPinnedBadge && it.featured ? ' is-pinned' : '') + '">' +
+      '<div class="radar-story-meta">' +
+        (showPinnedBadge && it.featured ? '<span class="pillar-tag radar-pinned-tag">Pinned</span>' : '') +
         '<span class="pillar-tag ' + topicClass(it.topic) + '">' + esc(it.topic || 'AI Governance') + '</span>' +
         '<span class="radar-region-tag">' + esc(it.region || 'Global') + '</span>' +
         (it.source ? '<span class="radar-source">' + esc(it.source) + '</span>' : '') +
@@ -147,28 +193,58 @@
 
   function renderOverview() {
     if (!overviewPanel) return;
+    var featuredBriefZone = document.getElementById('radar-overview-featured-brief');
     var briefsBox = document.getElementById('radar-overview-briefs');
     var videosWrap = document.getElementById('radar-overview-videos-wrap');
+    var featuredVideoZone = document.getElementById('radar-overview-featured-video');
     var videosBox = document.getElementById('radar-overview-videos');
     var items = state.newsData.items || [];
     var videos = state.newsData.videos || [];
 
     if (briefsBox) {
       if (!items.length) {
+        if (featuredBriefZone) { featuredBriefZone.hidden = true; featuredBriefZone.innerHTML = ''; }
         briefsBox.innerHTML = '<div class="radar-loading">Hand-reviewed briefs will appear here shortly.</div>';
       } else {
-        briefsBox.innerHTML = items.slice(0, 4).map(function (it) {
-          return renderStoryCard(it, true);
+        var pinnedBrief = items.find(function (it) { return it.featured; }) || null;
+        if (featuredBriefZone) {
+          if (pinnedBrief) {
+            featuredBriefZone.innerHTML = renderFeaturedBrief(pinnedBrief);
+            featuredBriefZone.hidden = false;
+          } else {
+            featuredBriefZone.hidden = true;
+            featuredBriefZone.innerHTML = '';
+          }
+        }
+        var briefPool = pinnedBrief
+          ? items.filter(function (it) { return it.id !== pinnedBrief.id; })
+          : items;
+        briefsBox.innerHTML = briefPool.slice(0, 4).map(function (it) {
+          return renderStoryCard(it, true, false);
         }).join('');
       }
     }
 
     if (videosWrap && videosBox) {
       if (!videos.length) {
+        if (featuredVideoZone) { featuredVideoZone.hidden = true; featuredVideoZone.innerHTML = ''; }
         videosWrap.hidden = true;
         videosBox.innerHTML = '';
       } else {
-        videosBox.innerHTML = videos.slice(0, 3).map(renderVideoCard).join('');
+        var pinnedVideo = videos.find(function (v) { return v.featured; }) || null;
+        if (featuredVideoZone) {
+          if (pinnedVideo) {
+            featuredVideoZone.innerHTML = renderFeaturedVideo(pinnedVideo, 'Pinned briefing', 'h3');
+            featuredVideoZone.hidden = false;
+          } else {
+            featuredVideoZone.hidden = true;
+            featuredVideoZone.innerHTML = '';
+          }
+        }
+        var vidPool = pinnedVideo
+          ? videos.filter(function (v) { return v.id !== pinnedVideo.id; })
+          : videos;
+        videosBox.innerHTML = vidPool.slice(0, 3).map(renderVideoCard).join('');
         videosWrap.hidden = false;
       }
     }
@@ -201,27 +277,7 @@
         featuredZone.hidden = true;
         featuredZone.innerHTML = '';
       } else {
-        featuredZone.innerHTML = '<div class="radar-video-band">' +
-          '<div class="radar-video-featured">' +
-            '<div class="radar-video-player" data-yt-id="' + esc(featured.youtube_id) + '" data-yt-title="' + esc(featured.title) + '">' +
-              '<button type="button" class="radar-yt-facade" aria-label="Play video: ' + esc(featured.title) + '">' +
-                '<img src="https://i.ytimg.com/vi/' + esc(featured.youtube_id) + '/hqdefault.jpg" alt="' + esc(featured.title) + '" loading="eager">' +
-                '<span class="radar-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg></span>' +
-              '</button>' +
-            '</div>' +
-            '<div class="radar-video-copy">' +
-              '<p class="radar-eyebrow">Featured briefing</p>' +
-              '<h2>' + esc(featured.title) + '</h2>' +
-              (featured.summary ? '<p class="muted">' + esc(featured.summary) + '</p>' : '') +
-              '<div class="radar-video-meta">' +
-                '<span class="pillar-tag ' + topicClass(featured.topic) + '">' + esc(featured.topic || 'AI Governance') + '</span>' +
-                (featured.channel ? '<span>' + esc(featured.channel) + '</span>' : '') +
-                (featured.published_date ? '<span>' + esc(formatShortDate(featured.published_date)) + '</span>' : '') +
-                '<a class="arrow-link" href="' + esc(featured.url) + '" target="_blank" rel="noopener">Watch on YouTube</a>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
+        featuredZone.innerHTML = renderFeaturedVideo(featured, featured.featured ? 'Pinned briefing' : 'Featured briefing', 'h2');
         featuredZone.hidden = false;
       }
     }
@@ -258,6 +314,7 @@
   function renderFeed() {
     if (!feedList) return;
     var items = state.newsData.items || [];
+    var featuredZone = document.getElementById('radar-briefs-featured');
     var updatedEl = document.getElementById('radar-updated');
     var emptyEl = document.getElementById('radar-feed-empty');
     var emptyMsg = document.getElementById('radar-feed-empty-msg');
@@ -268,6 +325,7 @@
     }
 
     if (!items.length) {
+      if (featuredZone) { featuredZone.hidden = true; featuredZone.innerHTML = ''; }
       feedList.innerHTML = '';
       if (moreWrap) moreWrap.hidden = true;
       if (emptyMsg) emptyMsg.textContent = 'Hand-reviewed briefs will appear here shortly.';
@@ -278,7 +336,24 @@
     }
 
     var q = state.feedQuery.trim().toLowerCase();
-    var filtered = items.filter(function (it) {
+    var isFiltering = state.feedTopic !== 'all' || state.feedRegion !== 'all' || !!q;
+    var pinnedBrief = items.find(function (it) { return it.featured; }) || null;
+
+    if (featuredZone) {
+      if (pinnedBrief && !isFiltering) {
+        featuredZone.innerHTML = renderFeaturedBrief(pinnedBrief);
+        featuredZone.hidden = false;
+      } else {
+        featuredZone.hidden = true;
+        featuredZone.innerHTML = '';
+      }
+    }
+
+    var pool = (!isFiltering && pinnedBrief)
+      ? items.filter(function (it) { return it.id !== pinnedBrief.id; })
+      : items;
+
+    var filtered = pool.filter(function (it) {
       var topicOk = state.feedTopic === 'all' || it.topic === state.feedTopic;
       var regionOk = state.feedRegion === 'all' || it.region === state.feedRegion;
       var qOk = !q || (
@@ -319,7 +394,7 @@
       return '<div class="radar-day-group">' +
         '<h2 class="radar-day-heading">' + esc(formatDayHeading(dk)) + '</h2>' +
         '<div class="radar-day-items">' + dayItems.map(function (it) {
-          return renderStoryCard(it, false);
+          return renderStoryCard(it, false, isFiltering);
         }).join('') + '</div>' +
       '</div>';
     }).join('');
